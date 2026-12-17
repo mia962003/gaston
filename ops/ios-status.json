@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-17T22:38:56.495598Z",
+ "finished_at": "2026-12-17T23:03:13.719244Z",
  "ok": true,
- "commit": "c72b4dbfb57c43e0e5f67fc3ad70f2392bd8fe0d",
+ "commit": "03e27ce8dfd4fc3658dfcc81ec04eb4167e7dfa4",
  "errors": [],
  "log_tail": [
   "Xcode 26.3",
@@ -15,8 +15,8 @@
   "screenshot: news",
   "screenshot: article",
   "screenshot: filters",
-  "article 24.2% pixels differ",
+  "article 24.0% pixels differ",
   "filters 17.1% pixels differ",
-  "news 5.4% pixels differ"
+  "news 5.6% pixels differ"
  ]
 }
