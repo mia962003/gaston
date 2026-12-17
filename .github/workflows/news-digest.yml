@@ -2,7 +2,7 @@ name: News digest
 
 on:
   schedule:
-    - cron: "30 0 * * *"   # 00:30 UTC, about 30 minutes before the nightly writer task
+    - cron: "45 23 * * *"  # 23:45 UTC (20:45 Brasília); the writer task runs at 22:00 Brasília
   workflow_dispatch:
   push:
     branches: [main]

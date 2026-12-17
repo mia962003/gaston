@@ -1,8 +1,8 @@
 # Gaston news: rules for the nightly writer
 
 The writer reads `news/digest/latest.json` and writes 10 short news articles in French for English
-speakers learning French (level B1–B2). Drafts go to `news/drafts/<YYYY-MM-DD>/`, where the date is the
-day the articles go live (the day after the run, Paris time).
+speakers learning French (level B1–B2). Drafts go to `news/drafts/<YYYY-MM-DD>/`, where the date is today's
+date in Paris at the time of the run: the day the articles go live.
 
 ## 1. Pick the stories
 - Use only stories marked `"eligible": true` (covered by 2+ outlets, or by an openly licensed source).
@@ -18,7 +18,8 @@ day the articles go live (the day after the run, Paris time).
 - Don't repeat a story already written in the last 7 days unless there is real news (a follow-up).
 
 Topics: Politique, International, Économie, Société, Environnement & nature, Sciences, Tech, Santé,
-Sport, Culture, Art & design, Gastronomie, Insolite.
+Sport, Culture, Art & design, Vie quotidienne (transports, logement, prix, tendances, vacances, alimentation…),
+Insolite.
 
 ## 2. Gather facts, then write from the facts only
 1. For each chosen story, build a **fact sheet**: who, what, where, when, numbers, and statements
