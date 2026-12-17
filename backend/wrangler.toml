@@ -1,0 +1,10 @@
+name = "gaston-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gaston"
+database_id = "__D1_ID__"   # filled in by the deploy workflow
+migrations_dir = "migrations"

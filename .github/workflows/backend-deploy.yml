@@ -1,0 +1,94 @@
+name: Backend deploy
+
+# Deploys the Cloudflare Worker, applies database migrations and syncs news drafts.
+# Writes the outcome to ops/backend-status.json (so it can be read without opening Actions logs).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["backend/**", "news/drafts/**", ".github/workflows/backend-deploy.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backend-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+
+      - name: Find or create the D1 database
+        id: d1
+        run: |
+          set -o pipefail
+          ID=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0));const d=l.find(x=>x.name==="gaston");process.stdout.write(d?d.uuid:"")')
+          if [ -z "$ID" ]; then
+            npx wrangler d1 create gaston
+            ID=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0));process.stdout.write(l.find(x=>x.name==="gaston").uuid)')
+          fi
+          sed -i "s/__D1_ID__/$ID/" wrangler.toml
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          echo "D1 database: $ID" >> /tmp/deploy.log
+
+      - name: Apply migrations
+        run: npx wrangler d1 migrations apply gaston --remote 2>&1 | tee -a /tmp/deploy.log
+
+      - name: Deploy worker
+        id: deploy
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee /tmp/wrangler-deploy.log | tee -a /tmp/deploy.log
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/wrangler-deploy.log | head -1)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Sync news drafts
+        run: |
+          node scripts/drafts-to-sql.mjs ../news/drafts /tmp/drafts.sql 2>&1 | tee -a /tmp/deploy.log
+          if [ -s /tmp/drafts.sql ] && grep -q INSERT /tmp/drafts.sql; then
+            npx wrangler d1 execute gaston --remote --file=/tmp/drafts.sql 2>&1 | tail -5 | tee -a /tmp/deploy.log
+          fi
+
+      - name: Write status file
+        if: always()
+        working-directory: .
+        run: |
+          mkdir -p ops
+          node -e '
+            const fs=require("fs");
+            const log=fs.existsSync("/tmp/deploy.log")?fs.readFileSync("/tmp/deploy.log","utf8"):"";
+            const status={
+              finished_at:new Date().toISOString(),
+              ok:process.env.JOB_OK==="success",
+              url:process.env.URL||null,
+              commit:process.env.GITHUB_SHA,
+              d1_id_found:Boolean(process.env.D1_ID),
+              secrets_present:{api_token:Boolean(process.env.CLOUDFLARE_API_TOKEN),account_id:Boolean(process.env.CLOUDFLARE_ACCOUNT_ID)},
+              log_tail:log.split("\n").filter(l=>!/token/i.test(l)).slice(-60)
+            };
+            fs.writeFileSync("ops/backend-status.json",JSON.stringify(status,null,1));'
+          git config user.name "gaston-bot"
+          git config user.email "gaston-bot@users.noreply.github.com"
+          git add ops/backend-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Backend deploy status"
+          git pull --rebase origin main && git push
+        env:
+          JOB_OK: ${{ job.status }}
+          URL: ${{ steps.deploy.outputs.url }}
+          D1_ID: ${{ steps.d1.outputs.id }}

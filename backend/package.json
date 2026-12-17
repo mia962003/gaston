@@ -1,0 +1,16 @@
+{
+  "name": "gaston-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "sync-drafts": "node scripts/drafts-to-sql.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "typescript": "^5.6.0",
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "yaml": "^2.6.0"
+  }
+}
