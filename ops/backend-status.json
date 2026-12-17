@@ -1,0 +1,36 @@
+{
+ "finished_at": "2026-12-17T16:34:18.380Z",
+ "ok": true,
+ "url": "https://gaston-api.mia-pellegrini.workers.dev",
+ "commit": "be9d9c722ca985d528d931d2a87995a5f9a198ed",
+ "d1_id_found": true,
+ "secrets_present": {
+  "api_token": true,
+  "account_id": true
+ },
+ "log_tail": [
+  "D1 database: 5b309cc3-2af2-4a98-b2a5-39d688edbaf7",
+  "",
+  " ⛅️ wrangler 4.175.0",
+  "────────────────────",
+  "Resource location: remote ",
+  "",
+  "✅ No migrations to apply!",
+  "",
+  " ⛅️ wrangler 4.175.0",
+  "────────────────────",
+  "",
+  "Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md",
+  "Total Upload: 2.71 KiB / gzip: 1.17 KiB",
+  "Your Worker has access to the following bindings:",
+  "Binding              Resource         ",
+  "env.DB (gaston)      D1 Database      ",
+  "",
+  "Uploaded gaston-api (3.26 sec)",
+  "Deployed gaston-api triggers (1.03 sec)",
+  "  https://gaston-api.mia-pellegrini.workers.dev",
+  "Current Version ID: d69c1f9c-3f6f-4da6-b21c-4155ab049955",
+  "0 articles → /tmp/drafts.sql",
+  ""
+ ]
+}
