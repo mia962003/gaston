@@ -1,17 +1,15 @@
 {
- "finished_at": "2026-12-17T21:23:34.500636Z",
+ "finished_at": "2026-12-17T21:24:52.348623Z",
  "ok": false,
- "commit": "c6031dc991213e23afbd2142160a874f3cddee1b",
+ "commit": "64336587f67b1fc0c192f09662c186f5385442aa",
  "errors": [
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/ (in target 'Gaston' from project 'Gaston')",
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: No profiles for 'com.miapellegrini.gaston' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.miapellegrini.gaston'. (in target 'Gaston' from project 'Gaston')"
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Gaston has conflicting provisioning settings. Gaston is automatically signed for development, but a conflicting code signing identity Apple Distribution has been manually specified. Set the code signing identity value to \"Apple Development\" in the build settings editor, or switch to manual signing in the Signing & Capabilities editor. (in target 'Gaston' from project 'Gaston')"
  ],
  "log_tail": [
   "Xcode 26.3",
   "Build version 17C529",
-  "build number: 4",
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/ (in target 'Gaston' from project 'Gaston')",
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: No profiles for 'com.miapellegrini.gaston' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.miapellegrini.gaston'. (in target 'Gaston' from project 'Gaston')",
+  "build number: 5",
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Gaston has conflicting provisioning settings. Gaston is automatically signed for development, but a conflicting code signing identity Apple Distribution has been manually specified. Set the code signing identity value to \"Apple Development\" in the build settings editor, or switch to manual signing in the Signing & Capabilities editor. (in target 'Gaston' from project 'Gaston')",
   "** ARCHIVE FAILED **"
  ]
 }
