@@ -25,6 +25,7 @@ targets:
         CFBundleDisplayName: Gaston
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true             # portrait-only, no iPad multitasking
         UIUserInterfaceStyle: Light
         UIAppFonts: [Onest-Medium.ttf, Onest-SemiBold.ttf, Onest-Bold.ttf, Onest-ExtraBold.ttf]
         ITSAppUsesNonExemptEncryption: false
