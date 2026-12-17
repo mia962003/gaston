@@ -1,9 +1,17 @@
 {
- "finished_at": "2026-12-17T20:58:49.105006Z",
+ "finished_at": "2026-12-17T21:23:34.500636Z",
  "ok": false,
- "commit": "37d9c6ada67178cab9a5e142e8f14cb500671895",
- "errors": [],
+ "commit": "c6031dc991213e23afbd2142160a874f3cddee1b",
+ "errors": [
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/ (in target 'Gaston' from project 'Gaston')",
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: No profiles for 'com.miapellegrini.gaston' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.miapellegrini.gaston'. (in target 'Gaston' from project 'Gaston')"
+ ],
  "log_tail": [
-  "Missing secrets"
+  "Xcode 26.3",
+  "Build version 17C529",
+  "build number: 4",
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/ (in target 'Gaston' from project 'Gaston')",
+  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: No profiles for 'com.miapellegrini.gaston' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.miapellegrini.gaston'. (in target 'Gaston' from project 'Gaston')",
+  "** ARCHIVE FAILED **"
  ]
 }
