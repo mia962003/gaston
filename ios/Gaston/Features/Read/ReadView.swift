@@ -9,7 +9,7 @@ struct ReadView: View {
     @AppStorage("hint.pressAndHold.dismissed") private var hintDismissed = false
     @State private var path: [Article] = []
     @State private var showFilters = ScreenshotMode.screen == "filters"
-    @AppStorage("news.hiddenTopics") private var hiddenTopicsRaw = ScreenshotMode.isActive ? "Tech,Sport,Offbeat" : ""
+    @AppStorage("news.hiddenTopics") private var hiddenTopicsRaw = ScreenshotMode.screen == "filters" ? "Tech,Sport,Offbeat" : ""
 
     private var hiddenTopics: Set<Topic> {
         Set(hiddenTopicsRaw.split(separator: ",").compactMap { Topic(label: String($0)) })
