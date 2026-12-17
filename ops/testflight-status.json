@@ -1,19 +1,26 @@
 {
- "finished_at": "2026-12-17T21:38:02.564057Z",
- "ok": false,
- "commit": "640abf7d8bccb4d533d7c2afff9c244394259869",
- "errors": [
-  "error: exportArchive Validation failed. Invalid bundle. The \u201cUIInterfaceOrientationPortrait\u201d orientations were provided for the UISupportedInterfaceOrientations Info.plist key in the com.miapellegrini.gaston bundle, but you need to include all of the \u201cUIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight\u201d orientations to support iPad multitasking. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (ID: af1d7fc0-43f7-49c7-b928-74168a8be700)."
- ],
+ "finished_at": "2026-12-17T22:24:27.083217Z",
+ "ok": true,
+ "commit": "ce9388015ad9ab20da24ebad5a39d9b5361bb9fd",
+ "errors": [],
  "log_tail": [
-  "Xcode 26.3",
-  "Build version 17C529",
-  "build number: 6",
+  "Xcode 26.6",
+  "Build version 17F113",
+  "build number: 8",
   "** ARCHIVE SUCCEEDED **",
-  "2026-12-17 21:37:38.717 xcodebuild[2660:11159] Starting upload",
-  "2026-12-17 21:37:39.283 xcodebuild[2660:11233] Progress 0%: Preparing to upload \u2018Gaston.ipa\u2019\u2026",
-  "2026-12-17 21:38:02.023 xcodebuild[2660:11168] Progress 0%: Upload failed.",
-  "error: exportArchive Validation failed. Invalid bundle. The \u201cUIInterfaceOrientationPortrait\u201d orientations were provided for the UISupportedInterfaceOrientations Info.plist key in the com.miapellegrini.gaston bundle, but you need to include all of the \u201cUIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight\u201d orientations to support iPad multitasking. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (ID: af1d7fc0-43f7-49c7-b928-74168a8be700).",
-  "** EXPORT FAILED **"
+  "2026-12-17 22:22:57.780 xcodebuild[21381:56792] Starting upload",
+  "2026-12-17 22:22:58.387 xcodebuild[21381:56819] Progress 0%: Preparing to upload \u2018Gaston.ipa\u2019\u2026",
+  "2026-12-17 22:24:24.267 xcodebuild[21381:56823] Progress 0%: Requesting upload instructions from App Store Connect\u2026",
+  "2026-12-17 22:24:24.951 xcodebuild[21381:56823] Progress 0%: Preparing file for upload to App Store Connect\u2026",
+  "2026-12-17 22:24:24.961 xcodebuild[21381:56823] Progress 0%: Preparing file for upload to App Store Connect\u2026",
+  "2026-12-17 22:24:24.961 xcodebuild[21381:56823] Progress 0%: Uploading to App Store Connect\u2026",
+  "2026-12-17 22:24:24.974 xcodebuild[21381:56823] Progress 100%: Uploading to App Store Connect\u2026",
+  "2026-12-17 22:24:24.975 xcodebuild[21381:56823] Progress 100%: Uploading to App Store Connect\u2026",
+  "2026-12-17 22:24:25.297 xcodebuild[21381:56823] Progress 100%: Completing upload\u2026",
+  "2026-12-17 22:24:26.517 xcodebuild[21381:60912] Progress 100%: Uploaded package is processing.",
+  "2026-12-17 22:24:26.523 xcodebuild[21381:60912] Progress 100%: Upload succeeded.",
+  "warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.",
+  "Uploaded Gaston",
+  "** EXPORT SUCCEEDED **"
  ]
 }
