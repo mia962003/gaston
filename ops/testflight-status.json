@@ -1,15 +1,19 @@
 {
- "finished_at": "2026-12-17T21:24:52.348623Z",
+ "finished_at": "2026-12-17T21:38:02.564057Z",
  "ok": false,
- "commit": "64336587f67b1fc0c192f09662c186f5385442aa",
+ "commit": "640abf7d8bccb4d533d7c2afff9c244394259869",
  "errors": [
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Gaston has conflicting provisioning settings. Gaston is automatically signed for development, but a conflicting code signing identity Apple Distribution has been manually specified. Set the code signing identity value to \"Apple Development\" in the build settings editor, or switch to manual signing in the Signing & Capabilities editor. (in target 'Gaston' from project 'Gaston')"
+  "error: exportArchive Validation failed. Invalid bundle. The \u201cUIInterfaceOrientationPortrait\u201d orientations were provided for the UISupportedInterfaceOrientations Info.plist key in the com.miapellegrini.gaston bundle, but you need to include all of the \u201cUIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight\u201d orientations to support iPad multitasking. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (ID: af1d7fc0-43f7-49c7-b928-74168a8be700)."
  ],
  "log_tail": [
   "Xcode 26.3",
   "Build version 17C529",
-  "build number: 5",
-  "/Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj: error: Gaston has conflicting provisioning settings. Gaston is automatically signed for development, but a conflicting code signing identity Apple Distribution has been manually specified. Set the code signing identity value to \"Apple Development\" in the build settings editor, or switch to manual signing in the Signing & Capabilities editor. (in target 'Gaston' from project 'Gaston')",
-  "** ARCHIVE FAILED **"
+  "build number: 6",
+  "** ARCHIVE SUCCEEDED **",
+  "2026-12-17 21:37:38.717 xcodebuild[2660:11159] Starting upload",
+  "2026-12-17 21:37:39.283 xcodebuild[2660:11233] Progress 0%: Preparing to upload \u2018Gaston.ipa\u2019\u2026",
+  "2026-12-17 21:38:02.023 xcodebuild[2660:11168] Progress 0%: Upload failed.",
+  "error: exportArchive Validation failed. Invalid bundle. The \u201cUIInterfaceOrientationPortrait\u201d orientations were provided for the UISupportedInterfaceOrientations Info.plist key in the com.miapellegrini.gaston bundle, but you need to include all of the \u201cUIInterfaceOrientationPortrait,UIInterfaceOrientationPortraitUpsideDown,UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight\u201d orientations to support iPad multitasking. For details, visit: https://developer.apple.com/documentation/bundleresources/information_property_list/uisupportedinterfaceorientations. (ID: af1d7fc0-43f7-49c7-b928-74168a8be700).",
+  "** EXPORT FAILED **"
  ]
 }
