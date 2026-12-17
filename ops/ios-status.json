@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-17T20:26:16.060714Z",
+ "finished_at": "2026-12-17T21:07:14.190721Z",
  "ok": true,
- "commit": "b9456a632566afc618a6897be905c773f707fbd9",
+ "commit": "37d9c6ada67178cab9a5e142e8f14cb500671895",
  "errors": [],
  "log_tail": [
   "Xcode 26.3",
@@ -10,10 +10,13 @@
   "\u2699\ufe0f  Generating project...",
   "\u2699\ufe0f  Writing project...",
   "Created project at /Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj",
-  "    iPhone 17 Pro (AD54B4A4-1DA5-4A6E-9046-C4506DFA7559) (Shutdown) ",
+  "    iPhone 16e (ADADC7EF-CFC9-4333-8B2C-C71956DD34D7) (Shutdown) ",
   "** BUILD SUCCEEDED **",
   "screenshot: news",
   "screenshot: article",
-  "screenshot: filters"
+  "screenshot: filters",
+  "article 29.1% pixels differ",
+  "filters 16.3% pixels differ",
+  "news 10.3% pixels differ"
  ]
 }
