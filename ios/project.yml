@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"          # iPhone only at launch
     SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
@@ -23,6 +23,8 @@ targets:
       path: Gaston/Info.plist
       properties:
         CFBundleDisplayName: Gaston
+        CFBundleShortVersionString: $(MARKETING_VERSION)   # version shown in TestFlight
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)        # build number, set by the TestFlight workflow
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true             # portrait-only, no iPad multitasking
