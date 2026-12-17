@@ -1,15 +1,9 @@
 {
- "finished_at": "2026-12-17T23:31:47.008701Z",
+ "finished_at": "2026-12-17T23:47:41.605364Z",
  "ok": true,
- "commit": "1c17793ddf871ce5bfcb3c6839b2c30ebdcc2ab7",
+ "commit": "7cf648ffda7909fded2272cd4835c40220974371",
  "errors": [],
  "log_tail": [
-  "Xcode 27.3",
-  "Build version 27C47",
-  "\u2699\ufe0f  Generating plists...",
-  "\u2699\ufe0f  Generating project...",
-  "\u2699\ufe0f  Writing project...",
-  "Created project at /Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj",
   "    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Shutdown) ",
   "** BUILD SUCCEEDED **",
   "screenshot: news",
@@ -34,6 +28,21 @@
   "screenshot: words-discard",
   "article 26.9% pixels differ",
   "filters 16.3% pixels differ",
-  "news 8.6% pixels differ"
+  "news 8.6% pixels differ",
+  "words-choose-pack 22.6% pixels differ",
+  "words-delete 13.0% pixels differ",
+  "words-discard 14.8% pixels differ",
+  "words-empty-filters 5.1% pixels differ",
+  "words-empty-search 5.6% pixels differ",
+  "words-empty 4.8% pixels differ",
+  "words-filters 17.8% pixels differ",
+  "words-new-error 6.6% pixels differ",
+  "words-new-filled 11.2% pixels differ",
+  "words-new-matching 5.6% pixels differ",
+  "words-new 6.0% pixels differ",
+  "words-search 8.8% pixels differ",
+  "words-select 7.0% pixels differ",
+  "words-word 11.6% pixels differ",
+  "words 14.0% pixels differ"
  ]
 }
