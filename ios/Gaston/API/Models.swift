@@ -15,7 +15,7 @@ struct ArticleImage: Codable, Hashable, Sendable {
 
 struct Article: Codable, Identifiable, Hashable, Sendable {
     let id: String
-    let date: String          // Paris date, YYYY-MM-DD
+    var date: String          // Paris date, YYYY-MM-DD
     let position: Int
     let title: String
     let standfirst: String

@@ -19,6 +19,7 @@ enum ScreenshotMode {
         // Sample photos ship in the bundle; point relative URLs at the bundled file.
         return feed.articles.map { article in
             var article = article
+            article.date = ParisDate.today   // samples always read as today's news
             if let image = article.image, image.url.scheme == nil,
                let local = Bundle.main.url(forResource: image.url.deletingPathExtension().relativeString,
                                            withExtension: image.url.pathExtension) {
