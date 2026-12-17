@@ -118,7 +118,7 @@ private struct NewsFeed: View {
 
     private var countLabel: String {
         let today = visible.filter { $0.date == ParisDate.today }.count
-        switch today {
+        return switch today {
         case 0: "No new articles yet today"
         case 1: "1 article today"
         default: "\(today) articles today"
