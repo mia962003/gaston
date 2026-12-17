@@ -10,16 +10,40 @@ struct GastonApp: App {
 }
 
 struct RootView: View {
+    @State private var tab: AppTab = .read
+    @State private var newsStore = NewsStore(useSampleData: ScreenshotMode.isActive)
+
     var body: some View {
-        switch ScreenshotMode.screen {
-        case "article":
-            NavigationStack {
-                if let first = ScreenshotMode.sampleArticles().first {
-                    ArticleView(article: first)
+        ZStack(alignment: .bottom) {
+            Group {
+                switch tab {
+                case .read:
+                    if ScreenshotMode.screen == "article", let first = ScreenshotMode.sampleArticles().first {
+                        NavigationStack { ArticleView(article: first) }
+                    } else {
+                        ReadView(store: newsStore)
+                    }
+                default:
+                    ComingSoon(title: tab.title)
                 }
             }
-        default:
-            NewsListView(store: NewsStore(useSampleData: ScreenshotMode.isActive))
+            FloatingTabBar(selection: $tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)
         }
+        .ignoresSafeArea(.keyboard)
+    }
+}
+
+private struct ComingSoon: View {
+    let title: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).textRole(.pageTitle).foregroundStyle(Palette.textPrimary)
+            Text("Coming soon").textRole(.pageSubtitle).foregroundStyle(Palette.textTertiary)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .background(DecorBackground())
     }
 }

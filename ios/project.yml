@@ -26,6 +26,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
+        UIAppFonts: [Onest-Medium.ttf, Onest-SemiBold.ttf, Onest-Bold.ttf, Onest-ExtraBold.ttf]
         GastonAPIBaseURL: https://gaston-api.mia-pellegrini.workers.dev
     settings:
       base:
