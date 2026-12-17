@@ -1,0 +1,33 @@
+{
+ "finished_at": "2026-12-17T23:09:58.431094Z",
+ "ok": true,
+ "commit": "7f4704b417235e07e65c21b01042066f88e77d9e",
+ "log_tail": [
+  "kaikki: 566M, 404127 lines",
+  "frequency list: 50000 words",
+  "{",
+  " \"entries\": 87970,",
+  " \"pos_adv\": 4404,",
+  " \"pos_adj\": 18721,",
+  " \"pos_noun\": 51214,",
+  " \"form_only\": 304891,",
+  " \"skip_pos\": 11266,",
+  " \"pos_interj\": 661,",
+  " \"pos_verb\": 10973,",
+  " \"reg_formal\": 1041,",
+  " \"pos_pron\": 152,",
+  " \"pos_prep\": 294,",
+  " \"pos_article\": 10,",
+  " \"pos_det\": 66,",
+  " \"pos_num\": 196,",
+  " \"reg_slang\": 1321,",
+  " \"pos_conj\": 143,",
+  " \"reg_informal\": 2583,",
+  " \"pos_expr\": 1026,",
+  " \"pos_particle\": 8,",
+  " \"pos_contr\": 102,",
+  " \"forms_linked\": 312493",
+  "}",
+  "-rw-r--r-- 1 runner runner 72M Dec 17 23:09 /tmp/gaston-dict.sqlite"
+ ]
+}
