@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-17T23:09:58.431094Z",
+ "finished_at": "2026-12-17T23:12:53.550179Z",
  "ok": true,
- "commit": "7f4704b417235e07e65c21b01042066f88e77d9e",
+ "commit": "3f0693e2ad5c6d0f7203b3d656aa3e9f9c979590",
  "log_tail": [
   "kaikki: 566M, 404127 lines",
   "frequency list: 50000 words",
@@ -26,8 +26,9 @@
   " \"pos_expr\": 1026,",
   " \"pos_particle\": 8,",
   " \"pos_contr\": 102,",
-  " \"forms_linked\": 312493",
+  " \"forms_linked\": 312493,",
+  " \"forms\": 343426",
   "}",
-  "-rw-r--r-- 1 runner runner 72M Dec 17 23:09 /tmp/gaston-dict.sqlite"
+  "-rw-r--r-- 1 runner runner 20M Dec 17 23:12 /tmp/gaston-dict.sqlite"
  ]
 }
