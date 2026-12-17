@@ -1,8 +1,10 @@
 {
- "finished_at": "2026-12-17T17:51:33.999176Z",
- "ok": true,
- "commit": "424930c9292f7abf030e00863266f796a752de9f",
- "errors": [],
+ "finished_at": "2026-12-17T19:34:03.929933Z",
+ "ok": false,
+ "commit": "e1562226ef873cd3257fd377ebad4ab9f2321bb7",
+ "errors": [
+  "/Users/runner/work/gaston/gaston/ios/Gaston/Features/Read/ReadView.swift:126:5: error: missing return in getter for property expected to return 'String'"
+ ],
  "log_tail": [
   "Xcode 26.3",
   "Build version 17C529",
@@ -10,9 +12,8 @@
   "\u2699\ufe0f  Generating project...",
   "\u2699\ufe0f  Writing project...",
   "Created project at /Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj",
-  "    iPhone 17 Pro (364BE462-64FB-4DF8-8207-68405537E436) (Shutdown) ",
-  "** BUILD SUCCEEDED **",
-  "screenshot: news",
-  "screenshot: article"
+  "    iPhone 17 Pro (AD54B4A4-1DA5-4A6E-9046-C4506DFA7559) (Shutdown) ",
+  "/Users/runner/work/gaston/gaston/ios/Gaston/Features/Read/ReadView.swift:126:5: error: missing return in getter for property expected to return 'String'",
+  "** BUILD FAILED **"
  ]
 }
