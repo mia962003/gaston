@@ -33,8 +33,8 @@ if (fs.existsSync(draftsDir)) {
       const status = ["approved", "rejected"].includes(meta.status) ? meta.status : "draft";
       const id = `${date}-${m[2]}`;
       statements.push(
-        `INSERT INTO articles (id, date, position, title, standfirst, topic, tone, slot, body, word_count, sources, status)
-VALUES (${q(id)}, ${q(date)}, ${Number(m[1])}, ${q(meta.title)}, ${q(meta.standfirst ?? "")}, ${q(meta.topic)}, ${q(meta.tone ?? "neutral")}, ${q(meta.slot ?? "rotating")}, ${q(body)}, ${words}, ${q(JSON.stringify(meta.sources ?? []))}, ${q(status)})
+        `INSERT INTO articles (id, date, position, title, standfirst, topic, tone, slot, body, word_count, sources, status, image_keywords)
+VALUES (${q(id)}, ${q(date)}, ${Number(m[1])}, ${q(meta.title)}, ${q(meta.standfirst ?? "")}, ${q(meta.topic)}, ${q(meta.tone ?? "neutral")}, ${q(meta.slot ?? "rotating")}, ${q(body)}, ${words}, ${q(JSON.stringify(meta.sources ?? []))}, ${q(status)}, ${q(meta.image_keywords ?? "")})
 ON CONFLICT(id) DO UPDATE SET
   position = excluded.position,
   title = CASE WHEN articles.edited = 1 THEN articles.title ELSE excluded.title END,
@@ -42,6 +42,7 @@ ON CONFLICT(id) DO UPDATE SET
   body = CASE WHEN articles.edited = 1 THEN articles.body ELSE excluded.body END,
   word_count = CASE WHEN articles.edited = 1 THEN articles.word_count ELSE excluded.word_count END,
   topic = excluded.topic, tone = excluded.tone, slot = excluded.slot, sources = excluded.sources,
+  image_keywords = CASE WHEN articles.image_candidates IS NOT NULL THEN articles.image_keywords ELSE excluded.image_keywords END,
   status = CASE WHEN excluded.status = 'draft' THEN articles.status ELSE excluded.status END,
   updated_at = datetime('now');`,
       );

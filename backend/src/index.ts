@@ -14,6 +14,7 @@ import { handleAdmin } from "./admin";
 export interface Env {
   DB: D1Database;
   ADMIN_PASSWORD?: string;
+  UNSPLASH_ACCESS_KEY?: string;
 }
 
 type ArticleRow = {
@@ -29,6 +30,11 @@ type ArticleRow = {
   word_count: number;
   sources: string;
   status: string;
+  image_choice?: string;
+  image_url?: string | null;
+  image_alt?: string | null;
+  image_credit_name?: string | null;
+  image_credit_url?: string | null;
 };
 
 const JSON_HEADERS = {
@@ -59,6 +65,16 @@ function present(row: ArticleRow) {
     wordCount: row.word_count,
     sources: JSON.parse(row.sources || "[]"),
     status: row.status,
+    image:
+      row.image_choice === "chosen" && row.image_url
+        ? {
+            url: row.image_url,
+            alt: row.image_alt ?? "",
+            creditName: row.image_credit_name ?? "",
+            creditUrl: row.image_credit_url ?? "",
+            sourceUrl: "https://unsplash.com/?utm_source=gaston&utm_medium=referral",
+          }
+        : null,
   };
 }
 

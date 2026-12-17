@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// News - Article. The design was drawn for single-outlet articles with a photo;
-/// Gaston writes its own articles from several sources, so the photo is left out
-/// and "Read more on …" becomes a list of the sources.
+/// News - Article. Gaston writes its own articles from several sources, so
+/// "Read more on …" becomes a list of the sources. The photo (Unsplash, picked on
+/// the review page) is optional and always credited.
 struct ArticleView: View {
     let article: Article
     @Environment(\.dismiss) private var dismiss
@@ -19,6 +19,9 @@ struct ArticleView: View {
                         Text(article.title).textRole(.articleTitle).foregroundStyle(Palette.textPrimary)
                         Text(ParisDate.label(for: article.date)).textRole(.bodyMedium).foregroundStyle(Palette.textSecondary)
                     }
+                }
+                if let image = article.image {
+                    ArticlePhoto(image: image)
                 }
                 VStack(alignment: .leading, spacing: 16) {
                     Text(article.standfirst).textRole(.articleLead)
@@ -68,5 +71,38 @@ struct ArticleView: View {
             }
         }
         .padding(.top, 8)
+    }
+}
+
+/// 200pt photo, radius lg, with the credit Unsplash requires.
+private struct ArticlePhoto: View {
+    let image: ArticleImage
+
+    private var credit: AttributedString {
+        var name = AttributedString(image.creditName)
+        name.link = image.creditUrl
+        var unsplash = AttributedString("Unsplash")
+        unsplash.link = image.sourceUrl
+        return AttributedString("Photo: ") + name + AttributedString(" / ") + unsplash
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            AsyncImage(url: image.url) { phase in
+                switch phase {
+                case .success(let img): img.resizable().scaledToFill()
+                default: Palette.surfaceSelected
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 200)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
+            .accessibilityLabel(image.alt)
+
+            Text(credit)
+                .font(.custom(OnestWeight.medium.rawValue, size: 14, relativeTo: .footnote))
+                .foregroundStyle(Palette.textTertiary)
+                .tint(Palette.textTertiary)
+        }
     }
 }

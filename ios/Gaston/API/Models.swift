@@ -5,6 +5,14 @@ struct ArticleSource: Codable, Hashable, Sendable {
     let url: URL
 }
 
+struct ArticleImage: Codable, Hashable, Sendable {
+    let url: URL
+    let alt: String
+    let creditName: String
+    let creditUrl: URL
+    let sourceUrl: URL
+}
+
 struct Article: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let date: String          // Paris date, YYYY-MM-DD
@@ -16,6 +24,7 @@ struct Article: Codable, Identifiable, Hashable, Sendable {
     let body: String
     let wordCount: Int
     let sources: [ArticleSource]
+    var image: ArticleImage? = nil
 
     /// Body split into paragraphs (blank-line separated in the API).
     var paragraphs: [String] {

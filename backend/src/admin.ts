@@ -2,6 +2,7 @@
 // Password-protected (Worker secret ADMIN_PASSWORD). The login sets a signed cookie for 180 days.
 
 import type { Env } from "./index";
+import { searchPhotos, reportDownload, type Candidate } from "./unsplash";
 
 const COOKIE = "gaston_admin";
 
@@ -19,6 +20,14 @@ type Row = {
   sources: string;
   status: string;
   edited: number;
+  image_keywords: string;
+  image_candidates: string | null;
+  image_candidates_page: number;
+  image_choice: string;
+  image_url: string | null;
+  image_alt: string | null;
+  image_credit_name: string | null;
+  image_credit_url: string | null;
 };
 
 async function sign(secret: string): Promise<string> {
@@ -93,6 +102,18 @@ function page(title: string, content: string): Response {
   input:focus, textarea:focus { outline:none; border:2px solid var(--blue); }
   .empty { color:var(--faint); }
   .summary { font-size:14px; color:var(--muted); }
+  .photo { margin:12px 0; }
+  .photo img.chosen { width:100%; height:200px; object-fit:cover; border-radius:16px; display:block; }
+  .credit { font-size:13px; color:var(--faint); margin-top:4px; }
+  .credit a { color:var(--faint); }
+  .strip { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .strip button { padding:0; height:auto; border-radius:10px; overflow:hidden; background:none; }
+  .strip img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+  .photo-actions { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .small { height:36px; font-size:14px; padding:0 12px; }
+  .photo form { display:flex; gap:6px; margin-top:8px; }
+  .photo form input { height:36px; padding:6px 10px; border-radius:10px; font-size:14px; }
+  .label { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px; }
 </style>
 </head><body><main>${content}</main>
 <script>
@@ -101,6 +122,12 @@ function page(title: string, content: string): Response {
     if (!res.ok) { alert("That didn't work. Try again."); return false; }
     return true;
   }
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest("form.search");
+    if (!f) return;
+    e.preventDefault();
+    if (await post(f.action, { action: "search", q: f.q.value })) location.reload();
+  });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button[data-act]");
     if (!b) return;
@@ -108,6 +135,10 @@ function page(title: string, content: string): Response {
     if (b.dataset.act === "edit") { card.classList.toggle("editing"); return; }
     if (b.dataset.act === "all") {
       if (confirm("Approve every draft for this day?") && await post(b.dataset.url, {})) location.reload();
+      return;
+    }
+    if (b.dataset.act === "photo") {
+      if (await post(b.dataset.url, { action: b.dataset.action, photo: b.dataset.photo || "" })) location.reload();
       return;
     }
     if (await post(b.dataset.url, { status: b.dataset.act })) location.reload();
@@ -144,6 +175,7 @@ function card(row: Row): string {
         <span class="tag">${row.word_count} words</span>
         ${row.edited ? '<span class="tag">edited</span>' : ""}
       </div>
+      ${photoBlock(row)}
       <h3>${esc(row.title)}</h3>
       <p class="stand">${esc(row.standfirst)}</p>
       <div class="body">${paragraphs(row.body)}</div>
@@ -166,10 +198,86 @@ function card(row: Row): string {
   </article>`;
 }
 
+function photoBlock(row: Row): string {
+  const url = `/admin/articles/${encodeURIComponent(row.id)}/photo`;
+  const btn = (action: string, label: string, cls = "edit small", photo = "") =>
+    `<button class="${cls}" data-act="photo" data-action="${action}" data-photo="${esc(photo)}" data-url="${url}">${label}</button>`;
+  if (row.image_choice === "chosen" && row.image_url) {
+    return `<div class="photo">
+      <img class="chosen" src="${esc(row.image_url)}" alt="${esc(row.image_alt ?? "")}">
+      <div class="credit">Photo: <a href="${esc(row.image_credit_url ?? "")}" target="_blank">${esc(row.image_credit_name ?? "")}</a> / Unsplash</div>
+      <div class="photo-actions">${btn("reset", "Change photo")}${btn("none", "No photo")}</div>
+    </div>`;
+  }
+  if (row.image_choice === "none") {
+    return `<div class="photo"><div class="photo-actions">${btn("reset", "Add a photo")}</div></div>`;
+  }
+  const candidates: Candidate[] = row.image_candidates ? JSON.parse(row.image_candidates) : [];
+  const strip = candidates.length
+    ? `<div class="strip">${candidates
+        .map((c) => `<button data-act="photo" data-action="choose" data-photo="${esc(c.id)}" data-url="${url}"><img src="${esc(c.thumb)}" alt="${esc(c.alt)}" loading="lazy"></button>`)
+        .join("")}</div>`
+    : `<p class="empty">No photos found for "${esc(row.image_keywords)}".</p>`;
+  return `<div class="photo">
+    <div class="label">Pick a photo (tap one)</div>
+    ${strip}
+    <div class="photo-actions">${candidates.length ? btn("more", "More photos") : ""}${btn("none", "No photo")}</div>
+    <form class="search" action="${url}"><input type="text" name="q" value="${esc(row.image_keywords)}" placeholder="Other keywords, in English"><button class="edit small" type="submit">Search</button></form>
+  </div>`;
+}
+
+async function fillCandidates(env: Env, rows: Row[]): Promise<void> {
+  if (!env.UNSPLASH_ACCESS_KEY) return;
+  for (const row of rows) {
+    if (row.image_choice !== "pending" || row.image_candidates !== null || !row.image_keywords || row.status === "rejected") continue;
+    try {
+      const found = await searchPhotos(env.UNSPLASH_ACCESS_KEY, row.image_keywords, 1);
+      row.image_candidates = JSON.stringify(found);
+      row.image_candidates_page = 1;
+      await env.DB.prepare(`UPDATE articles SET image_candidates = ?, image_candidates_page = 1 WHERE id = ?`).bind(row.image_candidates, row.id).run();
+    } catch {
+      break; // rate limit or network: try again on the next page load
+    }
+  }
+}
+
+async function handlePhoto(request: Request, env: Env, id: string): Promise<Response> {
+  const form = await request.formData();
+  const action = String(form.get("action"));
+  const row = await env.DB.prepare(`SELECT * FROM articles WHERE id = ?`).bind(id).first<Row>();
+  if (!row) return new Response("not found", { status: 404 });
+  const key = env.UNSPLASH_ACCESS_KEY;
+
+  if (action === "none") {
+    await env.DB.prepare(`UPDATE articles SET image_choice = 'none' WHERE id = ?`).bind(id).run();
+  } else if (action === "reset") {
+    await env.DB.prepare(`UPDATE articles SET image_choice = 'pending' WHERE id = ?`).bind(id).run();
+  } else if (action === "choose") {
+    const candidates: Candidate[] = row.image_candidates ? JSON.parse(row.image_candidates) : [];
+    const c = candidates.find((x) => x.id === String(form.get("photo")));
+    if (!c) return new Response("photo not found", { status: 400 });
+    await env.DB.prepare(
+      `UPDATE articles SET image_choice = 'chosen', image_id = ?, image_url = ?, image_alt = ?, image_credit_name = ?, image_credit_url = ?, updated_at = datetime('now') WHERE id = ?`,
+    ).bind(c.id, c.url, c.alt, c.creditName, c.creditUrl, id).run();
+    if (key) await reportDownload(key, c.downloadLocation);
+  } else if (action === "more" || action === "search") {
+    if (!key) return new Response("Unsplash key missing", { status: 500 });
+    const query = action === "search" ? String(form.get("q") ?? "").trim() || row.image_keywords : row.image_keywords;
+    const page = action === "search" ? 1 : row.image_candidates_page + 1;
+    const found = await searchPhotos(key, query, page);
+    await env.DB.prepare(`UPDATE articles SET image_keywords = ?, image_candidates = ?, image_candidates_page = ?, image_choice = 'pending' WHERE id = ?`)
+      .bind(query, JSON.stringify(found), page, id).run();
+  } else {
+    return new Response("bad action", { status: 400 });
+  }
+  return new Response("ok");
+}
+
 async function reviewPage(env: Env): Promise<Response> {
   const { results } = await env.DB.prepare(
     `SELECT * FROM articles WHERE date >= date('now', '-7 days') ORDER BY date DESC, position ASC`,
   ).all<Row>();
+  await fillCandidates(env, results);
   if (!results.length) {
     return page("Gaston review", `<h1>Gaston review</h1><p class="empty">No articles in the last 7 days yet. Drafts arrive every night around 22:00 (Brasília time).</p>`);
   }
@@ -223,6 +331,9 @@ export async function handleAdmin(request: Request, env: Env, path: string): Pro
       .run();
     return new Response("ok");
   }
+
+  const photo = path.match(/^\/admin\/articles\/([\w-]+)\/photo$/);
+  if (photo && request.method === "POST") return handlePhoto(request, env, photo[1]);
 
   const edit = path.match(/^\/admin\/articles\/([\w-]+)$/);
   if (edit && request.method === "POST") {
