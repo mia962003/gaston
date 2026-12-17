@@ -52,11 +52,13 @@ struct CircleIconButton: View {
 }
 
 enum TagStyle {
-    case topic, knownHigh, knownMid, knownLow
+    case topic(Topic), known, knownOnBg, knownHigh, knownMid, knownLow
 
     var background: Color {
         switch self {
-        case .topic: Palette.surfaceSelected
+        case .topic(let t): t.colors.bg
+        case .known: Palette.knownBg
+        case .knownOnBg: Palette.chipOnBg
         case .knownHigh: Palette.knownHighBg
         case .knownMid: Palette.knownMidBg
         case .knownLow: Palette.knownLowBg
@@ -65,7 +67,8 @@ enum TagStyle {
 
     var foreground: Color {
         switch self {
-        case .topic: Palette.textLink
+        case .topic(let t): t.colors.icon
+        case .known, .knownOnBg: Palette.knownText
         case .knownHigh: Palette.knownHighText
         case .knownMid: Palette.knownMidText
         case .knownLow: Palette.knownLowText
@@ -76,7 +79,7 @@ enum TagStyle {
 /// Tag: radius 6, 14pt in lists, 16pt on focused screens.
 struct Tag: View {
     let text: String
-    var style: TagStyle = .topic
+    var style: TagStyle = .known
     var focused = false
 
     var body: some View {

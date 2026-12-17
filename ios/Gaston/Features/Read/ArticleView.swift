@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// News - Article. Gaston writes its own articles from several sources, so
-/// "Read more on …" becomes a list of the sources. The photo (Unsplash, picked on
-/// the review page) is optional and always credited.
+/// News - Article. The photo (Unsplash, picked on the review page) is optional
+/// and always credited, as Unsplash requires.
 struct ArticleView: View {
     let article: Article
     @Environment(\.dismiss) private var dismiss
@@ -13,7 +12,10 @@ struct ArticleView: View {
                 topBar
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 8) {
-                        Tag(text: article.topic, focused: true)
+                        if let topic = Topic(label: article.topic) {
+                            Tag(text: topic.label, style: .topic(topic), focused: true)
+                        }
+                        // "% known" tag (style .knownOnBg) comes back with known-word tracking.
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(article.title).textRole(.articleTitle).foregroundStyle(Palette.textPrimary)
@@ -24,14 +26,13 @@ struct ArticleView: View {
                     ArticlePhoto(image: image)
                 }
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(article.standfirst).textRole(.articleLead)
+                    Text(article.standfirst).textRole(.articleBody)
                     ForEach(Array(article.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                         Text(paragraph).textRole(.articleBody)
                     }
                 }
                 .foregroundStyle(Palette.textPrimary)
                 .textSelection(.enabled)
-                sources
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -48,29 +49,11 @@ struct ArticleView: View {
                 dismiss()
             }
             Spacer()
-            Text("Gaston").textRole(.navTitle).foregroundStyle(Palette.textPrimary)
+            Text("Gaston news").textRole(.navTitle).foregroundStyle(Palette.textPrimary)
             Spacer()
             Color.clear.frame(width: 50, height: 50)
         }
         .frame(height: 50)
-    }
-
-    private var sources: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(article.sources.count == 1 ? "Written by Gaston from 1 source" : "Written by Gaston from \(article.sources.count) sources")
-                .textRole(.bodyMedium)
-                .foregroundStyle(Palette.textSecondary)
-            ForEach(article.sources, id: \.self) { source in
-                Link(destination: source.url) {
-                    HStack(spacing: 10) {
-                        Icon(name: "icon-external-link", size: 20)
-                        Text(source.outlet).textRole(.linkSemibold)
-                    }
-                    .foregroundStyle(Palette.textLink)
-                }
-            }
-        }
-        .padding(.top, 8)
     }
 }
 

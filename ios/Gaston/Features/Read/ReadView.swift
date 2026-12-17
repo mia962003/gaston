@@ -8,6 +8,12 @@ struct ReadView: View {
     @State private var section: ReadSection = .news
     @AppStorage("hint.pressAndHold.dismissed") private var hintDismissed = false
     @State private var path: [Article] = []
+    @State private var showFilters = ScreenshotMode.screen == "filters"
+    @AppStorage("news.hiddenTopics") private var hiddenTopicsRaw = ScreenshotMode.isActive ? "Tech,Sport,Offbeat" : ""
+
+    private var hiddenTopics: Set<Topic> {
+        Set(hiddenTopicsRaw.split(separator: ",").compactMap { Topic(label: String($0)) })
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -23,7 +29,7 @@ struct ReadView: View {
                             .transition(.opacity.combined(with: .move(edge: .top)))
                         }
                         switch section {
-                        case .news: NewsFeed(store: store)
+                        case .news: NewsFeed(store: store, hiddenTopics: hiddenTopics) { showFilters = true }
                         case .posts: PostsPlaceholder()
                         }
                     }
@@ -38,6 +44,11 @@ struct ReadView: View {
             .navigationDestination(for: Article.self) { ArticleView(article: $0) }
             .task { if store.articles.isEmpty { await store.refresh() } }
             .refreshable { await store.refresh() }
+            .sheet(isPresented: $showFilters) {
+                FiltersSheet(hidden: hiddenTopics) { newHidden in
+                    hiddenTopicsRaw = Topic.allCases.filter { newHidden.contains($0) }.map(\.label).joined(separator: ",")
+                }
+            }
         }
     }
 
@@ -57,13 +68,22 @@ struct ReadView: View {
 
 private struct NewsFeed: View {
     let store: NewsStore
+    let hiddenTopics: Set<Topic>
+    let onFilter: () -> Void
+
+    private var visible: [Article] {
+        store.articles.filter { article in
+            guard let topic = Topic(label: article.topic) else { return true }
+            return !hiddenTopics.contains(topic)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Text(countLabel).textRole(.bodyMedium).foregroundStyle(Palette.textTertiary)
                 Spacer()
-                Button(action: { /* TODO: News - Filters screen */ }) {
+                Button(action: onFilter) {
                     HStack(spacing: 10) {
                         Icon(name: "icon-filter", size: 20)
                         Text("Filter").textRole(.linkSemibold)
@@ -81,7 +101,7 @@ private struct NewsFeed: View {
                 Text(message).textRole(.bodyMedium).foregroundStyle(Palette.textTertiary)
             }
 
-            ForEach(store.articles) { article in
+            ForEach(visible) { article in
                 NavigationLink(value: article) {
                     NewsCard(article: article)
                 }
@@ -97,24 +117,28 @@ private struct NewsFeed: View {
     }
 
     private var countLabel: String {
-        switch store.todayCount {
+        let today = visible.filter { $0.date == ParisDate.today }.count
+        switch today {
         case 0: "No new articles yet today"
         case 1: "1 article today"
-        default: "\(store.todayCount) articles today"
+        default: "\(today) articles today"
         }
     }
 }
 
 struct NewsCard: View {
     let article: Article
+    private var topic: Topic? { Topic(label: article.topic) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 HStack(spacing: 12) {
-                    GastonAvatar()
+                    if let topic {
+                        TopicTile(topic: topic)
+                    }
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Gaston").textRole(.cardSource).foregroundStyle(Palette.textPrimary)
+                        Text(article.topic).textRole(.topicLabel).foregroundStyle(topic?.colors.icon ?? Palette.textPrimary)
                         Text(ParisDate.label(for: article.date)).textRole(.cardMeta).foregroundStyle(Palette.textSecondary)
                     }
                 }
@@ -131,26 +155,13 @@ struct NewsCard: View {
                     .foregroundStyle(Palette.textTertiary)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
-                HStack(spacing: 6) {
-                    Tag(text: article.topic)
-                }
+                // "% known" tag (Tag(text: "94% known")) comes back with known-word tracking.
             }
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Palette.surfaceDefault, in: RoundedRectangle(cornerRadius: Radius.lg))
         .contentShape(RoundedRectangle(cornerRadius: Radius.lg))
-    }
-}
-
-/// Placeholder until the Gaston mascot avatar is exported from Figma.
-struct GastonAvatar: View {
-    var body: some View {
-        Text("G")
-            .font(.custom(OnestWeight.bold.rawValue, size: 18))
-            .foregroundStyle(Palette.textLink)
-            .frame(width: 40, height: 40)
-            .background(Palette.surfaceSelected, in: Circle())
     }
 }
 

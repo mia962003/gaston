@@ -41,6 +41,13 @@ enum Palette {
     static let knownMidText = Color(hex: 0x7A5300)
     static let knownLowBg = Color(hex: 0xF3E1EE)
     static let knownLowText = Color(hex: 0x7A2E66)
+    // known tags are neutral grey since the 17 Dec update
+    static let knownBg = Color(hex: 0xEEF0F6)
+    static let knownText = Color(hex: 0x5E6889)
+    static let chipOnBg = Color(hex: 0xFFFFFF)          // surface/chip-on-bg
+    static let bgOverlay = Color(hex: 0x000000, opacity: 0.3)
+    static let borderGrabber = Color(hex: 0xBEC9E9)
+    static let ctaPrimaryBg = Color(hex: 0x19339E)
 }
 
 enum Radius {
@@ -97,6 +104,10 @@ struct TextRole {
     static let articleTitle = TextRole(weight: .semibold, size: 24, lineHeight: 28.8, relativeTo: .title2)
     static let articleBody = TextRole(weight: .medium, size: 18, lineHeight: 27)
     static let articleLead = TextRole(weight: .semibold, size: 18, lineHeight: 27)
+    static let topicLabel = TextRole(weight: .bold, size: 18, lineHeight: nil, relativeTo: .headline)
+    static let sheetTitle = TextRole(weight: .bold, size: 24, lineHeight: nil, tracking: -0.5, relativeTo: .title2)
+    static let sectionTitle = TextRole(weight: .bold, size: 18, lineHeight: nil, tracking: -0.5, relativeTo: .headline)
+    static let rowLabel = TextRole(weight: .semibold, size: 16, lineHeight: nil, tracking: -0.5)
     static let tabLabel = TextRole(weight: .semibold, size: 10.5, lineHeight: 15.75, relativeTo: .caption2)
     static let tabLabelSelected = TextRole(weight: .bold, size: 10.5, lineHeight: 15.75, relativeTo: .caption2)
 }
