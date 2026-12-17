@@ -120,3 +120,9 @@ extension View {
             .padding(.vertical, role.extraLineSpacing / 2)
     }
 }
+
+enum Layout {
+    /// Space between the status bar (top safe area) and the page content.
+    /// Figma has 8 (status bar 62, content at 70); raised to 16 after testing on a phone.
+    static let pageTop: CGFloat = 16
+}

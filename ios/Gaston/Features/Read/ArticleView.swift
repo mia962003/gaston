@@ -37,7 +37,7 @@ struct ArticleView: View {
                 .textSelection(.enabled)
             }
             .padding(.horizontal, 20)
-            .padding(.top, 8)
+            .padding(.top, Layout.pageTop)
             .padding(.bottom, 108)
         }
         .scrollIndicators(.hidden)

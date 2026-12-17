@@ -27,7 +27,9 @@ struct RootView: View {
                     ComingSoon(title: tab.title)
                 }
             }
+            // 24 pt from the bottom edge of the screen, as in Figma (not from the safe area).
             FloatingTabBar(selection: $tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)
+                .ignoresSafeArea(edges: .bottom)
         }
         .ignoresSafeArea(.keyboard)
     }
@@ -43,7 +45,7 @@ private struct ComingSoon: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
-        .padding(.top, 8)
+        .padding(.top, Layout.pageTop)
         .background(DecorBackground())
     }
 }

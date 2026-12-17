@@ -2,7 +2,8 @@ name: TestFlight
 
 # Archives the app unsigned, then the export signs it for distribution with the App Store Connect API key (Apple manages the
 # certificates), and uploads it to TestFlight. Result goes to ops/testflight-status.json.
-# Runs on each app change. Needs secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
+# Only uploads when the commit message contains [testflight] (or when run by hand).
+# Needs secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, APPLE_TEAM_ID.
 
 on:
   workflow_dispatch:
@@ -19,6 +20,7 @@ concurrency:
 
 jobs:
   upload:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[testflight]')
     runs-on: macos-26-intel   # Intel pool: Apple Silicon Macs are often full
     timeout-minutes: 45
     env:
