@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-17T23:03:13.719244Z",
- "ok": true,
- "commit": "03e27ce8dfd4fc3658dfcc81ec04eb4167e7dfa4",
+ "finished_at": "2026-12-17T23:08:00.352305Z",
+ "ok": false,
+ "commit": "85ade4e66afcaf655326d7523a01418970e8f27d",
  "errors": [],
  "log_tail": [
   "Xcode 26.3",
@@ -11,12 +11,6 @@
   "\u2699\ufe0f  Writing project...",
   "Created project at /Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj",
   "    iPhone 16e (5C93EBEC-7E39-449D-9332-247DC56EA30E) (Shutdown) ",
-  "** BUILD SUCCEEDED **",
-  "screenshot: news",
-  "screenshot: article",
-  "screenshot: filters",
-  "article 24.0% pixels differ",
-  "filters 17.1% pixels differ",
-  "news 5.6% pixels differ"
+  "** BUILD SUCCEEDED **"
  ]
 }
