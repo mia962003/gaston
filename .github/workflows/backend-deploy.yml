@@ -23,6 +23,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
     defaults:
       run:
         working-directory: backend
@@ -57,6 +58,14 @@ jobs:
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/wrangler-deploy.log | head -1)
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
+      - name: Set review page password
+        run: |
+          if [ -n "$ADMIN_PASSWORD" ]; then
+            printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD > /dev/null && echo "Review password set" >> /tmp/deploy.log
+          else
+            echo "Review password not set: GitHub secret ADMIN_PASSWORD is missing" >> /tmp/deploy.log
+          fi
+
       - name: Sync news drafts
         run: |
           node scripts/drafts-to-sql.mjs ../news/drafts /tmp/drafts.sql 2>&1 | tee -a /tmp/deploy.log
@@ -78,8 +87,8 @@ jobs:
               url:process.env.URL||null,
               commit:process.env.GITHUB_SHA,
               d1_id_found:Boolean(process.env.D1_ID),
-              secrets_present:{api_token:Boolean(process.env.CLOUDFLARE_API_TOKEN),account_id:Boolean(process.env.CLOUDFLARE_ACCOUNT_ID)},
-              log_tail:log.split("\n").filter(l=>!/token/i.test(l)).slice(-60)
+              secrets_present:{api_token:Boolean(process.env.CLOUDFLARE_API_TOKEN),account_id:Boolean(process.env.CLOUDFLARE_ACCOUNT_ID),admin_password:Boolean(process.env.ADMIN_PASSWORD)},
+              log_tail:log.split("\n").filter(l=>!/token|password=/i.test(l)).slice(-60)
             };
             fs.writeFileSync("ops/backend-status.json",JSON.stringify(status,null,1));'
           git config user.name "gaston-bot"

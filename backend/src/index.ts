@@ -7,9 +7,13 @@
 // GET /v1/news/:id                  → one approved article
 //
 // During development, add ?drafts=1 to include drafts (never rejected articles).
+// /admin is the password-protected review page (see admin.ts).
+
+import { handleAdmin } from "./admin";
 
 export interface Env {
   DB: D1Database;
+  ADMIN_PASSWORD?: string;
 }
 
 type ArticleRow = {
@@ -65,7 +69,9 @@ function statusFilter(url: URL): string {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "");
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, path);
 
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 

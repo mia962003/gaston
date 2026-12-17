@@ -3,7 +3,7 @@
 //
 // Content fields always follow the file. The status only changes when the file says
 // approved or rejected, so an approval made later in the review page is never undone
-// by a re-sync of a file that still says "draft".
+// by a re-sync of a file that still says "draft". Text edited in the review page is kept too.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -36,9 +36,12 @@ if (fs.existsSync(draftsDir)) {
         `INSERT INTO articles (id, date, position, title, standfirst, topic, tone, slot, body, word_count, sources, status)
 VALUES (${q(id)}, ${q(date)}, ${Number(m[1])}, ${q(meta.title)}, ${q(meta.standfirst ?? "")}, ${q(meta.topic)}, ${q(meta.tone ?? "neutral")}, ${q(meta.slot ?? "rotating")}, ${q(body)}, ${words}, ${q(JSON.stringify(meta.sources ?? []))}, ${q(status)})
 ON CONFLICT(id) DO UPDATE SET
-  position = excluded.position, title = excluded.title, standfirst = excluded.standfirst,
-  topic = excluded.topic, tone = excluded.tone, slot = excluded.slot, body = excluded.body,
-  word_count = excluded.word_count, sources = excluded.sources,
+  position = excluded.position,
+  title = CASE WHEN articles.edited = 1 THEN articles.title ELSE excluded.title END,
+  standfirst = CASE WHEN articles.edited = 1 THEN articles.standfirst ELSE excluded.standfirst END,
+  body = CASE WHEN articles.edited = 1 THEN articles.body ELSE excluded.body END,
+  word_count = CASE WHEN articles.edited = 1 THEN articles.word_count ELSE excluded.word_count END,
+  topic = excluded.topic, tone = excluded.tone, slot = excluded.slot, sources = excluded.sources,
   status = CASE WHEN excluded.status = 'draft' THEN articles.status ELSE excluded.status END,
   updated_at = datetime('now');`,
       );
