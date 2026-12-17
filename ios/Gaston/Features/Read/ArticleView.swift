@@ -15,7 +15,9 @@ struct ArticleView: View {
                         if let topic = Topic(label: article.topic) {
                             Tag(text: topic.label, style: .topic(topic), focused: true)
                         }
-                        // "% known" tag (style .knownOnBg) comes back with known-word tracking.
+                        if let known = article.knownPercent {
+                            Tag(text: "\(known)% known", style: .knownOnBg, focused: true)
+                        }
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(article.title).textRole(.articleTitle).foregroundStyle(Palette.textPrimary)

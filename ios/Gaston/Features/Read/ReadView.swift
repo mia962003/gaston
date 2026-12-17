@@ -143,7 +143,7 @@ struct NewsCard: View {
                     }
                 }
                 Spacer()
-                Icon(name: "icon-more", size: 26).foregroundStyle(Palette.textTertiary)
+                Icon(name: "icon-more", size: 26).foregroundStyle(Palette.textSecondary)
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text(article.title)
@@ -155,7 +155,9 @@ struct NewsCard: View {
                     .foregroundStyle(Palette.textTertiary)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
-                // "% known" tag (Tag(text: "94% known")) comes back with known-word tracking.
+                if let known = article.knownPercent {
+                    Tag(text: "\(known)% known", style: .known)
+                }
             }
         }
         .padding(20)

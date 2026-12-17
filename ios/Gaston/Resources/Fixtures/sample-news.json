@@ -19,7 +19,8 @@
      "outlet": "Clubic",
      "url": "https://www.clubic.com"
     }
-   ]
+   ],
+   "knownPercent": 94
   },
   {
    "id": "2026-12-17-prime-noel",
@@ -36,7 +37,8 @@
      "outlet": "info.gouv.fr",
      "url": "https://www.info.gouv.fr"
     }
-   ]
+   ],
+   "knownPercent": 84
   },
   {
    "id": "2026-12-16-marchand",
@@ -53,7 +55,8 @@
      "outlet": "AFP",
      "url": "https://www.afp.com"
     }
-   ]
+   ],
+   "knownPercent": 76
   }
  ]
 }

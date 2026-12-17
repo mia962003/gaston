@@ -154,7 +154,7 @@ struct HintBanner: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Icon(name: "icon-info").foregroundStyle(Palette.textPrimary)
+            Icon(name: "icon-info").foregroundStyle(Palette.textLink)
             Text(text)
                 .textRole(.bodyMedium)
                 .foregroundStyle(Palette.textPrimary)
