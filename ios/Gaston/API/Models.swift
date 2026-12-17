@@ -1,0 +1,30 @@
+import Foundation
+
+struct ArticleSource: Codable, Hashable, Sendable {
+    let outlet: String
+    let url: URL
+}
+
+struct Article: Codable, Identifiable, Hashable, Sendable {
+    let id: String
+    let date: String          // Paris date, YYYY-MM-DD
+    let position: Int
+    let title: String
+    let standfirst: String
+    let topic: String
+    let tone: String
+    let body: String
+    let wordCount: Int
+    let sources: [ArticleSource]
+
+    /// Body split into paragraphs (blank-line separated in the API).
+    var paragraphs: [String] {
+        body.components(separatedBy: "\n\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+}
+
+struct NewsFeedResponse: Codable, Sendable {
+    let articles: [Article]
+}

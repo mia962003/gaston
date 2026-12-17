@@ -1,0 +1,104 @@
+name: iOS build
+
+# Builds the app for the simulator, takes a screenshot of each screen listed in
+# ios/screenshots.txt, and commits them to ios/screenshots/ with a status file
+# (ops/ios-status.json), so builds can be reviewed without opening Actions logs.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pick the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -z "$XCODE" ] && XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version | tee /tmp/build.log
+
+      - name: Generate the Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate 2>&1 | tee -a /tmp/build.log
+
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json,sys
+          devs=[d for rt,ds in json.load(sys.stdin)["devices"].items() if "iOS" in rt for d in ds]
+          pref=[d for d in devs if d["name"].startswith("iPhone") and "Pro" in d["name"] and "Max" not in d["name"]] or [d for d in devs if d["name"].startswith("iPhone")]
+          print(sorted(pref,key=lambda d:d["name"])[-1]["udid"])')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$UDID" | tee -a /tmp/build.log
+
+      - name: Build
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project Gaston.xcodeproj -scheme Gaston -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/xcodebuild.log | grep -E "error:|warning: .*Swift|BUILD" | tee -a /tmp/build.log
+
+      - name: Take screenshots
+        working-directory: ios
+        run: |
+          UDID=${{ steps.sim.outputs.udid }}
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          APP=$(find build/Build/Products -name "Gaston.app" -maxdepth 3 | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p screenshots
+          rm -f screenshots/*.png
+          while read -r SCREEN; do
+            [ -z "$SCREEN" ] && continue
+            xcrun simctl terminate "$UDID" com.miapellegrini.gaston 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.miapellegrini.gaston -screenshot "$SCREEN"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/$SCREEN.png"
+            echo "screenshot: $SCREEN" >> /tmp/build.log
+          done < screenshots.txt
+
+      - name: Write status and commit
+        if: always()
+        run: |
+          mkdir -p ops
+          python3 - <<'PY'
+          import json, os, datetime
+          log = open("/tmp/build.log").read().splitlines() if os.path.exists("/tmp/build.log") else []
+          errors = []
+          if os.path.exists("/tmp/xcodebuild.log"):
+              errors = [l for l in open("/tmp/xcodebuild.log").read().splitlines() if "error:" in l][:40]
+          json.dump({
+              "finished_at": datetime.datetime.utcnow().isoformat() + "Z",
+              "ok": os.environ["JOB_STATUS"] == "success",
+              "commit": os.environ["GITHUB_SHA"],
+              "errors": errors,
+              "log_tail": log[-40:],
+          }, open("ops/ios-status.json", "w"), indent=1)
+          PY
+          git config user.name "gaston-bot"
+          git config user.email "gaston-bot@users.noreply.github.com"
+          git add ops/ios-status.json ios/screenshots 2>/dev/null || git add ops/ios-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "iOS build status and screenshots"
+          git pull --rebase --autostash origin main && git push
+        env:
+          JOB_STATUS: ${{ job.status }}

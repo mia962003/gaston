@@ -1,0 +1,59 @@
+{
+ "articles": [
+  {
+   "id": "2026-12-17-fin-2g",
+   "date": "2026-12-17",
+   "position": 1,
+   "title": "Après 34 ans, la 2G s'éteint en France",
+   "standfirst": "Depuis le 16 décembre, il n'y a plus de réseau 2G en France métropolitaine. Une page de l'histoire du téléphone portable se tourne.",
+   "topic": "Tech",
+   "tone": "neutral",
+   "body": "La 2G, c'est la technologie qui a permis les premiers appels et les premiers SMS sur nos portables. Elle fonctionnait en France depuis 34 ans.\n\nLa fin s'est faite en plusieurs étapes. Orange a commencé par Nice le 22 septembre, puis a coupé presque tout son réseau 2G le 20 octobre. SFR et Bouygues Telecom ont suivi : ils ont éteint leurs derniers émetteurs entre le 1er et le 15 décembre.\n\nPourquoi l'arrêter ? Les fréquences libérées servent maintenant à la 4G et à la 5G, plus rapides.",
+   "wordCount": 86,
+   "sources": [
+    {
+     "outlet": "Arcep",
+     "url": "https://www.arcep.fr"
+    },
+    {
+     "outlet": "Clubic",
+     "url": "https://www.clubic.com"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-prime-noel",
+   "date": "2026-12-17",
+   "position": 2,
+   "title": "La prime de Noël arrive sur les comptes",
+   "standfirst": "Depuis le 15 décembre, plus de deux millions de foyers reçoivent la prime de Noël. Aucune démarche n'est nécessaire.",
+   "topic": "Économie",
+   "tone": "neutral",
+   "body": "Cette aide de fin d'année existe depuis 1998. Elle concerne les personnes qui touchaient en novembre le RSA, l'ASS ou l'AER.\n\nCombien ? Pour une personne seule au RSA, c'est 152,45 euros. Le montant augmente avec la taille du foyer.",
+   "wordCount": 48,
+   "sources": [
+    {
+     "outlet": "info.gouv.fr",
+     "url": "https://www.info.gouv.fr"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-marchand",
+   "date": "2026-12-16",
+   "position": 1,
+   "title": "Natation : la semaine record de Léon Marchand",
+   "standfirst": "Aux Mondiaux en petit bassin à Pékin, Léon Marchand a tout écrasé : trois titres et plusieurs records du monde.",
+   "topic": "Sport",
+   "tone": "positive",
+   "body": "Le nageur toulousain participait pour la première fois à ces championnats, qui se nagent dans des bassins de 25 mètres.\n\nL'équipe de France a aussi brillé : six médailles et la troisième place du classement des nations.",
+   "wordCount": 40,
+   "sources": [
+    {
+     "outlet": "AFP",
+     "url": "https://www.afp.com"
+    }
+   ]
+  }
+ ]
+}

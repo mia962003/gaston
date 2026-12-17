@@ -5,3 +5,5 @@ node_modules/
 .wrangler/
 backend/.wrangler/
 backend/wrangler.local.toml
+ios/build/
+ios/Gaston.xcodeproj/

@@ -1,0 +1,33 @@
+name: Gaston
+options:
+  bundleIdPrefix: com.miapellegrini
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"          # iPhone only at launch
+    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    SUPPORTS_MACCATALYST: NO
+    CODE_SIGNING_ALLOWED: NO             # simulator builds in CI; signing comes with the Apple account
+targets:
+  Gaston:
+    type: application
+    platform: iOS
+    sources:
+      - path: Gaston
+    info:
+      path: Gaston/Info.plist
+      properties:
+        CFBundleDisplayName: Gaston
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        GastonAPIBaseURL: https://gaston-api.mia-pellegrini.workers.dev
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.miapellegrini.gaston
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
