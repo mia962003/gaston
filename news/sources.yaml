@@ -10,12 +10,11 @@ sources:
   - {id: liberation, name: Libération, url: "https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml", lang: fr, country: FR, licence: press}
   - {id: 20minutes, name: 20 Minutes, url: "https://www.20minutes.fr/feeds/rss-une.xml", lang: fr, country: FR, licence: press}
   - {id: ouestfrance, name: Ouest-France, url: "https://www.ouest-france.fr/rss/une", lang: fr, country: FR, licence: press}
-  - {id: leparisien, name: Le Parisien, url: "https://feeds.leparisien.fr/leparisien/rss", lang: fr, country: FR, licence: press}
   - {id: france24, name: France 24, url: "https://www.france24.com/fr/rss", lang: fr, country: FR, licence: press}
   - {id: rfi, name: RFI, url: "https://www.rfi.fr/fr/rss", lang: fr, country: FR, licence: press}
   - {id: lesechos, name: Les Echos, url: "https://syndication.lesechos.fr/rss/rss_une.xml", lang: fr, country: FR, licence: press}
   - {id: lacroix, name: La Croix, url: "https://www.la-croix.com/RSS/UNIVERS", lang: fr, country: FR, licence: press}
-  - {id: lepoint, name: Le Point, url: "https://www.lepoint.fr/rss.xml", lang: fr, country: FR, licence: press}
+  - {id: lepoint, name: Le Point, url: "https://www.lepoint.fr/24h-infos/rss.xml", lang: fr, country: FR, licence: press}
   - {id: lobs, name: L'Obs, url: "https://www.nouvelobs.com/a-la-une/rss.xml", lang: fr, country: FR, licence: press}
   - {id: huffpostfr, name: HuffPost France, url: "https://www.huffingtonpost.fr/feeds/index.xml", lang: fr, country: FR, licence: press}
   - {id: courrierintl, name: Courrier international, url: "https://www.courrierinternational.com/feed/all/rss.xml", lang: fr, country: FR, licence: press}
@@ -27,7 +26,6 @@ sources:
   - {id: futura, name: Futura, url: "https://www.futura-sciences.com/rss/actualites.xml", lang: fr, country: FR, licence: press}
   - {id: telerama, name: Télérama, url: "https://www.telerama.fr/rss/une.xml", lang: fr, country: FR, licence: press}
   - {id: reporterre, name: Reporterre, url: "https://reporterre.net/spip.php?page=backend", lang: fr, country: FR, licence: press}
-  - {id: atabula, name: Atabula, url: "https://www.atabula.com/feed/", lang: fr, country: FR, licence: press}
 
   # Openly licensed (full text reusable with credit)
   - {id: theconversation, name: The Conversation, url: "https://theconversation.com/fr/articles.atom", lang: fr, country: FR, licence: open}
@@ -35,7 +33,6 @@ sources:
 
   # Other French-speaking countries (facts only; the writing stays standard French from France)
   - {id: rtbf, name: RTBF, url: "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml", lang: fr, country: BE, licence: press}
-  - {id: lesoir, name: Le Soir, url: "https://www.lesoir.be/rss/81853/cible_principale_gratuit", lang: fr, country: BE, licence: press}
   - {id: rts, name: RTS, url: "https://www.rts.ch/info/?format=rss/news", lang: fr, country: CH, licence: press}
   - {id: letemps, name: Le Temps, url: "https://www.letemps.ch/articles.rss", lang: fr, country: CH, licence: press}
   - {id: radiocanada, name: Radio-Canada, url: "https://ici.radio-canada.ca/rss/4159", lang: fr, country: CA, licence: press}
