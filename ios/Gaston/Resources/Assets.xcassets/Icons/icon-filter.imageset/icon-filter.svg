@@ -1,15 +1,1 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="#000000"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M2 5h20" />
-  <path d="M6 12h12" />
-  <path d="M9 19h6" />
-</svg>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.66666 4.1665H18.3333" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#000000"/><path d="M5 10H15" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#000000"/><path d="M7.5 15.8335H12.5" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#000000"/></svg>
