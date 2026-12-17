@@ -41,6 +41,14 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Fetch the dictionary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api repos/${{ github.repository }}/releases/tags/dictionary --jq '.assets[]|select(.name=="gaston-dict.sqlite")|.id')
+          gh api -H "Accept: application/octet-stream" repos/${{ github.repository }}/releases/assets/$id > ios/Gaston/Resources/gaston-dict.sqlite
+          ls -lh ios/Gaston/Resources/gaston-dict.sqlite
+
       - name: Pick the newest Xcode
         if: steps.ready.outputs.ok == 'true'
         run: |

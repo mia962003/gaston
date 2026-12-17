@@ -48,6 +48,22 @@ enum Palette {
     static let bgOverlay = Color(hex: 0x000000, opacity: 0.3)
     static let borderGrabber = Color(hex: 0xBEC9E9)
     static let ctaPrimaryBg = Color(hex: 0x19339E)
+    static let ctaDisabledBg = Color(hex: 0xBEC9E9)     // border/grabber, used for disabled CTAs
+    static let surfaceSubtle = Color(hex: 0xEEF3FF)
+    static let surfaceChip = Color(hex: 0xEEF0F6)
+    static let accentHighlight = Color(hex: 0xC4D4FF)
+    static let accentPink = Color(hex: 0xC34390)
+    static let accentPinkBg = Color(hex: 0xFCEBF5)
+    static let accentPurple = Color(hex: 0x6B4FD8)
+    static let accentPurpleBg = Color(hex: 0xEFEAFF)
+    static let accentTeal = Color(hex: 0x188AA6)
+    static let accentTealBg = Color(hex: 0xE3F4F8)
+    static let statusError = Color(hex: 0xAC2A4A)
+    static let statusErrorBg = Color(hex: 0xFFE2E2)
+    static let statusSuccess = Color(hex: 0x148633)
+    static let statusSuccessBg = Color(hex: 0xE5FDE8)
+    static let statusWarning = Color(hex: 0xAC5C22)
+    static let statusWarningBg = Color(hex: 0xFFF8E2)
 }
 
 enum Radius {
@@ -108,6 +124,18 @@ struct TextRole {
     static let sheetTitle = TextRole(weight: .bold, size: 24, lineHeight: nil, tracking: -0.5, relativeTo: .title2)
     static let sectionTitle = TextRole(weight: .bold, size: 18, lineHeight: nil, tracking: -0.5, relativeTo: .headline)
     static let rowLabel = TextRole(weight: .semibold, size: 16, lineHeight: nil, tracking: -0.5)
+    // Words
+    static let wordTerm = TextRole(weight: .bold, size: 16, lineHeight: nil)
+    static let wordMeta = TextRole(weight: .medium, size: 16, lineHeight: nil)
+    static let label = TextRole(weight: .semibold, size: 16, lineHeight: nil)
+    static let sectionLabel = TextRole(weight: .bold, size: 16, lineHeight: 24)
+    static let emptyTitle = TextRole(weight: .bold, size: 20, lineHeight: nil, tracking: -0.5)
+    static let sheetWord = TextRole(weight: .semibold, size: 25, lineHeight: 28.75, tracking: -0.5, relativeTo: .title2)
+    static let translationLarge = TextRole(weight: .semibold, size: 18, lineHeight: 24)
+    static let tagSmall = TextRole(weight: .medium, size: 14, lineHeight: 20, relativeTo: .footnote)
+    static let caption = TextRole(weight: .medium, size: 14, lineHeight: nil, relativeTo: .footnote)
+    static let captionSemibold = TextRole(weight: .semibold, size: 14, lineHeight: nil, relativeTo: .footnote)
+    static let navTitleSmall = TextRole(weight: .bold, size: 20, lineHeight: nil, relativeTo: .headline)
     static let tabLabel = TextRole(weight: .semibold, size: 10.5, lineHeight: 15.75, relativeTo: .caption2)
     static let tabLabelSelected = TextRole(weight: .bold, size: 10.5, lineHeight: 15.75, relativeTo: .caption2)
 }

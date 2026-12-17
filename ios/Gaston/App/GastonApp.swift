@@ -1,36 +1,62 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct GastonApp: App {
+    let container: ModelContainer
+
+    init() {
+        let inMemory = ScreenshotMode.isActive
+        let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
+        do {
+            container = try ModelContainer(for: SavedWord.self, Pack.self, configurations: config)
+        } catch {
+            fatalError("Could not open the word store: \(error)")
+        }
+        MainActor.assumeIsolated {
+            PackCatalog.seed(container.mainContext)
+            if inMemory, ScreenshotMode.screen != "words-empty" { ScreenshotMode.seedWords(container.mainContext) }
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
         }
+        .modelContainer(container)
     }
 }
 
 struct RootView: View {
-    @State private var tab: AppTab = .read
+    @State private var chrome = AppChrome(tab: ScreenshotMode.screen?.hasPrefix("words") == true ? .words : .read)
     @State private var newsStore = NewsStore(useSampleData: ScreenshotMode.isActive)
 
     var body: some View {
+        @Bindable var chrome = chrome
         ZStack(alignment: .bottom) {
             Group {
-                switch tab {
+                switch chrome.tab {
                 case .read:
                     if ScreenshotMode.screen == "article", let first = ScreenshotMode.sampleArticles().first {
                         NavigationStack { ArticleView(article: first) }
                     } else {
                         ReadView(store: newsStore)
                     }
+                case .words:
+                    WordsView()
                 default:
-                    ComingSoon(title: tab.title)
+                    ComingSoon(title: chrome.tab.title)
                 }
             }
             // 24 pt from the bottom edge of the screen, as in Figma (not from the safe area).
-            FloatingTabBar(selection: $tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)
-                .ignoresSafeArea(edges: .bottom)
+            if !chrome.hideTabBar {
+                FloatingTabBar(selection: $chrome.tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)
+                    .ignoresSafeArea(edges: .bottom)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
+        .animation(.spring(duration: 0.35), value: chrome.hideTabBar)
+        .environment(chrome)
         .ignoresSafeArea(.keyboard)
     }
 }

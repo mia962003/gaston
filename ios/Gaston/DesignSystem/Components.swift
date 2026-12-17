@@ -53,10 +53,16 @@ struct CircleIconButton: View {
 
 enum TagStyle {
     case topic(Topic), known, knownOnBg, knownHigh, knownMid, knownLow
+    case progressNew, progressLearning, progressKnown, pack, register
 
     var background: Color {
         switch self {
         case .topic(let t): t.colors.bg
+        case .progressNew: Palette.accentPinkBg
+        case .progressLearning: Palette.statusWarningBg
+        case .progressKnown: Palette.statusSuccessBg
+        case .pack: Palette.surfaceSubtle
+        case .register: Palette.surfaceChip
         case .known: Palette.knownBg
         case .knownOnBg: Palette.chipOnBg
         case .knownHigh: Palette.knownHighBg
@@ -68,6 +74,11 @@ enum TagStyle {
     var foreground: Color {
         switch self {
         case .topic(let t): t.colors.icon
+        case .progressNew: Palette.statusError
+        case .progressLearning: Palette.statusWarning
+        case .progressKnown: Palette.statusSuccess
+        case .pack: Palette.textLink
+        case .register: Palette.textSecondary
         case .known, .knownOnBg: Palette.knownText
         case .knownHigh: Palette.knownHighText
         case .knownMid: Palette.knownMidText
