@@ -63,7 +63,7 @@ jobs:
           UDID=${{ steps.sim.outputs.udid }}
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           APP=$(find build/Build/Products -name "Gaston.app" -maxdepth 3 | head -1)
           xcrun simctl install "$UDID" "$APP"
           mkdir -p screenshots

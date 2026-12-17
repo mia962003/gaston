@@ -56,12 +56,15 @@ struct FiltersSheet: View {
         .padding(.bottom, 16)
         .background(Palette.surfaceDefault)
         .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
+        .presentationDragIndicator(.hidden)
         .presentationCornerRadius(40)
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 16) {
+            Capsule().fill(Palette.borderGrabber).frame(width: 50, height: 4)
+                .frame(maxWidth: .infinity)
+                .padding(.top, -12)
             HStack {
                 Spacer()
                 Button { dismiss() } label: {
