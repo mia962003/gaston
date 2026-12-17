@@ -61,7 +61,7 @@ struct WordsView: View {
             ConfirmSheet(icon: "icon-trash", iconTint: Palette.statusError, iconBackground: Palette.statusErrorBg,
                          title: targets.count == 1 ? "Delete “\(targets.first?.matchKey ?? "")”?" : "Delete \(targets.count) words?",
                          message: "Any review progress will also disappear.\nYou’d have to add \(targets.count == 1 ? "it" : "them") again and start over.",
-                         primaryTitle: "Yes, delete \(targets.count == 1 ? "it" : "them")", primaryStyle: .destructive,
+                         primaryTitle: "Yes, delete \(targets.count == 1 ? "it" : "them")", primaryStyle: .destructive, centered: true,
                          secondaryTitle: "Cancel",
                          onPrimary: { model.confirmDelete = []; model.delete(targets, context: context) },
                          onSecondary: { model.confirmDelete = [] },
@@ -147,7 +147,7 @@ struct WordsView: View {
                 }
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 32)
+            .frame(maxWidth: .infinity, minHeight: 593)
         } else if searching {
             SearchResults(query: model.query, words: words, onOpen: { model.openWord = $0 },
                           onAdd: { model.quickAdd($0, packs: packs, context: context) },
@@ -159,7 +159,7 @@ struct WordsView: View {
                     .frame(width: 182)
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 32)
+            .frame(maxWidth: .infinity, minHeight: 420)
         } else {
             WordListCard(words: visible, selecting: model.selecting, selection: model.selection) { word in
                 if model.selecting {
@@ -312,8 +312,7 @@ struct WordRow<Accessory: View>: View {
             Spacer(minLength: 8)
             accessory
         }
-        .padding(.vertical, 8)
-        .frame(minHeight: 54)
+        .frame(height: 54)
         .contentShape(Rectangle())
     }
 }
@@ -352,7 +351,7 @@ struct SearchResults: View {
         if !query.isEmpty && mine.isEmpty && fromDict.isEmpty {
             EmptyState(icon: "icon-search-x", title: "No words found", message: "Try adjusting your search, \nor add this word manually.")
                 .padding(.horizontal, 12)
-                .padding(.vertical, 32)
+                .frame(maxWidth: .infinity, minHeight: 420)
         } else {
             VStack(alignment: .leading, spacing: 24) {
                 if !mine.isEmpty {

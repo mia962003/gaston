@@ -31,7 +31,7 @@ struct WordEditorView: View {
     }
     private var matches: [DictEntry] {
         guard focus == .term, !draft.filledByGaston, draft.term.count >= 2 else { return [] }
-        return GastonDictionary.shared.search(draft.term, limit: 4)
+        return GastonDictionary.shared.search(draft.term, limit: 3)
     }
     private var matching: Bool { focus == .term && !draft.filledByGaston && draft.term.count >= 2 }
     private var changed: Bool { draft != route.draft }

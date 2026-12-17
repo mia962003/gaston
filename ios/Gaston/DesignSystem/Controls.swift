@@ -137,6 +137,7 @@ struct ConfirmSheet: View {
     let message: String
     let primaryTitle: String
     let primaryStyle: PillStyle
+    var centered = false
     let secondaryTitle: String
     let onPrimary: () -> Void
     let onSecondary: () -> Void
@@ -146,18 +147,19 @@ struct ConfirmSheet: View {
         FittedSheet {
             VStack(spacing: 32) {
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 0) {
+                    VStack(spacing: 0) {
                         SheetTopBar(onClose: onClose)
                         Icon(name: icon, size: 48.5)
                             .foregroundStyle(iconTint)
                             .frame(width: 97, height: 97)
                             .background(iconBackground, in: Circle())
                     }
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: centered ? .center : .leading, spacing: 4) {
                         Text(title).textRole(.sheetTitle).foregroundStyle(Palette.textPrimary)
                         Text(message).textRole(.wordMeta).foregroundStyle(Palette.textSecondary)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(centered ? .center : .leading)
+                    .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
                 }
                 VStack(spacing: 16) {
                     PillButton(title: primaryTitle, style: primaryStyle, action: onPrimary)
