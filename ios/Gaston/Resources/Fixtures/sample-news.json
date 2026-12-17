@@ -1,62 +1,119 @@
 {
  "articles": [
   {
-   "id": "2026-12-17-fin-2g",
+   "id": "2026-12-17-sample-1",
    "date": "2026-12-17",
    "position": 1,
-   "title": "Après 34 ans, la 2G s'éteint en France",
-   "standfirst": "Depuis le 16 décembre, il n'y a plus de réseau 2G en France métropolitaine. Une page de l'histoire du téléphone portable se tourne.",
-   "topic": "Tech",
-   "tone": "neutral",
-   "body": "La 2G, c'est la technologie qui a permis les premiers appels et les premiers SMS sur nos portables. Elle fonctionnait en France depuis 34 ans.\n\nLa fin s'est faite en plusieurs étapes. Orange a commencé par Nice le 22 septembre, puis a coupé presque tout son réseau 2G le 20 octobre. SFR et Bouygues Telecom ont suivi : ils ont éteint leurs derniers émetteurs entre le 1er et le 15 décembre.\n\nPourquoi l'arrêter ? Les fréquences libérées servent maintenant à la 4G et à la 5G, plus rapides.",
-   "wordCount": 86,
+   "title": "Le marathon de Lyon bat un record de participants",
+   "standfirst": "Dimanche, plus de vingt mille coureurs ont participé au marathon de Lyon, un record pour la ville. Malgré le froid, le public était nombreux le long du parcours. Les organisateurs veulent maintenant créer une course spéciale pour les enfants l'année prochaine.",
+   "topic": "Sport",
+   "tone": "positive",
+   "body": "Le vainqueur, un jeune coureur de vingt-trois ans, a terminé la course en deux heures et douze minutes. Il a expliqué qu'il s'entraîne tous les jours, même quand il pleut. Les habitants, eux, ont surtout apprécié l'ambiance dans les rues.",
+   "wordCount": 81,
    "sources": [
     {
-     "outlet": "Arcep",
-     "url": "https://www.arcep.fr"
-    },
-    {
-     "outlet": "Clubic",
-     "url": "https://www.clubic.com"
+     "outlet": "Exemple",
+     "url": "https://example.com"
     }
    ],
-   "knownPercent": 94
+   "knownPercent": 94,
+   "image": {
+    "url": "sample-photo.jpg",
+    "alt": "Coureurs du marathon",
+    "creditName": "Sample",
+    "creditUrl": "https://unsplash.com",
+    "sourceUrl": "https://unsplash.com"
+   }
   },
   {
-   "id": "2026-12-17-prime-noel",
+   "id": "2026-12-17-sample-2",
    "date": "2026-12-17",
    "position": 2,
-   "title": "La prime de Noël arrive sur les comptes",
-   "standfirst": "Depuis le 15 décembre, plus de deux millions de foyers reçoivent la prime de Noël. Aucune démarche n'est nécessaire.",
-   "topic": "Economy",
-   "tone": "neutral",
-   "body": "Cette aide de fin d'année existe depuis 1998. Elle concerne les personnes qui touchaient en novembre le RSA, l'ASS ou l'AER.\n\nCombien ? Pour une personne seule au RSA, c'est 152,45 euros. Le montant augmente avec la taille du foyer.",
-   "wordCount": 48,
+   "title": "Une petite grenouille bleue découverte en Guyane",
+   "standfirst": "Des scientifiques ont découvert, de manière plutôt inespérée alors qu’ils travaillaient sur les espèces de champignons de la région, une petite grenouille bleue jamais décrite auparavant.",
+   "topic": "Environment & nature",
+   "tone": "positive",
+   "body": "Elle mesure à peine deux centimètres et vit sous les feuilles mortes, près des rivières.",
+   "wordCount": 41,
    "sources": [
     {
-     "outlet": "info.gouv.fr",
-     "url": "https://www.info.gouv.fr"
+     "outlet": "Exemple",
+     "url": "https://example.com"
     }
    ],
    "knownPercent": 84
   },
   {
-   "id": "2026-12-16-marchand",
-   "date": "2026-12-16",
-   "position": 1,
-   "title": "Natation : la semaine record de Léon Marchand",
-   "standfirst": "Aux Mondiaux en petit bassin à Pékin, Léon Marchand a tout écrasé : trois titres et plusieurs records du monde.",
-   "topic": "Sport",
-   "tone": "positive",
-   "body": "Le nageur toulousain participait pour la première fois à ces championnats, qui se nagent dans des bassins de 25 mètres.\n\nL'équipe de France a aussi brillé : six médailles et la troisième place du classement des nations.",
-   "wordCount": 40,
+   "id": "2026-12-17-sample-3",
+   "date": "2026-12-17",
+   "position": 3,
+   "title": "Les députés votent une loi sur les écrans à l’école",
+   "standfirst": "Les téléphones seront interdits au collège à partir de la rentrée prochaine, selon un nouveau décret de l’Assemblée nationale adopté mardi soir.",
+   "topic": "Politics",
+   "tone": "neutral",
+   "body": "Les enseignants pourront toutefois autoriser les écrans pour certains cours.",
+   "wordCount": 32,
    "sources": [
     {
-     "outlet": "AFP",
-     "url": "https://www.afp.com"
+     "outlet": "Exemple",
+     "url": "https://example.com"
     }
    ],
    "knownPercent": 76
+  },
+  {
+   "id": "2026-12-17-sample-4",
+   "date": "2026-12-17",
+   "position": 4,
+   "title": "Un festival de jazz gratuit cet été à Marseille",
+   "standfirst": "Pendant trois soirs, des concerts gratuits auront lieu sur le Vieux-Port.",
+   "topic": "Culture",
+   "tone": "neutral",
+   "body": "Le programme sera dévoilé au printemps.",
+   "wordCount": 17,
+   "sources": [
+    {
+     "outlet": "Exemple",
+     "url": "https://example.com"
+    }
+   ],
+   "knownPercent": 88
+  },
+  {
+   "id": "2026-12-17-sample-5",
+   "date": "2026-12-17",
+   "position": 5,
+   "title": "Une éclipse partielle visible depuis la France",
+   "standfirst": "Le phénomène sera visible samedi matin, si le ciel est dégagé.",
+   "topic": "Science",
+   "tone": "neutral",
+   "body": "Il ne faut jamais regarder le soleil sans protection.",
+   "wordCount": 20,
+   "sources": [
+    {
+     "outlet": "Exemple",
+     "url": "https://example.com"
+    }
+   ],
+   "knownPercent": 81
+  },
+  {
+   "id": "2026-12-17-sample-6",
+   "date": "2026-12-17",
+   "position": 6,
+   "title": "Le prix de la baguette reste stable",
+   "standfirst": "Malgré la hausse de certains coûts, la plupart des boulangers ne changent pas leurs prix.",
+   "topic": "Everyday life",
+   "tone": "neutral",
+   "body": "Une baguette coûte en moyenne un peu plus d’un euro.",
+   "wordCount": 25,
+   "sources": [
+    {
+     "outlet": "Exemple",
+     "url": "https://example.com"
+    }
+   ],
+   "knownPercent": 92
   }
  ]
 }

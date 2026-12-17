@@ -16,6 +16,16 @@ enum ScreenshotMode {
               let data = try? Data(contentsOf: url),
               let feed = try? JSONDecoder().decode(NewsFeedResponse.self, from: data)
         else { return [] }
-        return feed.articles
+        // Sample photos ship in the bundle; point relative URLs at the bundled file.
+        return feed.articles.map { article in
+            var article = article
+            if let image = article.image, image.url.scheme == nil,
+               let local = Bundle.main.url(forResource: image.url.deletingPathExtension().relativeString,
+                                           withExtension: image.url.pathExtension) {
+                article.image = ArticleImage(url: local, alt: image.alt, creditName: image.creditName,
+                                             creditUrl: image.creditUrl, sourceUrl: image.sourceUrl)
+            }
+            return article
+        }
     }
 }
