@@ -1,0 +1,50 @@
+name: Dictionary
+
+# Builds Gaston's French→English dictionary (dict/build.py) and publishes it as the
+# release asset "dictionary/gaston-dict.sqlite". App builds download it from there.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["dict/**", ".github/workflows/dictionary.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download sources
+        run: dict/fetch.sh 2>&1 | tee /tmp/dict.log
+      - name: Build
+        run: python3 dict/build.py /tmp/fr.jsonl /tmp/freq.txt /tmp/gaston-dict.sqlite 2>&1 | tee -a /tmp/dict.log
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -lh /tmp/gaston-dict.sqlite | tee -a /tmp/dict.log
+          gh release view dictionary >/dev/null 2>&1 || gh release create dictionary --title "Gaston dictionary" \
+            --notes "French→English dictionary built from English Wiktionary (kaikki.org), CC BY-SA 4.0. Rebuilt by the Dictionary workflow."
+          gh release upload dictionary /tmp/gaston-dict.sqlite --clobber
+      - name: Write status
+        if: always()
+        run: |
+          mkdir -p ops
+          python3 - <<'PY'
+          import json, os, datetime
+          log = open("/tmp/dict.log").read().splitlines() if os.path.exists("/tmp/dict.log") else []
+          json.dump({"finished_at": datetime.datetime.utcnow().isoformat() + "Z", "ok": os.environ["JOB_STATUS"] == "success",
+                     "commit": os.environ["GITHUB_SHA"], "log_tail": log[-40:]}, open("ops/dictionary-status.json", "w"), indent=1)
+          PY
+          git config user.name "gaston-bot"
+          git config user.email "gaston-bot@users.noreply.github.com"
+          git add ops/dictionary-status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Dictionary status"
+          git pull --rebase --autostash origin main && git push
+        env:
+          JOB_STATUS: ${{ job.status }}
