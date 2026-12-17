@@ -34,7 +34,7 @@ def register(tags):
 
 
 def clean_gloss(g):
-    g = re.sub(r"\s+", " ", g).strip().rstrip(".")
+    g = re.sub(r"\s*\(see (below|above)\)", "", re.sub(r"\s+", " ", g)).strip().rstrip(".")
     return g if 0 < len(g) <= 140 else None
 
 
@@ -71,7 +71,7 @@ PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
 CREATE TABLE entries(id INTEGER PRIMARY KEY, word TEXT, display TEXT, fold TEXT, pos TEXT, gender TEXT,
                      feminine TEXT, register TEXT, rank INTEGER, ipa TEXT);
 CREATE TABLE senses(entry_id INTEGER, idx INTEGER, gloss TEXT, example TEXT, register TEXT);
-CREATE TABLE forms(fold TEXT, entry_id INTEGER, tags TEXT);
+CREATE TABLE forms_raw(fold TEXT, entry_id INTEGER);
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 """)
 stats, forms_pending = Counter(), []
@@ -113,7 +113,7 @@ for line in open(SRC, encoding="utf-8"):
     for f in e.get("forms", []):
         fw = (f.get("form") or "").strip()
         if fw and fw != word and " " not in fw and "table-tags" not in f.get("tags", []):
-            db.execute("INSERT INTO forms VALUES(?,?,?)", (fold(fw), eid, ",".join(f.get("tags", []))))
+            db.execute("INSERT INTO forms_raw VALUES(?,?)", (fold(fw), eid))
     stats["entries"] += 1
     stats[f"pos_{pos}"] += 1
     if entry_reg: stats[f"reg_{entry_reg}"] += 1
@@ -122,8 +122,14 @@ for line in open(SRC, encoding="utf-8"):
 db.execute("CREATE INDEX entries_fold ON entries(fold)")
 for form, base, pos, tags in forms_pending:
     row = db.execute("SELECT id FROM entries WHERE fold=? AND pos=? ORDER BY rank IS NULL, rank LIMIT 1", (base, pos)).fetchone()
-    if row: db.execute("INSERT INTO forms VALUES(?,?,?)", (form, row[0], tags)); stats["forms_linked"] += 1
-db.execute("CREATE INDEX forms_fold ON forms(fold)")
+    if row: db.execute("INSERT INTO forms_raw VALUES(?,?)", (form, row[0])); stats["forms_linked"] += 1
+# one row per (form, entry); the primary key doubles as the lookup index
+db.executescript("""
+CREATE TABLE forms(fold TEXT, entry_id INTEGER, PRIMARY KEY(fold, entry_id)) WITHOUT ROWID;
+INSERT OR IGNORE INTO forms SELECT fold, entry_id FROM forms_raw WHERE fold <> '';
+DROP TABLE forms_raw;
+""")
+stats["forms"] = db.execute("SELECT count(*) FROM forms").fetchone()[0]
 db.execute("CREATE INDEX senses_entry ON senses(entry_id)")
 db.execute("INSERT INTO meta VALUES('source','English Wiktionary via kaikki.org (CC BY-SA 4.0); frequencies: FrequencyWords (CC BY-SA 4.0)')")
 db.commit()
