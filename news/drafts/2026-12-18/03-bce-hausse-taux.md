@@ -13,7 +13,7 @@ image_keywords: "euro coins, bank, apartment building"
 status: draft
 ---
 
-Mauvaise nouvelle pour ceux qui rêvent d’acheter un logement. Jeudi 17 décembre, la Banque centrale européenne (BCE) a augmenté ses taux d’intérêt. Son taux principal passe de 2,50 % à 2,75 %. C’est la troisième hausse de 2026, après celles de juin et de septembre.
+Mauvaise nouvelle pour ceux qui rêvent d’acheter un logement. Jeudi 17 décembre, la Banque centrale européenne (BCE) a augmenté ses taux d’intérêt. Son taux principal passe de 2,50 % à 2,75 %. Elle avait déjà pris la même décision en juin et en septembre.
 
 Pourquoi cette décision ? La BCE veut freiner l’inflation, c’est-à-dire la hausse générale des prix. En novembre, celle-ci a atteint 3,7 % sur un an dans la zone euro. C’est un peu moins qu’en octobre, mais encore loin de l’objectif de 2 %. L’énergie est la première responsable : son prix a fortement augmenté depuis le mois de mars, à cause de la guerre en Iran.
 

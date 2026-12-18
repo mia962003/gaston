@@ -41,3 +41,11 @@ export async function reportDownload(key: string, downloadLocation: string): Pro
 }
 
 export const UNSPLASH_HOME = `https://unsplash.com/?${UTM}`;
+
+/** A zoomed crop shows less of the photo, so ask for a wider file to keep it sharp. */
+export function sizedPhoto(photoUrl: string, zoom: number): string {
+  if (zoom <= 1) return photoUrl;
+  const url = new URL(photoUrl);
+  url.searchParams.set("w", String(Math.round(1080 * zoom)));
+  return url.toString();
+}

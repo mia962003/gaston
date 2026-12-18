@@ -112,7 +112,7 @@ struct ArticleView: View {
     }
 }
 
-/// 200pt photo, radius lg, with the credit Unsplash requires.
+/// Photo in a 7:4 frame (350×200), radius lg, with the credit Unsplash requires.
 private struct ArticlePhoto: View {
     let image: ArticleImage
 
@@ -126,21 +126,48 @@ private struct ArticlePhoto: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            AsyncImage(url: image.url) { phase in
-                switch phase {
-                case .success(let img): img.resizable().scaledToFill()
-                default: Palette.surfaceSelected
+            Palette.surfaceSelected
+                .aspectRatio(7 / 4, contentMode: .fit)
+                .overlay {
+                    AsyncImage(url: image.url) { phase in
+                        if case .success(let img) = phase {
+                            CropLayout(crop: image.crop ?? ImageCrop()) { img.resizable().scaledToFill() }
+                        } else {
+                            Color.clear
+                        }
+                    }
+                    .allowsHitTesting(false)
                 }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 200)
-            .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
-            .accessibilityLabel(image.alt)
+                .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isImage)
+                .accessibilityLabel(image.alt)
 
             Text(credit)
                 .font(.custom(OnestWeight.medium.rawValue, size: 14, relativeTo: .footnote))
                 .foregroundStyle(Palette.textTertiary)
                 .tint(Palette.textTertiary)
+        }
+    }
+}
+
+/// Fills the frame with the photo, then applies the crop from the review page
+/// (same maths as `layout` in backend/src/admin.ts).
+private struct CropLayout: Layout {
+    let crop: ImageCrop
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let zoomed = ProposedViewSize(width: bounds.width * crop.zoom, height: bounds.height * crop.zoom)
+        for photo in subviews {
+            let size = photo.sizeThatFits(zoomed)
+            photo.place(
+                at: CGPoint(x: bounds.minX - (size.width - bounds.width) * crop.x,
+                            y: bounds.minY - (size.height - bounds.height) * crop.y),
+                anchor: .topLeading, proposal: zoomed)
         }
     }
 }

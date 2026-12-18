@@ -10,13 +10,13 @@ sources:
   - {outlet: "La Croix", url: "https://www.la-croix.com/toulouse-3e-ville-de-france-la-population-nationale-progresse-20261217"}
   - {outlet: "Lyon Mag", url: "https://www.lyonmag.com/article/155501/toulouse-depasse-lyon-et-devient-officiellement-la-troisieme-ville-de-france"}
   - {outlet: "WebToulousain", url: "https://webtoulousain.fr/2026/12/17/toulouse-officiellement-3eme-ville-de-france-devant-lyon-les-chiffres-de-linsee-devoiles/"}
-image_keywords: "Toulouse, brick buildings, river"
+image_keywords: "Toulouse"
 status: draft
 ---
 
-Le podium des villes françaises n’avait pas bougé depuis 1901. C’est maintenant chose faite : Toulouse prend la troisième place et Lyon recule à la quatrième. L’Insee, l’institut national des statistiques, a publié les chiffres officiels jeudi 17 décembre.
+Paris, Marseille, Lyon : depuis 1901, les trois plus grandes villes de France étaient toujours les mêmes, et dans le même ordre. Ce n’est plus vrai. Toulouse prend la troisième place et Lyon recule à la quatrième. L’Insee, l’institut national des statistiques, a publié les chiffres officiels jeudi 17 décembre.
 
-Au 1er janvier 2025, Toulouse comptait 523 875 habitants, contre 518 921 pour Lyon. L’écart est donc petit : moins de 5 000 personnes. Paris reste loin devant, avec près de 2,1 millions d’habitants. Marseille garde la deuxième place, avec environ 891 000.
+Au 1er janvier 2025, la Ville rose avait 523 875 habitants. Lyon, elle, en avait 518 921. La différence est donc petite. Paris reste loin devant, avec près de 2,1 millions d’habitants. Marseille garde la deuxième place, avec environ 891 000.
 
 Les deux villes ne suivent pas le même chemin. Entre 2019 et 2025, Toulouse a gagné plus de 30 000 habitants, alors que Lyon en a perdu environ 4 000. La ville du Sud-Ouest attire grâce à ses universités et à son industrie, en particulier l’aéronautique. Elle a aussi beaucoup plus d’espace : sa surface est plus de deux fois supérieure à celle de Lyon.
 

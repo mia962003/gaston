@@ -25,7 +25,7 @@ enum ScreenshotMode {
                let local = Bundle.main.url(forResource: image.url.deletingPathExtension().relativeString,
                                            withExtension: image.url.pathExtension) {
                 article.image = ArticleImage(url: local, alt: image.alt, creditName: image.creditName,
-                                             creditUrl: image.creditUrl, sourceUrl: image.sourceUrl)
+                                             creditUrl: image.creditUrl, sourceUrl: image.sourceUrl, crop: image.crop)
             }
             return article
         }

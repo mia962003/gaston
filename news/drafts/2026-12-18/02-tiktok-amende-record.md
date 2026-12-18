@@ -14,9 +14,9 @@ image_keywords: "smartphone, teenager, scrolling"
 status: draft
 ---
 
-Vous ouvrez TikTok pour cinq minutes et, une heure plus tard, vous y êtes encore ? Pour la Commission européenne, ce n’est pas un hasard. Jeudi 17 décembre, elle a infligé à la plateforme une amende de 1,91 milliard d’euros. C’est la plus forte sanction prononcée dans le cadre du règlement européen sur les services numériques.
+Vous ouvrez TikTok pour cinq minutes et, une heure plus tard, vous y êtes encore ? Pour la Commission européenne, ce n’est pas un hasard. Jeudi 17 décembre, elle a infligé à la plateforme une amende de 1,91 milliard d’euros. Jamais une entreprise n’a été condamnée à payer autant au nom du DSA, la loi européenne sur les services numériques.
 
-Bruxelles critique surtout la façon dont l’application est construite. Les vidéos s’enchaînent sans fin, démarrent toutes seules et sont choisies selon les goûts de chacun. D’après la Commission, environ 15 % des mineurs inscrits passent plus de quatre heures par jour sur TikTok. Les outils proposés pour limiter le temps d’écran ne suffisent pas, selon elle.
+Bruxelles critique surtout la façon dont l’application est construite. Les vidéos s’enchaînent sans fin, démarrent toutes seules et sont choisies selon les goûts de chacun. D’après la Commission, environ 15 % des mineurs inscrits y consacrent plus de quatre heures chaque jour. Les outils proposés pour limiter le temps d’écran ne suffisent pas, selon elle.
 
 L’entreprise a trois mois pour payer. Elle a aussi jusqu’à la fin du mois de mai 2027 pour présenter un plan d’action. La Commission demande notamment la fin du défilement infini, de vraies pauses et un accès bloqué la nuit pour les plus jeunes. Si rien ne change, TikTok risque de nouvelles pénalités.
 

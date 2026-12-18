@@ -21,4 +21,4 @@ Au début, tout se passe comme prévu. Price gagne la première manche, puis la 
 
 Pour lui, c’est tout simplement la plus belle victoire de sa carrière. Il reste pourtant modeste : après le match, il a salué le niveau de son adversaire et a parlé d’une partie très difficile.
 
-Price, lui, rentre déjà à la maison. Depuis le début de la compétition, aucun résultat n’a autant étonné. Au deuxième tour, Smith jouera contre l’Écossais Alan Soutar.
+Price, lui, rentre déjà à la maison. Peu de gens s’attendaient à le voir partir si tôt. Au deuxième tour, Smith jouera contre l’Écossais Alan Soutar.

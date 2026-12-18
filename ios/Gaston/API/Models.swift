@@ -5,12 +5,20 @@ struct ArticleSource: Codable, Hashable, Sendable {
     let url: URL
 }
 
+/// Crop chosen on the review page. x/y: 0–1 position of the part that overflows the frame.
+struct ImageCrop: Codable, Hashable, Sendable {
+    var x: Double = 0.5
+    var y: Double = 0.5
+    var zoom: Double = 1
+}
+
 struct ArticleImage: Codable, Hashable, Sendable {
     let url: URL
     let alt: String
     let creditName: String
     let creditUrl: URL
     let sourceUrl: URL
+    var crop: ImageCrop? = nil
 }
 
 struct Article: Codable, Identifiable, Hashable, Sendable {

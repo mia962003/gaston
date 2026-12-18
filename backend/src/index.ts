@@ -11,6 +11,7 @@
 // /admin is the password-protected review page (see admin.ts).
 
 import { handleAdmin } from "./admin";
+import { sizedPhoto } from "./unsplash";
 
 export interface Env {
   DB: D1Database;
@@ -36,6 +37,9 @@ type ArticleRow = {
   image_alt?: string | null;
   image_credit_name?: string | null;
   image_credit_url?: string | null;
+  image_crop_x?: number;
+  image_crop_y?: number;
+  image_crop_zoom?: number;
 };
 
 const JSON_HEADERS = {
@@ -69,11 +73,12 @@ function present(row: ArticleRow) {
     image:
       row.image_choice === "chosen" && row.image_url
         ? {
-            url: row.image_url,
+            url: sizedPhoto(row.image_url, row.image_crop_zoom ?? 1),
             alt: row.image_alt ?? "",
             creditName: row.image_credit_name ?? "",
             creditUrl: row.image_credit_url ?? "",
             sourceUrl: "https://unsplash.com/?utm_source=gaston&utm_medium=referral",
+            crop: { x: row.image_crop_x ?? 0.5, y: row.image_crop_y ?? 0.5, zoom: row.image_crop_zoom ?? 1 },
           }
         : null,
   };

@@ -2,7 +2,7 @@
 // Password-protected (Worker secret ADMIN_PASSWORD). The login sets a signed cookie for 180 days.
 
 import type { Env } from "./index";
-import { searchPhotos, reportDownload, type Candidate } from "./unsplash";
+import { searchPhotos, reportDownload, sizedPhoto, type Candidate } from "./unsplash";
 
 const COOKIE = "gaston_admin";
 
@@ -28,6 +28,9 @@ type Row = {
   image_alt: string | null;
   image_credit_name: string | null;
   image_credit_url: string | null;
+  image_crop_x: number;
+  image_crop_y: number;
+  image_crop_zoom: number;
 };
 
 async function sign(secret: string): Promise<string> {
@@ -103,12 +106,18 @@ function page(title: string, content: string): Response {
   .empty { color:var(--faint); }
   .summary { font-size:14px; color:var(--muted); }
   .photo { margin:12px 0; }
-  .photo img.chosen { width:100%; height:200px; object-fit:cover; border-radius:16px; display:block; }
+  /* Same 7:4 frame (350x200) as the app. */
+  .crop { position:relative; width:100%; max-width:350px; aspect-ratio:7/4; overflow:hidden; border-radius:16px; background:#EEF0F6; }
+  .crop img { position:absolute; left:0; top:0; max-width:none; display:block; user-select:none; -webkit-user-drag:none; }
+  .cropping .crop { touch-action:none; cursor:grab; outline:2px solid var(--blue); outline-offset:2px; }
+  .crop-tools, .cropping .photo-actions.main { display:none; }
+  .cropping .crop-tools { display:block; max-width:350px; margin-top:10px; }
+  .crop-tools input { width:100%; accent-color:var(--blue); }
   .credit { font-size:13px; color:var(--faint); margin-top:4px; }
   .credit a { color:var(--faint); }
   .strip { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
   .strip button { padding:0; height:auto; border-radius:10px; overflow:hidden; background:none; }
-  .strip img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+  .strip img { width:100%; aspect-ratio:7/4; object-fit:cover; display:block; }
   .photo-actions { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
   .small { height:36px; font-size:14px; padding:0 12px; }
   .photo form { display:flex; gap:6px; margin-top:8px; }
@@ -122,6 +131,38 @@ function page(title: string, content: string): Response {
     if (!res.ok) { alert("That didn't work. Try again."); return false; }
     return true;
   }
+  // Places a photo in its frame. x/y: 0-1 position of the overflow, z: zoom (same maths as the app).
+  function layout(c) {
+    const img = c.querySelector("img");
+    if (!img.naturalWidth) return;
+    const W = c.clientWidth, H = c.clientHeight;
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * c.dataset.z;
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    img.style.width = w + "px"; img.style.height = h + "px";
+    img.style.left = -(w - W) * c.dataset.x + "px"; img.style.top = -(h - H) * c.dataset.y + "px";
+  }
+  const crops = [...document.querySelectorAll(".crop")];
+  for (const c of crops) {
+    const img = c.querySelector("img");
+    img.addEventListener("load", () => layout(c));
+    layout(c);
+    let last = null;
+    c.addEventListener("pointerdown", (e) => {
+      if (!c.closest(".cropping")) return;
+      e.preventDefault(); c.setPointerCapture(e.pointerId); last = [e.clientX, e.clientY];
+    });
+    c.addEventListener("pointermove", (e) => {
+      if (!last) return;
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const ox = img.offsetWidth - c.clientWidth, oy = img.offsetHeight - c.clientHeight;
+      if (ox > 1) c.dataset.x = clamp(c.dataset.x - (e.clientX - last[0]) / ox);
+      if (oy > 1) c.dataset.y = clamp(c.dataset.y - (e.clientY - last[1]) / oy);
+      last = [e.clientX, e.clientY]; layout(c);
+    });
+    for (const t of ["pointerup", "pointercancel"]) c.addEventListener(t, () => { last = null; });
+    c.closest(".photo").querySelector(".zoom").addEventListener("input", (e) => { c.dataset.z = e.target.value; layout(c); });
+  }
+  addEventListener("resize", () => crops.forEach(layout));
   document.addEventListener("submit", async (e) => {
     const f = e.target.closest("form.search");
     if (!f) return;
@@ -135,6 +176,15 @@ function page(title: string, content: string): Response {
     if (b.dataset.act === "edit") { card.classList.toggle("editing"); return; }
     if (b.dataset.act === "all") {
       if (confirm("Approve every draft for this day?") && await post(b.dataset.url, {})) location.reload();
+      return;
+    }
+    if (b.dataset.act.startsWith("crop-")) {
+      const p = b.closest(".photo"), c = p.querySelector(".crop"), zoom = p.querySelector(".zoom");
+      const d = c.dataset;
+      if (b.dataset.act === "crop-start") { c.saved = [d.x, d.y, d.z]; p.classList.add("cropping"); return; }
+      if (b.dataset.act === "crop-cancel") { [d.x, d.y, d.z] = c.saved; zoom.value = d.z; layout(c); }
+      else if (!await post(b.dataset.url, { action: "crop", x: d.x, y: d.y, zoom: d.z })) return;
+      p.classList.remove("cropping");
       return;
     }
     if (b.dataset.act === "photo") {
@@ -204,9 +254,13 @@ function photoBlock(row: Row): string {
     `<button class="${cls}" data-act="photo" data-action="${action}" data-photo="${esc(photo)}" data-url="${url}">${label}</button>`;
   if (row.image_choice === "chosen" && row.image_url) {
     return `<div class="photo">
-      <img class="chosen" src="${esc(row.image_url)}" alt="${esc(row.image_alt ?? "")}">
+      <div class="crop" data-x="${row.image_crop_x}" data-y="${row.image_crop_y}" data-z="${row.image_crop_zoom}"><img src="${esc(sizedPhoto(row.image_url, 2))}" alt="${esc(row.image_alt ?? "")}" draggable="false"></div>
       <div class="credit">Photo: <a href="${esc(row.image_credit_url ?? "")}" target="_blank">${esc(row.image_credit_name ?? "")}</a> / Unsplash</div>
-      <div class="photo-actions">${btn("reset", "Change photo")}${btn("none", "No photo")}</div>
+      <div class="crop-tools">
+        <label>Drag the photo to move it. Zoom:<input class="zoom" type="range" min="1" max="3" step="0.01" value="${row.image_crop_zoom}"></label>
+        <div class="photo-actions"><button class="approve small" data-act="crop-save" data-url="${url}">Save crop</button><button class="edit small" data-act="crop-cancel">Cancel</button></div>
+      </div>
+      <div class="photo-actions main"><button class="edit small" data-act="crop-start">Adjust crop</button>${btn("reset", "Change photo")}${btn("none", "No photo")}</div>
     </div>`;
   }
   if (row.image_choice === "none") {
@@ -257,9 +311,15 @@ async function handlePhoto(request: Request, env: Env, id: string): Promise<Resp
     const c = candidates.find((x) => x.id === String(form.get("photo")));
     if (!c) return new Response("photo not found", { status: 400 });
     await env.DB.prepare(
-      `UPDATE articles SET image_choice = 'chosen', image_id = ?, image_url = ?, image_alt = ?, image_credit_name = ?, image_credit_url = ?, updated_at = datetime('now') WHERE id = ?`,
+      `UPDATE articles SET image_choice = 'chosen', image_id = ?, image_url = ?, image_alt = ?, image_credit_name = ?, image_credit_url = ?, image_crop_x = 0.5, image_crop_y = 0.5, image_crop_zoom = 1, updated_at = datetime('now') WHERE id = ?`,
     ).bind(c.id, c.url, c.alt, c.creditName, c.creditUrl, id).run();
     if (key) await reportDownload(key, c.downloadLocation);
+  } else if (action === "crop") {
+    const [x, y, zoom] = ["x", "y", "zoom"].map((k) => Number(form.get(k) ?? NaN));
+    if (![x, y, zoom].every(Number.isFinite)) return new Response("bad crop", { status: 400 });
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    await env.DB.prepare(`UPDATE articles SET image_crop_x = ?, image_crop_y = ?, image_crop_zoom = ?, updated_at = datetime('now') WHERE id = ?`)
+      .bind(clamp(x, 0, 1), clamp(y, 0, 1), clamp(zoom, 1, 3), id).run();
   } else if (action === "more" || action === "search") {
     if (!key) return new Response("Unsplash key missing", { status: 500 });
     const query = action === "search" ? String(form.get("q") ?? "").trim() || row.image_keywords : row.image_keywords;
