@@ -71,13 +71,38 @@ struct Checkbox: View {
     }
 }
 
+/// Filled blue circle with a white dot when on; white with a grey ring when off.
 struct RadioButton: View {
     let isOn: Bool
 
     var body: some View {
         ZStack {
-            Circle().strokeBorder(isOn ? Palette.accentDefault : Palette.borderStrong, lineWidth: 2)
-            if isOn { Circle().fill(Palette.accentDefault).frame(width: 12, height: 12) }
+            if isOn {
+                Circle().fill(Palette.accentDefault)
+                Circle().fill(Palette.surfaceDefault).frame(width: 7, height: 7)
+            } else {
+                Circle().fill(Palette.surfaceDefault)
+                Circle().strokeBorder(Palette.borderStrong, lineWidth: 2)
+            }
+        }
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Filled blue circle with a check when on (single-choice lists with a check).
+struct CheckCircle: View {
+    let isOn: Bool
+
+    var body: some View {
+        ZStack {
+            if isOn {
+                Circle().fill(Palette.accentDefault)
+                Icon(name: "icon-check", size: 14.77).foregroundStyle(.white)
+            } else {
+                Circle().fill(Palette.surfaceDefault)
+                Circle().strokeBorder(Palette.borderStrong, lineWidth: 2)
+            }
         }
         .frame(width: 24, height: 24)
         .accessibilityHidden(true)

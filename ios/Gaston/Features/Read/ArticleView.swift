@@ -1,10 +1,17 @@
 import SwiftUI
+import SwiftData
 
 /// News - Article. The photo (Unsplash, picked on the review page) is optional
 /// and always credited, as Unsplash requires.
 struct ArticleView: View {
     let article: Article
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Pack.order) private var packs: [Pack]
+    @Query private var words: [SavedWord]
+    @State private var picker = WordPicker()
+    @State private var toast: ToastMessage?
+    @State private var manualWord: WordEditorRoute?
 
     var body: some View {
         ScrollView {
@@ -28,13 +35,11 @@ struct ArticleView: View {
                     ArticlePhoto(image: image)
                 }
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(article.standfirst).textRole(.articleBody)
-                    ForEach(Array(article.paragraphs.enumerated()), id: \.offset) { _, paragraph in
-                        Text(paragraph).textRole(.articleBody)
+                    // Press and hold a word (or slide over a phrase) to look it up.
+                    ForEach(Array(([article.standfirst] + article.paragraphs).enumerated()), id: \.offset) { i, paragraph in
+                        PressableText(text: paragraph, index: i, picker: picker)
                     }
                 }
-                .foregroundStyle(Palette.textPrimary)
-                .textSelection(.enabled)
             }
             .padding(.horizontal, 20)
             .padding(.top, Layout.pageTop)
@@ -43,6 +48,54 @@ struct ArticleView: View {
         .scrollIndicators(.hidden)
         .background(DecorBackground())
         .toolbar(.hidden, for: .navigationBar)
+        .toast($toast)
+        .sheet(item: $picker.lookup, onDismiss: { picker.clear() }) { lookup in
+            WordLookupSheet(lookup: lookup,
+                            onAdded: { toast = ToastMessage(text: $0) },
+                            onAddManually: { text in
+                                var d = WordDraft()
+                                d.term = text
+                                manualWord = WordEditorRoute(draft: d)
+                            },
+                            onFeedbackSent: { toast = ToastMessage(text: "Merci! Your feedback was sent successfully.") })
+        }
+        .fullScreenCover(item: $manualWord) { route in
+            NavigationStack {
+                WordEditorView(route: route, words: words, packs: packs) { draft in
+                    toast = ToastMessage(text: WordsModel.store(draft, editing: nil, packs: packs, context: context))
+                    manualWord = nil
+                }
+            }
+        }
+        .onAppear(perform: applyScreenshotState)
+    }
+
+    private func applyScreenshotState() {
+        guard let screen = ScreenshotMode.screen, screen.hasPrefix("word-") else { return }
+        let samples: [String: (String, String)] = [
+            "word-sheet": ("cordes", "Il pleuvait des cordes."),
+            "word-sheet-saved": ("cordes", "Il pleuvait des cordes."),
+            "word-sheet-unknown": ("gênance", "Quelle gênance."),
+            "word-sheet-meanings": ("touche", "Ne touche pas à ça, c’est chaud."),
+            "word-sheet-meanings-open": ("touche", "Ne touche pas à ça, c’est chaud."),
+            "word-sheet-packs": ("touche", "Ne touche pas à ça, c’est chaud."),
+            "word-sheet-wrong": ("touche", "Ne touche pas à ça, c’est chaud."),
+            "word-sheet-faux-ami": ("actuellement", "Chloé est actuellement en vacances à Marseille."),
+            "word-sheet-slang": ("mdr", "Mdr, t’es sérieux ?"),
+        ]
+        if let (text, sentence) = samples[screen] {
+            picker.paragraph = 0
+            picker.range = 0...0
+            picker.lookup = WordLookup(text: text, sentence: sentence)
+        } else if screen == "word-highlight" || screen == "word-highlight-multi" {
+            let tokens = PressableText.Token.split(article.standfirst)
+            let target = screen == "word-highlight" ? ["coureurs"] : ["vingt", "mille", "coureurs"]
+            let ids = tokens.filter { target.contains($0.text) }.map(\.id)
+            if let lo = ids.min(), let hi = ids.max() {
+                picker.paragraph = 0
+                picker.range = lo...hi
+            }
+        }
     }
 
     private var topBar: some View {

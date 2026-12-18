@@ -119,7 +119,7 @@ struct ChoosePackSheet: View {
                             Text("A word can only belong to one pack.").textRole(.bodyMedium).foregroundStyle(Palette.textSecondary)
                         }
                     }
-                    VStack(spacing: 0) {
+                    VStack(spacing: 8) {
                         packRow(nil)
                         ForEach(packs) { p in
                             Rectangle().fill(Palette.borderDefault).frame(height: 1.5)
@@ -130,7 +130,10 @@ struct ChoosePackSheet: View {
                 .padding(.top, 20)
             }
             .scrollIndicators(.hidden)
-            PillButton(title: "Choose this pack") { onChoose(selected) }
+            HStack(spacing: 16) {
+                PillButton(title: "Cancel", style: .outline) { dismiss() }.frame(width: 141)
+                PillButton(title: "Choose this pack") { onChoose(selected) }
+            }
         }
         .padding(.horizontal, 24)
         .padding(.bottom, 16)
@@ -151,7 +154,7 @@ struct ChoosePackSheet: View {
                 Spacer()
                 RadioButton(isOn: selected == pack?.key)
             }
-            .padding(.vertical, 12)
+            .frame(height: 54)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

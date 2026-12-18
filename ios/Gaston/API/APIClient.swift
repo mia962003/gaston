@@ -20,4 +20,25 @@ struct APIClient: Sendable {
         }
         return try JSONDecoder().decode(NewsFeedResponse.self, from: data).articles
     }
+
+    /// A word report: "Something wrong with this word?" or a word missing from the dictionary.
+    struct Report: Encodable, Sendable {
+        var kind: String              // feedback | unknown
+        var word: String
+        var reason: String? = nil     // wrong_translation, missing_meaning, wrong_example, wrong_pronunciation, other
+        var note: String? = nil
+        var entryId: Int? = nil
+        var context: String? = nil
+    }
+
+    func send(_ report: Report) async throws {
+        var request = URLRequest(url: baseURL.appending(path: "v1/reports"))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(report)
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw URLError(.badServerResponse)
+        }
+    }
 }

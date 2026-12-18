@@ -53,6 +53,10 @@ enum ScreenshotMode {
             ("la fleur", "noun", "f", "flower", nil, "nature", nil, false),
             ("le nuage", "noun", "m", "cloud", nil, "nature", nil, false),
         ]
+        if screen == "word-sheet-saved" {
+            context.insert(SavedWord(term: "la corde", pos: "noun", gender: "f", meanings: [Meaning(translation: "rope")],
+                                     pack: nil, dictionaryId: GastonDictionary.shared.lookupInContext("corde", sentence: "").map(\.entry.id)))
+        }
         let start = Date.now
         // the select-mode mockup lists nature words first
         let order = screen == "words-select" ? named.sorted { ($0.5 == "nature" ? 0 : 1, 0) < ($1.5 == "nature" ? 0 : 1, 0) } : named

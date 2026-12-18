@@ -8,7 +8,7 @@ enum PackColor: String, CaseIterable {
         switch self {
         case .blue: Palette.textLink
         case .pink: Palette.accentPink
-        case .yellow: Palette.statusWarning
+        case .yellow: Palette.textSecondary     // known/mid-text in Figma
         case .green: Palette.statusSuccess
         case .purple: Palette.accentPurple
         case .teal: Palette.accentTeal

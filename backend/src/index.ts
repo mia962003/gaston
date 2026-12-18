@@ -1,6 +1,7 @@
 // Gaston content API (Cloudflare Worker + D1).
 //
 // GET /v1/health                    → { ok: true }
+// POST /v1/reports                  → store a word report from the app (feedback or unknown word)
 // GET /v1/news?date=YYYY-MM-DD      → approved articles for that Paris date (default: today)
 // GET /v1/news/feed?before=YYYY-MM-DD&limit=30
 //                                   → approved articles, newest first (the app's News list)
@@ -89,6 +90,8 @@ export default {
 
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, path);
 
+    if (path === "/v1/reports" && request.method === "POST") return handleReport(request, env);
+
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 
     if (path === "/v1/health") return json({ ok: true, today: parisToday() });
@@ -131,3 +134,26 @@ export default {
     return json({ error: "not_found" }, 404);
   },
 };
+
+const REPORT_KINDS = new Set(["feedback", "unknown"]);
+const REPORT_REASONS = new Set(["wrong_translation", "missing_meaning", "wrong_example", "wrong_pronunciation", "other"]);
+
+async function handleReport(request: Request, env: Env): Promise<Response> {
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return json({ error: "invalid json" }, 400);
+  }
+  const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : null);
+  const kind = text(body.kind, 20);
+  const word = text(body.word, 120);
+  const reason = text(body.reason, 40);
+  if (!kind || !REPORT_KINDS.has(kind) || !word) return json({ error: "kind and word are required" }, 400);
+  if (reason && !REPORT_REASONS.has(reason)) return json({ error: "unknown reason" }, 400);
+  const entryId = typeof body.entryId === "number" ? Math.trunc(body.entryId) : null;
+  await env.DB.prepare("INSERT INTO reports (kind, word, reason, note, entry_id, context) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(kind, word, reason, text(body.note, 1000), entryId, text(body.context, 500))
+    .run();
+  return json({ ok: true }, 201);
+}

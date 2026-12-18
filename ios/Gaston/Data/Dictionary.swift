@@ -29,6 +29,27 @@ struct DictEntry: Identifiable, Hashable, Sendable {
 }
 
 enum WordGrammar {
+    /// "Here in its plural form: cordes" → the part after "its".
+    static func formLabel(tags: String?, pos: String) -> String? {
+        guard let tags, !tags.isEmpty else { return nil }
+        let t = Set(tags.split(separator: " ").map(String.init))
+        if pos == "verb" {
+            if t.contains("participle") { return t.contains("present") ? "present participle" : "past participle" }
+            if t.contains("subjunctive") { return "subjunctive form" }
+            if t.contains("imperative") { return "imperative form" }
+            if t.contains("conditional") { return "conditional form" }
+            if t.contains("future") { return "future tense form" }
+            if t.contains("imperfect") { return "imperfect form" }
+            if t.contains("historic") { return "past historic form" }
+            if t.contains("present") { return "present tense form" }
+            return nil
+        }
+        if t.contains("feminine") && t.contains("plural") { return "feminine plural form" }
+        if t.contains("feminine") { return "feminine form" }
+        if t.contains("plural") { return "plural form" }
+        return nil
+    }
+
     static func posLabel(pos: String?, gender: String?) -> String {
         switch pos {
         case "noun":
@@ -93,6 +114,86 @@ final class GastonDictionary {
         ORDER BY fold = ?1 DESC, rank IS NULL, rank, length(fold) LIMIT ?2
         """
         return ids(sql, [q, limit]).compactMap(entry)
+    }
+
+    struct Match: Sendable {
+        let entry: DictEntry
+        let formTags: String?        // set when the word was an inflected form ("plural", "present indicative"…)
+    }
+
+    /// Long-press lookup for a word or a short phrase read in `sentence`.
+    /// Single words: exact headword or one of its forms ("cordes" → corde).
+    /// Phrases: tries each word's lemma too ("pleuvait des cordes" → pleuvoir des cordes).
+    func lookupInContext(_ text: String, sentence: String) -> Match? {
+        guard db != nil else { return nil }
+        let words = text.split(whereSeparator: { $0 == " " || $0 == "\u{00A0}" }).map(String.init)
+        if words.count > 1 {
+            var options: [[String]] = []
+            for w in words.prefix(5) {
+                let key = WordGrammar.fold(w)
+                var opts = [key]
+                for id in ids("SELECT entry_id FROM forms WHERE fold = ?1 LIMIT 3", [key]) {
+                    if let lemma = entryWord(id), !opts.contains(lemma) { opts.append(lemma) }
+                }
+                options.append(opts)
+            }
+            var candidates: [String] = [""]
+            for opts in options {
+                candidates = candidates.flatMap { c in opts.map { c.isEmpty ? $0 : c + " " + $0 } }
+                if candidates.count > 32 { candidates = Array(candidates.prefix(32)) }
+            }
+            for c in candidates {
+                if let id = ids("SELECT id FROM entries WHERE fold = ?1 ORDER BY rank IS NULL, rank LIMIT 1", [c]).first,
+                   let e = entry(id) {
+                    return Match(entry: e, formTags: nil)
+                }
+            }
+            return nil
+        }
+        let key = WordGrammar.stripArticle(text)
+        guard !key.isEmpty else { return nil }
+        let exact = ids("SELECT id FROM entries WHERE fold = ?1 ORDER BY rank IS NULL, rank", [key]).compactMap(entry)
+        var viaForms: [(DictEntry, String)] = []
+        for (id, tags) in pairs("SELECT entry_id, tags FROM forms WHERE fold = ?1 LIMIT 6", [key]) {
+            if let e = entry(id) { viaForms.append((e, tags)) }
+        }
+        // After a subject or object pronoun, a verb reading is the likely one ("il touche" → toucher).
+        let before = Self.wordBefore(text, in: sentence)
+        let verbContext = before.map { ["je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "n", "se", "s", "me", "m", "te", "t", "le", "la", "les", "lui", "y", "en"].contains($0) } ?? false
+        if verbContext, let v = viaForms.first(where: { $0.0.pos == "verb" }) { return Match(entry: v.0, formTags: v.1) }
+        if verbContext, let v = exact.first(where: { $0.pos == "verb" }) { return Match(entry: v, formTags: nil) }
+        if let e = exact.first(where: { $0.pos != "verb" }) ?? exact.first { return Match(entry: e, formTags: nil) }
+        if let f = viaForms.first { return Match(entry: f.0, formTags: f.1) }
+        return nil
+    }
+
+    private static func wordBefore(_ text: String, in sentence: String) -> String? {
+        guard let r = sentence.range(of: text) else { return nil }
+        let head = sentence[..<r.lowerBound]
+        let parts = head.split(whereSeparator: { !$0.isLetter })
+        return parts.last.map { WordGrammar.fold(String($0)) }
+    }
+
+    private func entryWord(_ id: Int) -> String? {
+        guard let db else { return nil }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_prepare_v2(db, "SELECT fold FROM entries WHERE id = ?", -1, &stmt, nil) == SQLITE_OK else { return nil }
+        sqlite3_bind_int64(stmt, 1, Int64(id))
+        return sqlite3_step(stmt) == SQLITE_ROW ? text(stmt, 0) : nil
+    }
+
+    private func pairs(_ sql: String, _ args: [String]) -> [(Int, String)] {
+        guard let db else { return [] }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        for (i, a) in args.enumerated() { sqlite3_bind_text(stmt, Int32(i + 1), a, -1, SQLITE_TRANSIENT) }
+        var out: [(Int, String)] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            out.append((Int(sqlite3_column_int64(stmt, 0)), text(stmt, 1) ?? ""))
+        }
+        return out
     }
 
     /// Entries for an exact word or one of its forms ("mangeait" → manger), for long-press.

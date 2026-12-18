@@ -37,7 +37,8 @@ struct RootView: View {
             Group {
                 switch chrome.tab {
                 case .read:
-                    if ScreenshotMode.screen == "article", let first = ScreenshotMode.sampleArticles().first {
+                    if ScreenshotMode.screen == "article" || ScreenshotMode.screen?.hasPrefix("word-") == true,
+                       let first = ScreenshotMode.sampleArticles().first {
                         NavigationStack { ArticleView(article: first) }
                     } else {
                         ReadView(store: newsStore)

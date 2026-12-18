@@ -127,7 +127,14 @@ final class WordsModel {
     var toast: ToastMessage?
 
     func save(_ draft: WordDraft, editing word: SavedWord?, packs: [Pack], context: ModelContext) {
+        toast = ToastMessage(text: Self.store(draft, editing: word, packs: packs, context: context))
+    }
+
+    /// Saves a new or edited word and returns the toast text.
+    @discardableResult
+    static func store(_ draft: WordDraft, editing word: SavedWord?, packs: [Pack], context: ModelContext) -> String {
         let pack = packs.first { $0.key == draft.packKey }
+        let toast: String
         let meanings = draft.meanings.filter { !$0.translation.trimmingCharacters(in: .whitespaces).isEmpty }
         if let word {
             word.term = draft.term.trimmingCharacters(in: .whitespaces)
@@ -135,14 +142,15 @@ final class WordsModel {
             word.pack = pack
             word.pos = draft.pos
             word.gender = draft.gender
-            toast = ToastMessage(text: "“\(WordGrammar.stripArticle(word.term))” was edited successfully.")
+            toast = "“\(WordGrammar.stripArticle(word.term))” was edited successfully."
         } else {
             let w = SavedWord(term: draft.term.trimmingCharacters(in: .whitespaces), pos: draft.pos, gender: draft.gender,
                               meanings: meanings, pack: pack, dictionaryId: draft.dictionaryId)
             context.insert(w)
-            toast = ToastMessage(text: "“\(w.matchKey)” was added to your words.")
+            toast = "“\(w.matchKey)” was added to your words."
         }
         try? context.save()
+        return toast
     }
 
     func quickAdd(_ entry: DictEntry, packs: [Pack], context: ModelContext) {

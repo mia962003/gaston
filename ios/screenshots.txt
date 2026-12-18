@@ -18,3 +18,14 @@ words-new-multiple
 words-new-error
 words-choose-pack
 words-discard
+word-highlight
+word-highlight-multi
+word-sheet
+word-sheet-saved
+word-sheet-unknown
+word-sheet-meanings
+word-sheet-meanings-open
+word-sheet-faux-ami
+word-sheet-packs
+word-sheet-wrong
+word-sheet-slang
