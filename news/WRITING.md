@@ -1,6 +1,6 @@
 # Gaston news: rules for the nightly writer
 
-The writer reads `news/digest/latest.json` and writes 10 short news articles in French for English
+The writer reads `digest/latest.json` in the private repo `mia962003/gaston-news` (cloned next to this one) and writes 10 short news articles in French for English
 speakers learning French (level B1–B2). Drafts go to `news/drafts/<YYYY-MM-DD>/`, where the date is today's
 date in Paris at the time of the run: the day the articles go live.
 

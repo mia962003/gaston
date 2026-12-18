@@ -6,6 +6,8 @@ files given (notes or extracts from source pages). Exits with 1 if a rule in WRI
 import collections, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent
+# The digests live in the private repo mia962003/gaston-news, cloned next to this one.
+DIGESTS = pathlib.Path(__import__("os").environ.get("GASTON_NEWS_DIGEST", HERE.parent.parent / "gaston-news" / "digest"))
 TOPICS = {"Politics", "World", "Economy", "Society", "Environment & nature", "Science", "Tech", "Health",
           "Sports", "Culture", "Art & design", "Everyday life", "Offbeat"}
 FAIL, WARN = 8, 6  # words in a row shared with a source
@@ -21,9 +23,9 @@ def field(head, name):
 
 
 def main(date, extra):
-    digest = HERE / "digest" / f"{date}.json"
+    digest = DIGESTS / f"{date}.json"
     if not digest.exists():
-        digest = HERE / "digest" / "latest.json"
+        digest = DIGESTS / "latest.json"
     sources = [(i["outlet"], words(i["title"] + " . " + (i["summary"] or "")))
                for s in json.loads(digest.read_text())["stories"] for i in s["items"]]
     sources += [(p, words(pathlib.Path(p).read_text())) for p in extra]
