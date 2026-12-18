@@ -164,7 +164,7 @@ private struct TokenKind: LayoutValueKey {
 
 /// Lays words out left to right and wraps. Spaces at the start of a line take no room,
 /// and punctuation stays on the line of the word before it.
-struct FlowLayout: Layout {
+struct FlowLayout: SwiftUI.Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
         let rows = arrange(subviews, width: width)
