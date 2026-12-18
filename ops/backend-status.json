@@ -1,8 +1,8 @@
 {
- "finished_at": "2026-12-18T01:09:41.855Z",
+ "finished_at": "2026-12-18T01:55:09.776Z",
  "ok": true,
  "url": "https://gaston-api.mia-pellegrini.workers.dev",
- "commit": "0e7d8cecae8cdd3ff1ae55dded72f7b2d0e124a1",
+ "commit": "42fe0ac84db59af232035a608f12d32cf2f7548b",
  "d1_id_found": true,
  "secrets_present": {
   "api_token": true,
@@ -28,13 +28,18 @@
   "Binding              Resource         ",
   "env.DB (gaston)      D1 Database      ",
   "",
-  "Uploaded gaston-api (1.77 sec)",
-  "Deployed gaston-api triggers (0.83 sec)",
+  "Uploaded gaston-api (1.89 sec)",
+  "Deployed gaston-api triggers (1.80 sec)",
   "  https://gaston-api.mia-pellegrini.workers.dev",
-  "Current Version ID: f6582bd5-50e4-41b4-b4a5-3f8a8bd12011",
+  "Current Version ID: 82612052-8680-41d7-91c1-9f6680c180b9",
   "Review password set",
   "Unsplash key set",
-  "0 articles → /tmp/drafts.sql",
+  "10 articles → /tmp/drafts.sql",
+  "      \"num_tables\": 2,",
+  "      \"total_attempts\": 1",
+  "    }",
+  "  }",
+  "]",
   ""
  ]
 }
