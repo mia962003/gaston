@@ -15,7 +15,7 @@ status: draft
 
 Au Royaume-Uni, les fléchettes ne sont pas seulement un jeu de pub. Chaque hiver, les championnats du monde remplissent une grande salle de Londres, l’Alexandra Palace. Et jeudi 17 décembre, le public a assisté à une énorme surprise.
 
-Le Gallois Gerwyn Price est numéro 3 mondial. Champion du monde en 2021, il faisait partie des favoris. Le mois dernier, il avait même gagné un autre grand tournoi, le Grand Slam. En face, l’Australien Raymond Smith était presque inconnu du grand public. Il joue surtout dans son pays et se trouve bien au-delà de la centième place mondiale.
+Le Gallois Gerwyn Price est numéro 3 mondial. Champion du monde en 2021, il faisait partie des favoris. Le mois dernier, il avait même gagné un autre grand tournoi, le Grand Slam. En face, l’Australien Raymond Smith est beaucoup moins connu. Il joue surtout dans son pays et se trouve bien au-delà de la centième place mondiale.
 
 Au début, tout se passe comme prévu. Price gagne la première manche, puis la troisième. Il mène alors par deux manches à une et n’est plus qu’à un pas de la victoire. Mais Smith ne baisse pas les bras. Il remporte les deux dernières manches et s’impose 3 à 2.
 

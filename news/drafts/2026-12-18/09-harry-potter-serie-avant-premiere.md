@@ -20,6 +20,6 @@ Dominic McLaughlin joue Harry. Il a été choisi parmi plus de 30 000 candidats
 
 Les premiers avis sont très bons. Une influenceuse britannique trouve même la série meilleure que le film et dit avoir pleuré. Elle apprécie surtout sa fidélité au roman. Un journaliste se demande toutefois si cette nouvelle version est vraiment utile. Et ces réactions viennent d’un public d’invités : les fans, eux, n’ont pas pu assister à la soirée.
 
-Il y avait une autre absente : J.K. Rowling, la créatrice de la saga. Elle a parlé d’obligations familiales. Devant le cinéma, des manifestants ont critiqué ses propos sur les personnes transgenres.
+Il y avait une autre absente : J.K. Rowling, la créatrice de la saga. Elle a parlé d’obligations familiales. Pendant la soirée, des manifestants ont critiqué ses propos sur les personnes transgenres.
 
 Le public pourra se faire sa propre opinion le 25 décembre sur HBO Max. Après les deux premiers épisodes, les suivants sortiront chaque semaine à partir du 4 janvier. La première saison en compte huit et raconte le premier livre.

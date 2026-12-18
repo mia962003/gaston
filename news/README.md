@@ -7,7 +7,7 @@
    to `drafts/<date>/`.
 3. **Review**: Mia approves drafts before they go live (review page: to be built).
 
-Rules for the writer live in `WRITING.md`.
+Rules for the writer live in `WRITING.md`; `check.py` runs the automatic checks on a day's drafts.
 
 Only titles, short summaries (≤ 400 characters) and links from the feeds are stored. Full articles are
 never stored or republished.

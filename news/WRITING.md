@@ -41,8 +41,16 @@ Topics (write the `topic` field exactly as in the first column; the app shows th
    attributed to a named person or body. Use at least 2 outlets (1 is enough for an openly licensed
    source). Facts may come from the digest summaries and from pages you can read (WebFetch); respect a
    site that blocks you, never work around it.
-2. Write the article **from the fact sheet**, not from any source's wording.
-3. Nothing in the article may go beyond the fact sheet, except general knowledge a reader would expect
+2. Write the article **from the fact sheet**, not from any source's wording. Facts on the sheet are short
+   notes in your own words, never pasted sentences. When the Agent tool is available, give the fact
+   sheets and section 3 to one separate agent that writes the articles without seeing any source text.
+3. **Never lean on one source.** Don't follow the order of any article; choose your own angle and
+   structure. Most of the details must not come from a single outlet: if they do, find another source
+   or drop some. Extra context (background, a comparison, an explanation for learners) should be ours.
+4. **Credit what belongs to someone.** An expert's opinion or analysis, or a fact only one outlet has,
+   is attributed in the text ("selon X…"). Never present someone's interpretation as Gaston's.
+5. In `sources`, list only outlets whose facts are really used.
+6. Nothing in the article may go beyond the fact sheet, except general knowledge a reader would expect
    (what the 2G network is, where Arosa is).
 
 ## 3. Style
@@ -69,19 +77,33 @@ slot: major                 # major | rotating
 story_id: s004              # id from the digest
 sources:
   - {outlet: "…", url: "…"}
-image_keywords: "marathon, runners, city"   # 2–3 English keywords for a photo search; generic
-                            # scenes, no named people, nothing that only fits another story
+image_keywords: "Toulouse"      # what to search on Unsplash, in English (see below)
 status: draft               # draft | approved | rejected (set by Mia)
 ---
 
 Body, 150–250 words.
 ```
 
+**Photo search words.** One short search (1–3 words) for the real subject of the story, not a mix of
+ideas and not where an event happened to be held.
+- A story about a place: just the place ("Toulouse", not "Toulouse, brick buildings, river").
+- A film, series, artwork, product or logo we can't show: go wider, to something true and related that
+  can't be mistaken for the real thing. New Harry Potter series → "Glenfinnan viaduct train"; new Banksy
+  mural in Newport → "Newport Wales". Never a look-alike ("yellow balloon painted wall").
+- No photo of someone else's artwork: the Unsplash licence covers the photo, not the work in it.
+- No named people, nothing that only fits another story.
+
 Also write `news/drafts/<date>/_summary.md`: a table of the 10 picks (title, topic, tone, outlets) and
 one line per topic skipped and why.
 
 ## 5. Checks before saving
 - Every fact in the body is on the fact sheet.
+- Run `python3 news/check.py <date>` and fix every error. It compares the drafts with all digest texts
+  and checks length, topics and tone. Reword the "look at" lines too, unless they are names or figures.
+- **Closeness check:** for each article, open again every source page that can be read (French and
+  foreign) and compare it with the draft: shared runs of 5+ words, sentences that rephrase or translate
+  one source sentence, same order of points. Reword or restructure until only names, figures and set
+  phrases match. Never work around a blocked site: say in `_summary.md` which sources could not be checked.
 - No run of 8 or more words copied from any source.
 - Word count 150–250.
 - 2–3 heavy stories at most; no topic twice (except two major stories).
