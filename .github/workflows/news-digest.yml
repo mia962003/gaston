@@ -2,7 +2,10 @@ name: News digest
 
 on:
   schedule:
-    - cron: "45 23 * * *"  # 23:45 UTC (20:45 Brasília); the writer task runs at 22:00 Brasília
+    # Two runs: GitHub delays or skips scheduled runs at busy times, and the
+    # writer (22:00 Brasília = 01:00 UTC) needs a digest under 8 hours old.
+    - cron: "35 21 * * *"
+    - cron: "10 0 * * *"  # 23:45 UTC (20:45 Brasília); the writer task runs at 22:00 Brasília
   workflow_dispatch:
   push:
     branches: [main]
