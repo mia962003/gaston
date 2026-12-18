@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-18T01:57:41.743257Z",
+ "finished_at": "2026-12-18T02:07:20.819001Z",
  "ok": false,
- "commit": "1027beff2882b646b1a11e02e941295fcb54b486",
+ "commit": "b9ebd7eeff61843582c1d7a702701a41f4f27b59",
  "errors": [],
  "log_tail": [
   "Xcode 27.3",
@@ -10,7 +10,6 @@
   "\u2699\ufe0f  Generating project...",
   "\u2699\ufe0f  Writing project...",
   "Created project at /Users/runner/work/gaston/gaston/ios/Gaston.xcodeproj",
-  "    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Shutdown) ",
-  "** BUILD SUCCEEDED **"
+  "    iPhone 18 Pro (F852F897-E237-4900-A00E-504F5C61EED1) (Shutdown) "
  ]
 }
