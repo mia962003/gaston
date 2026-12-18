@@ -25,6 +25,15 @@ def fold(s):
     return "".join(c for c in s if unicodedata.category(c) != "Mn").strip()
 
 
+FORM_TAGS = {"plural", "feminine", "masculine", "present", "indicative", "imperfect", "future", "conditional",
+             "subjunctive", "imperative", "participle", "past", "historic"}
+
+
+def form_tags(tags):
+    """Only the tags the app needs to say "Here in its plural form…"."""
+    return " ".join(sorted(t for t in (tags or []) if t in FORM_TAGS))
+
+
 def register(tags):
     t = set(tags or [])
     if t & SLANG: return "slang"
@@ -71,7 +80,7 @@ PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
 CREATE TABLE entries(id INTEGER PRIMARY KEY, word TEXT, display TEXT, fold TEXT, pos TEXT, gender TEXT,
                      feminine TEXT, register TEXT, rank INTEGER, ipa TEXT);
 CREATE TABLE senses(entry_id INTEGER, idx INTEGER, gloss TEXT, example TEXT, register TEXT);
-CREATE TABLE forms_raw(fold TEXT, entry_id INTEGER);
+CREATE TABLE forms_raw(fold TEXT, entry_id INTEGER, tags TEXT);
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
 """)
 stats, forms_pending = Counter(), []
@@ -95,7 +104,7 @@ for line in open(SRC, encoding="utf-8"):
         ex = next((x.get("text") for x in s.get("examples", []) if x.get("text") and len(x["text"]) <= 160), None)
         senses.append((gl, ex, register(s.get("tags"))))
     for base, tags in is_form_of:
-        if base: forms_pending.append((fold(word), fold(base), pos, ",".join(tags)))
+        if base: forms_pending.append((fold(word), fold(base), pos, form_tags(tags)))
     if not senses:
         stats["form_only"] += 1; continue
     eid += 1
@@ -113,7 +122,7 @@ for line in open(SRC, encoding="utf-8"):
     for f in e.get("forms", []):
         fw = (f.get("form") or "").strip()
         if fw and fw != word and " " not in fw and "table-tags" not in f.get("tags", []):
-            db.execute("INSERT INTO forms_raw VALUES(?,?)", (fold(fw), eid))
+            db.execute("INSERT INTO forms_raw VALUES(?,?,?)", (fold(fw), eid, form_tags(f.get("tags"))))
     stats["entries"] += 1
     stats[f"pos_{pos}"] += 1
     if entry_reg: stats[f"reg_{entry_reg}"] += 1
@@ -122,11 +131,11 @@ for line in open(SRC, encoding="utf-8"):
 db.execute("CREATE INDEX entries_fold ON entries(fold)")
 for form, base, pos, tags in forms_pending:
     row = db.execute("SELECT id FROM entries WHERE fold=? AND pos=? ORDER BY rank IS NULL, rank LIMIT 1", (base, pos)).fetchone()
-    if row: db.execute("INSERT INTO forms_raw VALUES(?,?)", (form, row[0])); stats["forms_linked"] += 1
+    if row: db.execute("INSERT INTO forms_raw VALUES(?,?,?)", (form, row[0], tags)); stats["forms_linked"] += 1
 # one row per (form, entry); the primary key doubles as the lookup index
 db.executescript("""
-CREATE TABLE forms(fold TEXT, entry_id INTEGER, PRIMARY KEY(fold, entry_id)) WITHOUT ROWID;
-INSERT OR IGNORE INTO forms SELECT fold, entry_id FROM forms_raw WHERE fold <> '';
+CREATE TABLE forms(fold TEXT, entry_id INTEGER, tags TEXT, PRIMARY KEY(fold, entry_id)) WITHOUT ROWID;
+INSERT OR IGNORE INTO forms SELECT fold, entry_id, max(tags) FROM forms_raw WHERE fold <> '' GROUP BY fold, entry_id;
 DROP TABLE forms_raw;
 """)
 stats["forms"] = db.execute("SELECT count(*) FROM forms").fetchone()[0]
