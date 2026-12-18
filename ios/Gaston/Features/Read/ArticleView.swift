@@ -153,7 +153,7 @@ private struct ArticlePhoto: View {
 
 /// Fills the frame with the photo, then applies the crop from the review page
 /// (same maths as `layout` in backend/src/admin.ts).
-private struct CropLayout: Layout {
+private struct CropLayout: SwiftUI.Layout {
     let crop: ImageCrop
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

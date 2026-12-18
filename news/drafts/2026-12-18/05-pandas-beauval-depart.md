@@ -13,7 +13,7 @@ image_keywords: "giant panda, bamboo, zoo"
 status: draft
 ---
 
-Au zoo de Beauval, dans le Loir-et-Cher, l’espace des pandas est vide. C’est la première fois depuis 2012. Mais cela ne va pas durer : en janvier, Ziyu et Xingyun, un jeune mâle et une jeune femelle, vont arriver de Chine. Le zoo a donc quelques semaines pour repeindre et réorganiser leur future maison. Les visiteurs devraient découvrir le couple début février.
+Au zoo de Beauval, dans le Loir-et-Cher, l’espace des pandas est vide. Cela n’était pas arrivé depuis 2012. Mais cela ne va pas durer : en janvier, Ziyu et Xingyun, un jeune mâle et une jeune femelle, vont arriver de Chine. Le zoo a donc quelques semaines pour repeindre et réorganiser leur future maison. Les visiteurs devraient découvrir le couple début février.
 
 Les deux dernières habitantes, Yuandudu et Huanlili, sont parties jeudi 17 décembre. Ces sœurs jumelles, nées au zoo en 2021, vont maintenant vivre à Chengdu, dans un grand centre consacré à leur espèce. Les spécialistes espèrent qu’elles y auront un jour des petits.
 
