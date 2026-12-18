@@ -8,15 +8,19 @@ token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()),
 
 def get(path):
     req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, headers={"Authorization": f"Bearer {token}"})
-    return json.load(urllib.request.urlopen(req))
+    try:
+        return json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        print("refused", e.code, path.split("?")[0], e.read().decode()[:300])
+        return {"data": []}
 
 app = get("/v1/apps?filter[bundleId]=com.miapellegrini.gaston")["data"][0]
 print("app", app["id"], app["attributes"]["name"])
-builds = get(f"/v1/builds?filter[app]={app['id']}&sort=-uploadedDate&limit=6&include=buildBetaDetail")
-details = {d["id"]: d["attributes"] for d in builds.get("included", []) if d["type"] == "buildBetaDetails"}
+builds = get(f"/v1/builds?filter[app]={app['id']}&sort=-uploadedDate&limit=6")
 for b in builds["data"]:
     a = b["attributes"]
-    det = details.get(b["relationships"]["buildBetaDetail"]["data"]["id"], {})
+    d = get(f"/v1/builds/{b['id']}/buildBetaDetail").get("data") or {}
+    det = d.get("attributes", {}) if isinstance(d, dict) else {}
     groups = [g["attributes"]["name"] for g in get(f"/v1/builds/{b['id']}/betaGroups")["data"]]
     print(f"build {a['version']}: uploaded {a['uploadedDate']} processing={a['processingState']} expired={a['expired']} "
           f"internal={det.get('internalBuildState')} external={det.get('externalBuildState')} groups={groups}")
