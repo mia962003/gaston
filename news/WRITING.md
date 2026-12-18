@@ -30,7 +30,7 @@ Topics (write the `topic` field exactly as in the first column; the app shows th
 | Science | research, space, discoveries |
 | Tech | technology, internet, phones |
 | Health | health and medicine |
-| Sport | sport |
+| Sports | sport |
 | Culture | film, music, books, TV |
 | Art & design | art, exhibitions, design, architecture |
 | Everyday life | transport, housing, prices, trends, holidays, food |

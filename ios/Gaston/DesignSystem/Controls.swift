@@ -128,7 +128,7 @@ struct FittedSheet<Content: View>: View {
     }
 }
 
-/// Confirmation sheet: icon in a 97pt circle, title, message, two buttons (Delete / Discard).
+/// Confirmation sheet: icon in a 97pt circle with the title and message centred below it, two buttons.
 struct ConfirmSheet: View {
     let icon: String
     let iconTint: Color
@@ -137,7 +137,6 @@ struct ConfirmSheet: View {
     let message: String
     let primaryTitle: String
     let primaryStyle: PillStyle
-    var centered = false
     let secondaryTitle: String
     let onPrimary: () -> Void
     let onSecondary: () -> Void
@@ -154,12 +153,12 @@ struct ConfirmSheet: View {
                             .frame(width: 97, height: 97)
                             .background(iconBackground, in: Circle())
                     }
-                    VStack(alignment: centered ? .center : .leading, spacing: 4) {
+                    VStack(spacing: 4) {
                         Text(title).textRole(.sheetTitle).foregroundStyle(Palette.textPrimary)
                         Text(message).textRole(.wordMeta).foregroundStyle(Palette.textSecondary)
                     }
-                    .multilineTextAlignment(centered ? .center : .leading)
-                    .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
                 }
                 VStack(spacing: 16) {
                     PillButton(title: primaryTitle, style: primaryStyle, action: onPrimary)

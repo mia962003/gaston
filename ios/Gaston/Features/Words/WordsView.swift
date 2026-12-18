@@ -61,7 +61,7 @@ struct WordsView: View {
             ConfirmSheet(icon: "icon-trash", iconTint: Palette.statusError, iconBackground: Palette.statusErrorBg,
                          title: targets.count == 1 ? "Delete “\(targets.first?.matchKey ?? "")”?" : "Delete \(targets.count) words?",
                          message: "Any review progress will also disappear.\nYou’d have to add \(targets.count == 1 ? "it" : "them") again and start over.",
-                         primaryTitle: "Yes, delete \(targets.count == 1 ? "it" : "them")", primaryStyle: .destructive, centered: true,
+                         primaryTitle: "Yes, delete \(targets.count == 1 ? "it" : "them")", primaryStyle: .destructive,
                          secondaryTitle: "Cancel",
                          onPrimary: { model.confirmDelete = []; model.delete(targets, context: context) },
                          onSecondary: { model.confirmDelete = [] },
@@ -359,7 +359,7 @@ struct SearchResults: View {
                         ForEach(Array(mine.enumerated()), id: \.element.id) { i, w in
                             if i > 0 { divider }
                             Button { onOpen(w) } label: {
-                                WordRow(term: w.term, posLabel: w.posLabel, registerTag: w.register.map { $0 == .common ? nil : $0.label } ?? nil,
+                                WordRow(term: w.term, posLabel: w.posLabel, registerTag: w.register.flatMap { $0 == .common ? nil : $0.label },
                                         meaning: w.translation) {
                                     HStack(spacing: 6) {
                                         Text("Saved").font(.custom(OnestWeight.bold.rawValue, size: 16))

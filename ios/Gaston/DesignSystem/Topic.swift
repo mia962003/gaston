@@ -10,7 +10,7 @@ enum Topic: String, CaseIterable, Identifiable, Hashable {
     case science = "Science"
     case tech = "Tech"
     case health = "Health"
-    case sport = "Sport"
+    case sport = "Sports"
     case culture = "Culture"
     case art = "Art & design"
     case everyday = "Everyday life"
@@ -20,7 +20,8 @@ enum Topic: String, CaseIterable, Identifiable, Hashable {
     var label: String { rawValue }
 
     init?(label: String) {
-        self.init(rawValue: label)
+        // older drafts used "Sport"
+        self.init(rawValue: label == "Sport" ? "Sports" : label)
     }
 
     /// topic/<name>/icon and topic/<name>/bg variables.

@@ -2,18 +2,13 @@ import Foundation
 import SwiftData
 
 enum Register: String, Codable, CaseIterable, Identifiable {
-    case slang, common, formal
+    case slang, informal, common, formal
     var id: String { rawValue }
     var label: String { rawValue.capitalized }
 
-    /// The dictionary has four levels; the app keeps three (informal counts as slang).
     init?(dictionary value: String?) {
-        switch value {
-        case "slang", "informal": self = .slang
-        case "formal": self = .formal
-        case .none: return nil
-        default: self = .common
-        }
+        guard let value else { return nil }
+        self = Register(rawValue: value) ?? .common
     }
 }
 
