@@ -30,25 +30,39 @@ struct GastonApp: App {
 struct RootView: View {
     @State private var chrome = AppChrome(tab: ScreenshotMode.screen?.hasPrefix("words") == true ? .words : .read)
     @State private var newsStore = NewsStore(useSampleData: ScreenshotMode.isActive)
+    @State private var visited: Set<AppTab> = [ScreenshotMode.screen?.hasPrefix("words") == true ? .words : .read]
+
+    @ViewBuilder private func tabContent(_ tab: AppTab) -> some View {
+        switch tab {
+        case .read:
+            if ScreenshotMode.screen == "article" || ScreenshotMode.screen?.hasPrefix("word-") == true,
+               let first = ScreenshotMode.sampleArticles().first {
+                NavigationStack { ArticleView(article: first) }
+            } else {
+                ReadView(store: newsStore)
+            }
+        case .words:
+            WordsView()
+        default:
+            ComingSoon(title: tab.title)
+        }
+    }
 
     var body: some View {
         @Bindable var chrome = chrome
         ZStack(alignment: .bottom) {
-            Group {
-                switch chrome.tab {
-                case .read:
-                    if ScreenshotMode.screen == "article" || ScreenshotMode.screen?.hasPrefix("word-") == true,
-                       let first = ScreenshotMode.sampleArticles().first {
-                        NavigationStack { ArticleView(article: first) }
-                    } else {
-                        ReadView(store: newsStore)
+            // Tabs stay alive once visited, so switching back shows them at once (gaston-gui).
+            ZStack {
+                ForEach(AppTab.allCases, id: \.self) { tab in
+                    if visited.contains(tab) {
+                        tabContent(tab)
+                            .opacity(chrome.tab == tab ? 1 : 0)
+                            .allowsHitTesting(chrome.tab == tab)
+                            .accessibilityHidden(chrome.tab != tab)
                     }
-                case .words:
-                    WordsView()
-                default:
-                    ComingSoon(title: chrome.tab.title)
                 }
             }
+            .onChange(of: chrome.tab, initial: true) { _, t in visited.insert(t) }
             // 24 pt from the bottom edge of the screen, as in Figma (not from the safe area).
             if !chrome.hideTabBar {
                 FloatingTabBar(selection: $chrome.tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)

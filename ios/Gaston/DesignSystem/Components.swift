@@ -137,20 +137,30 @@ struct PillSwitch<Option: Hashable>: View {
             ForEach(options, id: \.0) { option, label in
                 let isOn = option == selection
                 Button {
-                    withAnimation(.spring(duration: 0.35, bounce: 0.2)) { selection = option }
+                    selection = option
                 } label: {
                     Text(label)
                         .textRole(.segment)
                         .foregroundStyle(isOn ? Palette.labelPrimary : Palette.textSecondary)
                         .frame(maxWidth: .infinity)
                         .frame(height: 44)
-                        .background {
-                            if isOn { Capsule().fill(Palette.surfaceDefault) }
-                        }
+
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        // the white pill slides from one side to the other; the content switches at once
+        // (gaston-gui: .3s, ease .2,.9,.3,1)
+        .background(alignment: .leading) {
+            GeometryReader { g in
+                let w = g.size.width / CGFloat(max(options.count, 1))
+                let i = CGFloat(options.firstIndex { $0.0 == selection } ?? 0)
+                Capsule().fill(Palette.surfaceDefault)
+                    .frame(width: w)
+                    .offset(x: w * i)
+                    .animation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.3), value: selection)
             }
         }
         .padding(8)

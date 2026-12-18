@@ -14,15 +14,18 @@ final class WordPicker {
     var paragraph: Int?
     var range: ClosedRange<Int>?
     var lookup: WordLookup?
+    /// The word under the finger before the hold fires: tinted light blue (gaston-gui).
+    var pressing: (paragraph: Int, token: Int)?
 
     func clear() {
         paragraph = nil
         range = nil
+        pressing = nil
     }
 }
 
 /// Paragraph whose words can be pressed and held: hold 0.38 s on a word to pick it,
-/// keep holding and slide to extend to a phrase (up to 6 words), release to look it up.
+/// keep holding and slide to extend to a phrase (up to 8 words), release to look it up.
 struct PressableText: View {
     let text: String
     let index: Int
@@ -47,10 +50,22 @@ struct PressableText: View {
             }
         }
         .background(alignment: .topLeading) {
-            if let selected { highlight(selected) }
+            if let selected {
+                highlight(selected)
+            } else if let p = picker.pressing, p.paragraph == index, let f = frames[p.token] {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Palette.accentHighlight)
+                    .frame(width: f.width + 4, height: min(22, f.height))
+                    .offset(x: f.minX - 2, y: f.minY + max(0, (f.height - 22) / 2))
+                    .transition(.opacity.animation(.easeOut(duration: 0.35)))
+            }
         }
         .coordinateSpace(.named(space))
-        .gesture(PressRecognizer { state, point in handle(state, at: point) })
+        .gesture(PressRecognizer(onDown: { point in
+            if let i = wordIndex(at: point) { withAnimation(.easeOut(duration: 0.35)) { picker.pressing = (index, i) } }
+        }, onLift: {
+            if picker.range == nil || picker.paragraph != index { picker.pressing = nil }
+        }) { state, point in handle(state, at: point) })
         .accessibilityElement(children: .combine)
     }
 
@@ -76,6 +91,7 @@ struct PressableText: View {
         case .began:
             guard let i = wordIndex(at: point) else { return }
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            picker.pressing = nil
             picker.paragraph = index
             picker.range = i...i
         case .changed:
@@ -83,14 +99,20 @@ struct PressableText: View {
             let anchor = picker.range.map { $0.lowerBound == start ? start : $0.upperBound } ?? start
             var r = min(anchor, i)...max(anchor, i)
             let words = tokens.filter { r.contains($0.id) && $0.isWord }.count
-            if words > 6 { return }
+            if words > 8 { return }
             r = trimmed(r)
+            if r != picker.range { UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.6) }
             picker.range = r
         case .ended:
             guard picker.paragraph == index, let r = picker.range else { return }
             let phrase = tokens.filter { r.contains($0.id) }.map(\.text).joined()
                 .trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
             picker.lookup = WordLookup(text: phrase, sentence: Self.sentence(containing: r, in: tokens))
+            // the highlight stays a moment while the sheet comes up, then goes (gaston-gui)
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(600))
+                if !ScreenshotMode.isActive { picker.paragraph = nil; picker.range = nil }
+            }
         case .cancelled, .failed:
             picker.clear()
         default:
@@ -206,15 +228,59 @@ struct FlowLayout: SwiftUI.Layout {
 
 /// UIKit long press, so the location is known and scrolling stops while a word is picked.
 struct PressRecognizer: UIGestureRecognizerRepresentable {
+    var onDown: (CGPoint) -> Void = { _ in }
+    var onLift: () -> Void = {}
     let action: (UIGestureRecognizer.State, CGPoint) -> Void
 
-    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
-        let g = UILongPressGestureRecognizer()
+    /// Long press that also says when the finger lands and lifts, so the word can be tinted
+    /// during the hold. Moving more than 8 pt before the hold is a scroll: the tint goes.
+    final class Recognizer: UILongPressGestureRecognizer {
+        var onDown: (CGPoint) -> Void = { _ in }
+        var onLift: () -> Void = {}
+        /// The touch in the paragraph's own coordinates (set from the representable's converter).
+        var local: () -> CGPoint? = { nil }
+        private var start: CGPoint?
+        override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+            super.touchesBegan(touches, with: event)
+            if let t = touches.first, let v = view {
+                start = t.location(in: v)
+                if let p = local() { onDown(p) }
+            }
+        }
+        override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+            super.touchesMoved(touches, with: event)
+            if state == .possible, let s = start, let t = touches.first, let v = view {
+                let p = t.location(in: v)
+                if hypot(p.x - s.x, p.y - s.y) > 8 { start = nil; onLift() }
+            }
+        }
+        override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+            super.touchesEnded(touches, with: event)
+            onLift()
+        }
+        override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
+            super.touchesCancelled(touches, with: event)
+            onLift()
+        }
+    }
+
+    func makeUIGestureRecognizer(context: Context) -> Recognizer {
+        let g = Recognizer()
         g.minimumPressDuration = 0.38
+        g.allowableMovement = 8
+        g.onDown = onDown
+        g.onLift = onLift
+        let converter = context.converter
+        g.local = { converter.localLocation }
         return g
     }
 
-    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+    func updateUIGestureRecognizer(_ recognizer: Recognizer, context: Context) {
+        recognizer.onDown = onDown
+        recognizer.onLift = onLift
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: Recognizer, context: Context) {
         action(recognizer.state, context.converter.localLocation)
     }
 }

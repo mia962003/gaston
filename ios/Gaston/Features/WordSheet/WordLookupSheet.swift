@@ -15,7 +15,9 @@ struct WordLookupSheet: View {
     @Query private var words: [SavedWord]
     @Query(sort: \Pack.order) private var packs: [Pack]
 
-    @State private var match: GastonDictionary.Match?
+    @State private var matches: [GastonDictionary.Match] = []
+    @State private var reading = 0
+    private var match: GastonDictionary.Match? { matches.indices.contains(reading) ? matches[reading] : nil }
     @State private var resolved = false
     @State private var meaning = 0
     @State private var meaningsOpen = false
@@ -36,12 +38,9 @@ struct WordLookupSheet: View {
         }
         .task {
             guard !resolved else { return }
-            match = GastonDictionary.shared.lookupInContext(lookup.text, sentence: lookup.sentence)
+            matches = GastonDictionary.shared.lookupAllInContext(lookup.text, sentence: lookup.sentence)
             resolved = true
-            if let e = match?.entry, let key = PackCatalog.suggestedKey(forPos: e.pos) {
-                packKey = key
-                packSuggested = true
-            }
+            suggestPack()
             if match == nil, !ScreenshotMode.isActive {
                 try? await APIClient.live.send(.init(kind: "unknown", word: lookup.text, context: lookup.sentence))
             }
@@ -52,6 +51,46 @@ struct WordLookupSheet: View {
             default: break
             }
         }
+    }
+
+    private func suggestPack() {
+        if let e = match?.entry, let key = PackCatalog.suggestedKey(forPos: e.pos) {
+            packKey = key
+            packSuggested = true
+        } else {
+            packKey = nil
+            packSuggested = false
+        }
+    }
+
+    /// When a word has several readings ("touche": la touche, toucher), one chip each.
+    private var readingChips: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(matches.indices, id: \.self) { k in
+                    let e = matches[k].entry
+                    let on = k == reading
+                    Button {
+                        reading = k
+                        meaning = 0
+                        meaningsOpen = false
+                        suggestPack()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(e.display).font(.custom((on ? OnestWeight.semibold : OnestWeight.medium).rawValue, size: 14))
+                                .foregroundStyle(on ? Palette.textLink : Palette.textSecondary)
+                            Text(e.posLabel).font(.custom(OnestWeight.medium.rawValue, size: 14))
+                                .foregroundStyle(Palette.textTertiary)
+                        }
+                        .padding(.horizontal, 12).frame(height: 32)
+                        .background(on ? Palette.surfaceSubtle : Palette.surfaceDefault, in: Capsule())
+                        .overlay(Capsule().strokeBorder(on ? Palette.accentDefault : Palette.borderDefault, lineWidth: on ? 1.5 : 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
     }
 
     // MARK: Found
@@ -67,6 +106,7 @@ struct WordLookupSheet: View {
                     VStack(alignment: .leading, spacing: 16) {
                         VStack(alignment: .leading, spacing: 0) {
                             SheetTopBar { dismiss() }
+                            if matches.count > 1 { readingChips.padding(.bottom, 12) }
                             header(entry)
                         }
                         if let register, register != .common {

@@ -35,6 +35,19 @@ struct FloatingTabBar: View {
                 item(tab)
             }
         }
+        .background(alignment: .leading) {
+            // the white pill slides to the selected tab (gaston-gui: .38s, ease .32,.72,0,1)
+            GeometryReader { g in
+                let w = g.size.width / CGFloat(AppTab.allCases.count)
+                let i = CGFloat(AppTab.allCases.firstIndex(of: selection) ?? 0)
+                Capsule()
+                    .fill(Color.white.opacity(0.75))
+                    .shadow(color: Color(hex: 0x19339E, opacity: 0.12), radius: 0.75, x: 0, y: 1)
+                    .frame(width: w)
+                    .offset(x: w * i)
+                    .animation(.timingCurve(0.32, 0.72, 0, 1, duration: 0.38), value: selection)
+            }
+        }
         .padding(5)
         .background {
             RoundedRectangle(cornerRadius: Radius.sheet)
@@ -56,7 +69,7 @@ struct FloatingTabBar: View {
     private func item(_ tab: AppTab) -> some View {
         let isOn = tab == selection
         return Button {
-            withAnimation(.spring(duration: 0.35, bounce: 0.25)) { selection = tab }
+            selection = tab // tabs switch at once; only the pill slides
         } label: {
             VStack(spacing: 1.62) {
                 Icon(name: tab.icon, size: 21)
@@ -65,13 +78,6 @@ struct FloatingTabBar: View {
             .foregroundStyle(isOn ? Palette.textLink : Palette.textSecondary)
             .frame(maxWidth: .infinity)
             .frame(height: 54)
-            .background {
-                if isOn {
-                    Capsule()
-                        .fill(Color.white.opacity(0.75))
-                        .shadow(color: Color(hex: 0x19339E, opacity: 0.12), radius: 0.75, x: 0, y: 1)
-                }
-            }
             .overlay(alignment: .topLeading) {
                 if tab == .cards, cardsBadge > 0 {
                     Text("\(cardsBadge)")

@@ -154,21 +154,36 @@ final class GastonDictionary {
             }
             return nil
         }
+        return lookupAllInContext(text, sentence: sentence).first
+    }
+
+    /// Every reading of a single pressed word, best first (rules from gaston-gui):
+    /// after a determiner the noun ("les nappes"), after a pronoun the verb ("tu nappes"),
+    /// a plural noun before a rare verb form, otherwise the conjugated verb ("il a raté").
+    func lookupAllInContext(_ text: String, sentence: String) -> [Match] {
+        guard db != nil else { return [] }
+        if text.contains(" ") { return lookupInContext(text, sentence: sentence).map { [$0] } ?? [] }
         let key = WordGrammar.stripArticle(text)
-        guard !key.isEmpty else { return nil }
-        let exact = ids("SELECT id FROM entries WHERE fold = ?1 ORDER BY rank IS NULL, rank", [key]).compactMap(entry)
-        var viaForms: [(DictEntry, String)] = []
+        guard !key.isEmpty else { return [] }
+        var all: [Match] = ids("SELECT id FROM entries WHERE fold = ?1 ORDER BY rank IS NULL, rank LIMIT 4", [key])
+            .compactMap(entry).map { Match(entry: $0, formTags: nil) }
         for (id, tags) in pairs("SELECT entry_id, tags FROM forms WHERE fold = ?1 LIMIT 6", [key]) {
-            if let e = entry(id) { viaForms.append((e, tags)) }
+            if let e = entry(id) { all.append(Match(entry: e, formTags: tags)) }
         }
-        // After a subject or object pronoun, a verb reading is the likely one ("il touche" → toucher).
-        let before = Self.wordBefore(text, in: sentence)
-        let verbContext = before.map { ["je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "n", "se", "s", "me", "m", "te", "t", "le", "la", "les", "lui", "y", "en"].contains($0) } ?? false
-        if verbContext, let v = viaForms.first(where: { $0.0.pos == "verb" }) { return Match(entry: v.0, formTags: v.1) }
-        if verbContext, let v = exact.first(where: { $0.pos == "verb" }) { return Match(entry: v, formTags: nil) }
-        if let e = exact.first(where: { $0.pos != "verb" }) ?? exact.first { return Match(entry: e, formTags: nil) }
-        if let f = viaForms.first { return Match(entry: f.0, formTags: f.1) }
-        return nil
+        var seen = Set<Int>()
+        all = all.filter { seen.insert($0.entry.id).inserted }
+        let before = Self.wordBefore(text, in: sentence) ?? ""
+        let determiners: Set<String> = Set("le la les l un une des du de d au aux mon ton son ma ta sa mes tes ses notre votre nos vos leurs ce cet cette ces quelques plusieurs chaque certains certaines tous toutes deux trois quatre cinq petits petites grands grandes beaux belles nouveaux nouvelles vieux autres".split(separator: " ").map(String.init))
+        let pronouns: Set<String> = Set("je j tu il elle on nous vous ils elles se s me m te t ne n y en qui".split(separator: " ").map(String.init))
+        let isVerb = { (m: Match) in m.entry.pos == "verb" }
+        let pluralNoun = all.contains { !isVerb($0) && ($0.formTags ?? "").contains("plural") } && key.hasSuffix("s")
+        func score(_ m: Match) -> Int {
+            if determiners.contains(before) { return isVerb(m) ? 1 : 0 }
+            if pronouns.contains(before) { return isVerb(m) ? 0 : 1 }
+            if pluralNoun { return isVerb(m) ? 1 : 0 }
+            return isVerb(m) && m.formTags != nil ? 0 : 1
+        }
+        return all.enumerated().sorted { (score($0.element), $0.offset) < (score($1.element), $1.offset) }.map(\.element)
     }
 
     private static func wordBefore(_ text: String, in sentence: String) -> String? {

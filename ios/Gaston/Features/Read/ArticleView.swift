@@ -12,11 +12,12 @@ struct ArticleView: View {
     @State private var picker = WordPicker()
     @State private var toast: ToastMessage?
     @State private var manualWord: WordEditorRoute?
+    @State private var header = RevealState()
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                topBar
+                Color.clear.frame(height: 50) // room for the header, which floats above
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 8) {
                         if let topic = Topic(label: article.topic) {
@@ -27,7 +28,7 @@ struct ArticleView: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(article.title).textRole(.articleTitle).foregroundStyle(Palette.textPrimary)
+                        PressableText(text: article.title, index: 1000, role: .articleTitle, picker: picker)
                         Text(ParisDate.label(for: article.date)).textRole(.bodyMedium).foregroundStyle(Palette.textSecondary)
                     }
                 }
@@ -46,6 +47,12 @@ struct ArticleView: View {
             .padding(.bottom, 108)
         }
         .scrollIndicators(.hidden)
+        .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+            header.scrolled(to: y, height: 50 + Layout.pageTop)
+        }
+        .overlay(alignment: .top) {
+            RevealHeader(state: header) { topBar }
+        }
         .background(DecorBackground())
         .toolbar(.hidden, for: .navigationBar)
         .toast($toast)
