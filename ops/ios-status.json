@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-18T02:33:39.847860Z",
+ "finished_at": "2026-12-18T03:02:23.448447Z",
  "ok": false,
- "commit": "0c24f802190e7eb8904229daa38acd1a740f02a4",
+ "commit": "e4cc3985c04ad78c5b722ba7e72a3775d4f00bdf",
  "errors": [],
  "log_tail": [
   "Xcode 27.3",
@@ -24,6 +24,9 @@
   "screenshot: words-select",
   "screenshot: words-filters",
   "screenshot: words-empty-filters",
-  "screenshot: words-toast"
+  "screenshot: words-toast",
+  "screenshot: words-new",
+  "screenshot: words-new-matching",
+  "screenshot: words-new-filled"
  ]
 }
