@@ -4,8 +4,8 @@ on:
   schedule:
     # Two runs: GitHub delays or skips scheduled runs at busy times, and the
     # writer (22:00 Brasília = 01:00 UTC) needs a digest under 8 hours old.
-    - cron: "35 21 * * *"
-    - cron: "10 0 * * *"  # 23:45 UTC (20:45 Brasília); the writer task runs at 22:00 Brasília
+    - cron: "35 21 * * *"  # 21:35 UTC (18:35 Brasília)
+    - cron: "10 0 * * *"   # 00:10 UTC (21:10 Brasília), backup
   workflow_dispatch:
   push:
     branches: [main]
