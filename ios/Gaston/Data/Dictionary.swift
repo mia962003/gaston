@@ -34,6 +34,10 @@ enum WordGrammar {
         guard let tags, !tags.isEmpty else { return nil }
         let t = Set(tags.split(separator: " ").map(String.init))
         if pos == "verb" {
+            // A form shared by several moods or tenses (touche: present, subjunctive, imperative) gets no label.
+            let moods = ["indicative", "subjunctive", "imperative", "conditional", "participle"].filter(t.contains)
+            let tenses = ["present", "imperfect", "future", "historic"].filter(t.contains)
+            if moods.count > 1 || tenses.count > 1 { return nil }
             if t.contains("participle") { return t.contains("present") ? "present participle" : "past participle" }
             if t.contains("subjunctive") { return "subjunctive form" }
             if t.contains("imperative") { return "imperative form" }

@@ -42,8 +42,8 @@ struct PressableText: View {
                 Text(t.text)
                     .textRole(role)
                     .foregroundStyle(on ? Palette.textOnCta : color)
-                    .layoutValue(key: TokenKind.self, value: t.isSpace ? .space : (t.isWord ? .word : .punctuation))
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { frames[t.id] = $0 }
+                    .layoutValue(key: TokenKind.self, value: t.isSpace ? .space : (t.isWord ? .word : .punctuation))
             }
         }
         .background(alignment: .topLeading) {
