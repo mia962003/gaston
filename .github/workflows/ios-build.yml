@@ -118,7 +118,7 @@ jobs:
           # (another build may have pushed screenshots in the meantime).
           mkdir -p /tmp/out && cp -r ops/ios-status.json ios/screenshots ios/compare /tmp/out/ 2>/dev/null || true
           for i in 1 2 3; do
-            git fetch -q origin main && git checkout -q -B main origin/main
+            git fetch -q origin main && git checkout -f -q -B main origin/main
             mkdir -p ops ios/screenshots ios/compare
             cp /tmp/out/ios-status.json ops/ && cp -r /tmp/out/screenshots/. ios/screenshots/ 2>/dev/null; cp -r /tmp/out/compare/. ios/compare/ 2>/dev/null
             git add ops/ios-status.json ios/screenshots ios/compare
