@@ -7,6 +7,7 @@ struct ArticleView: View {
     let article: Article
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(AppChrome.self) private var chrome
     @Query(sort: \Pack.order) private var packs: [Pack]
     @Query private var words: [SavedWord]
     @State private var picker = WordPicker()
@@ -44,7 +45,7 @@ struct ArticleView: View {
             }
             .padding(.horizontal, 20)
             .padding(.top, Layout.pageTop)
-            .padding(.bottom, 108)
+            .padding(.bottom, 40)
         }
         .scrollIndicators(.hidden)
         .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
@@ -75,6 +76,9 @@ struct ArticleView: View {
             }
         }
         .onAppear(perform: applyScreenshotState)
+        // inner pages have no tab bar
+        .onAppear { chrome.hideTabBar = true }
+        .onDisappear { chrome.hideTabBar = false }
     }
 
     private func applyScreenshotState() {

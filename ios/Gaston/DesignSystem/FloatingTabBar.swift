@@ -63,7 +63,7 @@ struct FloatingTabBar: View {
         }
         .shadow(color: Color(hex: 0x19339E, opacity: 0.14), radius: 7.5, x: 0, y: 10)
         .padding(.horizontal, 20)
-        .padding(.bottom, 24)
+        .padding(.bottom, 18) // gaston-gui: 14 pt + (home-indicator inset − 30)
     }
 
     private func item(_ tab: AppTab) -> some View {

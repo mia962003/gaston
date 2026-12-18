@@ -213,6 +213,7 @@ struct ToastView: View {
         .padding(.leading, 12).padding(.trailing, 16).padding(.vertical, 16)
         .background(Palette.bgDecor, in: RoundedRectangle(cornerRadius: Radius.md))
         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(Palette.borderGrabber, lineWidth: 1.5))
+        .shadow(color: Color(hex: 0x19339E, opacity: 0.18), radius: 15, y: 10)
         .padding(.horizontal, 20)
     }
 }
@@ -222,16 +223,23 @@ extension View {
     func toast(_ message: Binding<ToastMessage?>) -> some View {
         overlay(alignment: .top) {
             if let m = message.wrappedValue {
+                // drops in from the top (gaston-gui: 24 pt, scale .96, .35 s in, .25 s out)
                 ToastView(message: m)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .padding(.top, 12)
+                    .id(m.id)
+                    .transition(.asymmetric(
+                        insertion: .offset(y: -24).combined(with: .scale(scale: 0.96, anchor: .top)).combined(with: .opacity)
+                            .animation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.35)),
+                        removal: .offset(y: -24).combined(with: .scale(scale: 0.96, anchor: .top)).combined(with: .opacity)
+                            .animation(.easeIn(duration: 0.25))))
                     .task(id: m.id) {
-                        try? await Task.sleep(for: .seconds(ScreenshotMode.isActive ? 60 : 2.5))
+                        try? await Task.sleep(for: .seconds(ScreenshotMode.isActive ? 60 : 2.6))
                         withAnimation { if message.wrappedValue?.id == m.id { message.wrappedValue = nil } }
                     }
                     .onTapGesture { withAnimation { message.wrappedValue = nil } }
             }
         }
-        .animation(.spring(duration: 0.4), value: message.wrappedValue)
+        .animation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.35), value: message.wrappedValue?.id)
     }
 }
 

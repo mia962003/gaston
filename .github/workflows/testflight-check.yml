@@ -1,0 +1,18 @@
+name: TestFlight check
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [TestFlight]
+    types: [completed]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pyjwt cryptography
+      - run: sleep 600; python3 ops/tools/testflight_check.py
+        if: github.event_name == 'workflow_run'
+        env: { ASC_KEY_ID: "${{ secrets.ASC_KEY_ID }}", ASC_ISSUER_ID: "${{ secrets.ASC_ISSUER_ID }}", ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+      - run: python3 ops/tools/testflight_check.py
+        if: github.event_name == 'workflow_dispatch'
+        env: { ASC_KEY_ID: "${{ secrets.ASC_KEY_ID }}", ASC_ISSUER_ID: "${{ secrets.ASC_ISSUER_ID }}", ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
