@@ -61,7 +61,7 @@ const paragraphs = (body: string) =>
     .map((p) => `<p>${esc(p.trim()).replaceAll("\n", "<br>")}</p>`)
     .join("");
 
-function page(title: string, content: string): Response {
+function page(title: string, content: string, login = false): Response {
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -72,15 +72,50 @@ function page(title: string, content: string): Response {
 <title>${esc(title)}</title>
 <style>
   :root { --ink:#141A33; --muted:#5E6889; --faint:#8A93B2; --line:#E4E7F0; --bg:#F6F7FB; --card:#fff;
-          --green:#1F8A4C; --green-bg:#E6F5EC; --red:#C0392B; --red-bg:#FBEAE8; --blue:#2F5BEA; }
+          --green:#1F8A4C; --green-bg:#E6F5EC; --red:#C0392B; --red-bg:#FBEAE8; --blue:#2F5BEA;
+          --selected:#DEE7FF; --link:#19339E; --todo:#D96B00; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.5 -apple-system, system-ui, sans-serif; color:var(--ink); background:var(--bg);
-         padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+         padding-bottom: env(safe-area-inset-bottom); }
   main { max-width:640px; margin:0 auto; padding:16px; }
+  body.login main { padding-top:calc(16px + env(safe-area-inset-top)); }
+  /* Calendar bar: one week by default, the whole month when opened. */
+  #bar { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line);
+         padding:calc(4px + env(safe-area-inset-top)) 12px 6px; }
+  #bar > div { max-width:616px; margin:0 auto; }
+  .bar-top { display:flex; align-items:center; }
+  .bar-top button { white-space:nowrap; height:40px; border-radius:12px; background:none; color:var(--ink); }
+  .bar-top .step { width:40px; padding:0; display:grid; place-items:center; }
+  .bar-top .month { padding:0 8px; display:flex; align-items:center; gap:4px; }
+  .bar-top .month svg { transition:transform .15s; }
+  .open .month svg { transform:rotate(180deg); }
+  .bar-top .todo { margin-left:auto; height:36px; padding:0 12px; font-size:14px; background:#EEF0F6; display:flex; align-items:center; gap:8px;
+                   font-variant-numeric:tabular-nums; }
+  .bar-top .todo[aria-pressed=true] { background:var(--selected); color:var(--link); }
+  .grid { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; }
+  .grid span { font-size:12px; line-height:16px; color:var(--muted); }
+  .grid button { height:44px; padding:0 0 10px; border-radius:12px; background:none; color:var(--ink); position:relative;
+                 font-variant-numeric:tabular-nums; }
+  .grid button:disabled { color:var(--faint); font-weight:400; cursor:default; }
+  .grid button.today { color:var(--blue); font-weight:700; }
+  .grid button[aria-pressed=true] { background:var(--selected); color:var(--link); }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--green); flex:none; }
+  .dot.pending { background:var(--todo); }
+  .grid .dot { position:absolute; left:50%; bottom:7px; margin-left:-3.5px; }
+  .step:disabled { opacity:.3; cursor:default; }
+  button:focus-visible { outline:2px solid var(--blue); outline-offset:1px; }
+  button:not(:disabled):active { opacity:.7; }
+  #list[aria-busy=true] { opacity:.45; pointer-events:none; transition:opacity .15s .1s; }
+  .card { scroll-margin-top:calc(124px + env(safe-area-inset-top)); }
+  #toast { position:fixed; left:16px; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); max-width:400px; margin:0 auto; z-index:6;
+           background:var(--ink); color:#fff; border-radius:16px; padding:6px 6px 6px 16px; display:flex; align-items:center; justify-content:space-between; }
+  #toast[hidden] { display:none; }
+  #toast button { background:none; color:#C4D4FF; }
   h1 { font-size:24px; margin:8px 0 4px; }
   .sub { color:var(--muted); margin:0 0 16px; }
-  .day { display:flex; align-items:center; justify-content:space-between; margin:24px 0 8px; gap:8px; }
-  .day h2 { font-size:18px; margin:0; }
+  .day { display:flex; align-items:center; justify-content:space-between; margin:0 0 12px; gap:8px; min-height:40px; }
+  .card + .day { margin-top:28px; }
+  .day h2 { font-size:18px; line-height:1.3; margin:0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
   .card.approved { border-color:#BFE3CD; }
   .card.rejected { opacity:.55; }
@@ -109,8 +144,8 @@ function page(title: string, content: string): Response {
          border-radius:16px; padding:12px 14px; background:#fff; }
   textarea { min-height:320px; }
   input:focus, textarea:focus { outline:none; border:2px solid var(--blue); }
-  .empty { color:var(--faint); }
-  .summary { font-size:14px; color:var(--muted); }
+  .empty { color:var(--muted); }
+  .summary { font-size:14px; color:var(--muted); margin:0; }
   .photo { margin:12px 0; }
   /* Same 7:4 frame (350x200) as the app. */
   .crop { position:relative; width:100%; max-width:350px; aspect-ratio:7/4; overflow:hidden; border-radius:16px; background:#EEF0F6; }
@@ -127,10 +162,11 @@ function page(title: string, content: string): Response {
   .photo-actions { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
   .small { height:36px; font-size:14px; padding:0 12px; }
   .photo form { display:flex; gap:6px; margin-top:8px; }
-  .photo form input { height:36px; padding:6px 10px; border-radius:10px; font-size:14px; }
+  .photo form input { height:36px; padding:6px 10px; border-radius:10px; } /* 16px text: iPhones zoom in on smaller fields */
   .label { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px; }
 </style>
-</head><body><main>${content}</main>
+</head><body${login ? ' class="login"' : ""}>${login ? `<main>${content}</main>` : content}
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <script>
   async function post(url, data) {
     const res = await fetch(url, { method: "POST", body: new URLSearchParams(data) }).catch(() => null);
@@ -150,8 +186,8 @@ function page(title: string, content: string): Response {
     img.style.width = w + "px"; img.style.height = h + "px";
     img.style.left = -(w - W) * c.dataset.x + "px"; img.style.top = -(h - H) * c.dataset.y + "px";
   }
-  const crops = [...document.querySelectorAll(".crop")];
-  for (const c of crops) {
+  function setupCrops() {
+  for (const c of document.querySelectorAll(".crop")) {
     const img = c.querySelector("img");
     img.addEventListener("load", () => layout(c));
     layout(c);
@@ -171,12 +207,124 @@ function page(title: string, content: string): Response {
     for (const t of ["pointerup", "pointercancel"]) c.addEventListener(t, () => { last = null; });
     c.closest(".photo").querySelector(".zoom").addEventListener("input", (e) => { c.dataset.z = e.target.value; layout(c); });
   }
-  addEventListener("resize", () => crops.forEach(layout));
+  }
+  addEventListener("resize", () => document.querySelectorAll(".crop").forEach(layout));
+
+  // ---- Calendar bar and moving between days ----
+  const $ = (id) => document.getElementById(id);
+  const list = $("list");
+  let state = null;   // { today, day, view, days: { "2026-12-20": articles left to review } }
+  let shown = null;   // a date in the week or month on screen
+  const DAY = 864e5, parse = (d) => new Date(d + "T00:00:00Z"), iso = (d) => d.toISOString().slice(0, 10);
+  const addDays = (d, n) => iso(new Date(+parse(d) + n * DAY));
+  const monday = (d) => addDays(d, -((parse(d).getUTCDay() + 6) % 7));
+  const name = (d, o) => parse(d).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
+  const here = () => state.view === "pending" ? "/admin?view=pending" : "/admin?day=" + state.day;
+
+  function drawCalendar() {
+    const open = $("bar").classList.contains("open");
+    const month = shown.slice(0, 7);
+    const first = monday(open ? month + "-01" : shown);
+    const monthEnd = iso(new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)));
+    const last = open ? addDays(monday(monthEnd), 6) : addDays(first, 6);
+    const known = Object.keys(state.days).sort();
+    const title = open ? shown : addDays(first, 3);
+    $("month").firstChild.textContent = name(title, title.slice(0, 4) === state.today.slice(0, 4) ? { month: "long" } : { month: "short", year: "numeric" });
+    $("month").setAttribute("aria-expanded", open);
+    $("prev").disabled = !known.some((d) => d < (open ? month + "-01" : first));
+    $("next").disabled = !known.some((d) => d > (open ? monthEnd : last));
+    const unit = open ? " month" : " week";
+    $("prev").setAttribute("aria-label", "Previous" + unit); $("next").setAttribute("aria-label", "Next" + unit);
+    let html = ["M", "T", "W", "T", "F", "S", "S"].map((d) => "<span aria-hidden=true>" + d + "</span>").join("");
+    for (let d = first; d <= last; d = addDays(d, 1)) {
+      if (open && d.slice(0, 7) !== month) { html += "<i></i>"; continue; }
+      const left = state.days[d], has = left !== undefined;
+      const label = name(d, { weekday: "long", day: "numeric", month: "long" }) + (has ? (left ? ", " + left + " to review" : ", all reviewed") : ", no articles");
+      html += '<button type="button" data-day="' + d + '" aria-label="' + label + '" aria-pressed="' + (state.view === "day" && d === state.day) + '"' +
+        (d === state.today ? ' class="today"' : "") + (has ? "" : " disabled") + ">" + +d.slice(8) +
+        (has ? '<b class="dot' + (left ? " pending" : "") + '"></b>' : "") + "</button>";
+    }
+    $("days").innerHTML = html;
+    const left = known.reduce((n, d) => n + state.days[d], 0);
+    $("todo").innerHTML = '<b class="dot' + (left ? " pending" : "") + '"></b>' + (left ? left + " to review" : "All reviewed");
+    $("todo").setAttribute("aria-pressed", state.view === "pending");
+  }
+
+  let visit = 0;
+  /** Loads a view and swaps it in without reloading the page. Returns false if it failed. */
+  async function load(url) {
+    const mine = ++visit;
+    list.setAttribute("aria-busy", "true");
+    const res = await fetch(url).catch(() => null);
+    const html = res && res.ok ? await res.text() : null;
+    if (mine !== visit) return false; // another day was tapped meanwhile
+    list.removeAttribute("aria-busy");
+    if (!html) { alert("Couldn't load this page. Check your connection and try again."); return false; }
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    if (!doc.getElementById("state")) { location.reload(); return false; } // signed out
+    list.innerHTML = doc.getElementById("list").innerHTML;
+    state = JSON.parse(doc.getElementById("state").textContent);
+    setupCrops();
+    return true;
+  }
+  const refresh = async () => { if (await load(here())) drawCalendar(); };
+  async function go(next, push = true) {
+    const before = state;
+    state = { ...state, ...next };
+    if (state.view === "day") shown = state.day;
+    drawCalendar(); // show the choice at once, the articles follow
+    const url = here(), mine = visit + 1;
+    if (await load(url)) {
+      if (push) history.pushState(null, "", url);
+      if (state.view === "day") shown = state.day;
+      scrollTo(0, 0);
+    } else if (mine === visit) { state = before; if (state.view === "day") shown = state.day; } else return;
+    drawCalendar();
+  }
+  let toastTimer;
+  function toast(text, undo) {
+    const el = $("toast");
+    el.firstChild.textContent = text;
+    el.lastChild.onclick = () => { el.hidden = true; undo(); };
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 6000);
+  }
+  if (list) {
+    state = JSON.parse($("state").textContent);
+    shown = state.day;
+    history.replaceState(null, "", here() + location.hash);
+    setupCrops();
+    drawCalendar();
+    addEventListener("popstate", () => {
+      const q = new URLSearchParams(location.search);
+      go(q.get("view") === "pending" ? { view: "pending" } : { view: "day", day: q.get("day") || state.day }, false);
+    });
+    $("bar").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const open = $("bar").classList.contains("open");
+      if (b.dataset.day) { $("bar").classList.remove("open"); go({ view: "day", day: b.dataset.day }); return; }
+      if (b.id === "todo") { $("bar").classList.remove("open"); go({ view: state.view === "pending" ? "day" : "pending" }); return; }
+      if (b.id === "month") $("bar").classList.toggle("open");
+      else {
+        const n = b.id === "next" ? 1 : -1;
+        shown = open ? iso(new Date(Date.UTC(+shown.slice(0, 4), +shown.slice(5, 7) - 1 + n, 1))) : addDays(monday(shown), 7 * n + 3);
+      }
+      drawCalendar();
+    });
+  }
   document.addEventListener("submit", async (e) => {
+    const ed = e.target.closest("form.editor");
+    if (ed) {
+      e.preventDefault();
+      if (await post(ed.action, new FormData(ed))) refresh();
+      return;
+    }
     const f = e.target.closest("form.search");
     if (!f) return;
     e.preventDefault();
-    if (await post(f.action, { action: "search", q: f.q.value })) location.reload();
+    if (await post(f.action, { action: "search", q: f.q.value })) refresh();
   });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button[data-act]");
@@ -184,7 +332,7 @@ function page(title: string, content: string): Response {
     const card = b.closest(".card");
     if (b.dataset.act === "edit") { card.classList.toggle("editing"); return; }
     if (b.dataset.act === "all") {
-      if (confirm("Approve every draft for this day?") && await post(b.dataset.url, {})) location.reload();
+      if (confirm("Approve every draft for this day?") && await post(b.dataset.url, {})) refresh();
       return;
     }
     if (b.dataset.act.startsWith("crop-")) {
@@ -197,10 +345,24 @@ function page(title: string, content: string): Response {
       return;
     }
     if (b.dataset.act === "photo") {
-      if (await post(b.dataset.url, { action: b.dataset.action, photo: b.dataset.photo || "" })) location.reload();
+      if (await post(b.dataset.url, { action: b.dataset.action, photo: b.dataset.photo || "" })) refresh();
       return;
     }
-    if (await post(b.dataset.url, { status: b.dataset.act })) location.reload();
+    const url = b.dataset.url, act = b.dataset.act;
+    b.disabled = true;
+    if (!await post(url, { status: act })) { b.disabled = false; return; }
+    if (state.view !== "pending") { refresh(); return; }
+    // The article leaves this list: move to the next one, and allow a change of mind.
+    const cards = [...list.querySelectorAll(".card")], at = cards.indexOf(card);
+    const next = cards[at + 1] || cards[at - 1];
+    await refresh();
+    const target = next && $(next.id);
+    if (target) target.scrollIntoView(); else scrollTo(0, 0);
+    toast(act === "approved" ? "Article approved." : "Article rejected.", async () => {
+      if (!await post(url, { status: "draft" })) return;
+      await refresh();
+      if ($(card.id)) $(card.id).scrollIntoView();
+    });
   });
 </script>
 </body></html>`;
@@ -216,6 +378,7 @@ function loginPage(message = ""): Response {
        <input type="password" name="password" autocomplete="current-password" autofocus>
        <div class="actions"><button class="approve" type="submit">Sign in</button></div>
      </form>`,
+    true,
   );
 }
 
@@ -364,26 +527,55 @@ async function handlePhoto(request: Request, env: Env, id: string): Promise<Resp
   return new Response("ok");
 }
 
-async function reviewPage(env: Env): Promise<Response> {
-  const { results } = await env.DB.prepare(
-    `SELECT * FROM articles WHERE date >= date('now', '-7 days') ORDER BY date DESC, position ASC`,
-  ).all<Row>();
+const CHEVRON = (d: string) =>
+  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** One day (?day=YYYY-MM-DD), or every article still to review (?view=pending).
+ *  The calendar bar is drawn in the browser from the JSON in #state. */
+async function reviewPage(env: Env, params: URLSearchParams): Promise<Response> {
+  const { results: days } = await env.DB.prepare(
+    `SELECT date, COUNT(*) AS total, SUM(status = 'draft') AS pending FROM articles GROUP BY date ORDER BY date DESC`,
+  ).all<{ date: string; total: number; pending: number }>();
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
+  const view = params.get("view") === "pending" ? "pending" : "day";
+  // Without a valid day: the newest one with something left to review, else the newest one.
+  const day = (days.find((d) => d.date === params.get("day")) ?? days.find((d) => d.pending > 0) ?? days[0])?.date ?? today;
+
+  const { results } =
+    view === "pending"
+      ? await env.DB.prepare(`SELECT * FROM articles WHERE status = 'draft' ORDER BY date DESC, position ASC`).all<Row>()
+      : await env.DB.prepare(`SELECT * FROM articles WHERE date = ? ORDER BY position ASC`).bind(day).all<Row>();
   await fillCandidates(env, results);
-  if (!results.length) {
-    return page("Gaston review", `<h1>Gaston review</h1><p class="empty">No articles in the last 7 days yet. Drafts arrive every night around 22:00 (Brasília time).</p>`);
-  }
-  const byDate = new Map<string, Row[]>();
-  for (const r of results) byDate.set(r.date, [...(byDate.get(r.date) ?? []), r]);
-  let html = `<h1>Gaston review</h1><p class="sub">Approved articles appear in the app right away.</p>`;
-  for (const [date, rows] of byDate) {
-    const drafts = rows.filter((r) => r.status === "draft").length;
+
+  let html = "";
+  for (const d of days) {
+    const rows = results.filter((r) => r.date === d.date);
+    if (!rows.length) continue;
+    const label = new Date(`${d.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     const approved = rows.filter((r) => r.status === "approved").length;
-    const label = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-    html += `<div class="day"><h2>${label}</h2>${drafts ? `<button class="all" data-act="all" data-url="/admin/dates/${date}/approve-all">Approve all</button>` : ""}</div>
-      <p class="summary">${rows.length} articles · ${approved} approved · ${drafts} to review</p>
-      ${rows.map(card).join("")}`;
+    const rejected = rows.filter((r) => r.status === "rejected").length;
+    const summary = [d.pending ? `${d.pending} to review` : "", approved ? `${approved} approved` : "", rejected ? `${rejected} rejected` : ""];
+    html += `<div class="day"><div><h2>${label}</h2><p class="summary">${summary.filter(Boolean).join(" · ")}</p></div>${
+      d.pending ? `<button class="all" data-act="all" data-url="/admin/dates/${d.date}/approve-all">Approve all</button>` : ""
+    }</div>${rows.map(card).join("")}`;
   }
-  return page("Gaston review", html);
+  html ||= `<p class="empty">${days.length ? "Nothing left to review." : "No articles yet."} New drafts arrive every night around 22:00 (Brasília time).</p>`;
+
+  const state = { today, day, view, days: Object.fromEntries(days.map((d) => [d.date, d.pending])) };
+  return page(
+    "Gaston review",
+    `<header id="bar">
+      <div class="bar-top">
+        <button type="button" class="step" id="prev">${CHEVRON("m15 18-6-6 6-6")}</button>
+        <button type="button" class="month" id="month" aria-controls="days"><span></span>${CHEVRON("m6 9 6 6 6-6")}</button>
+        <button type="button" class="step" id="next">${CHEVRON("m9 18 6-6-6-6")}</button>
+        <button type="button" class="todo" id="todo"></button>
+      </div>
+      <div class="grid" id="days"></div>
+    </header>
+    <main id="list">${html}</main>
+    <script type="application/json" id="state">${JSON.stringify(state)}</script>`,
+  );
 }
 
 export async function handleAdmin(request: Request, env: Env, path: string): Promise<Response> {
@@ -403,7 +595,7 @@ export async function handleAdmin(request: Request, env: Env, path: string): Pro
 
   if (!(await isAuthed(request, env))) return loginPage();
 
-  if (path === "/admin" && request.method === "GET") return reviewPage(env);
+  if (path === "/admin" && request.method === "GET") return reviewPage(env, new URL(request.url).searchParams);
 
   const status = path.match(/^\/admin\/articles\/([\w-]+)\/status$/);
   if (status && request.method === "POST") {
@@ -435,7 +627,7 @@ export async function handleAdmin(request: Request, env: Env, path: string): Pro
     )
       .bind(String(form.get("title") ?? "").trim(), String(form.get("standfirst") ?? "").trim(), body, body.split(/\s+/).filter(Boolean).length, edit[1])
       .run();
-    return new Response(null, { status: 303, headers: { location: `/admin#${edit[1]}` } });
+    return new Response(null, { status: 303, headers: { location: `/admin?day=${edit[1].slice(0, 10)}#${edit[1]}` } });
   }
 
   return new Response("not found", { status: 404 });
