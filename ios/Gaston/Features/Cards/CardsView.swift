@@ -71,7 +71,6 @@ struct CardsView: View {
                 }
             }
         }
-        .environment(model)
         .toast($model.toast)
         .cardsSheets()
         .fullScreenCover(item: $model.review) { request in
@@ -82,6 +81,7 @@ struct CardsView: View {
         }
         .onChange(of: model.path) { chrome.hideTabBar = !model.path.isEmpty }
         .onAppear(perform: applyScreenshotState)
+        .environment(model) // outermost, so the sheets and pages above can read it
     }
 
     // MARK: Header
