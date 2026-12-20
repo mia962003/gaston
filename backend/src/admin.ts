@@ -2,9 +2,15 @@
 // Password-protected (Worker secret ADMIN_PASSWORD). The login sets a signed cookie for 180 days.
 
 import type { Env } from "./index";
-import { searchPhotos, reportDownload, sizedPhoto, type Candidate } from "./unsplash";
+import { searchPhotos, reportDownload, sizedPhoto, PhotoSearchError, PER_SEARCH, type Candidate } from "./unsplash";
 
 const COOKIE = "gaston_admin";
+
+// The review page shows 6 photos at a time out of each stored search of PER_SEARCH.
+// image_candidates_page counts these screens, from 1.
+const PER_SCREEN = 6;
+const SCREENS = PER_SEARCH / PER_SCREEN;
+const screenStart = (screen: number) => ((Math.max(screen, 1) - 1) % SCREENS) * PER_SCREEN;
 
 type Row = {
   id: string;
@@ -127,9 +133,12 @@ function page(title: string, content: string): Response {
 </head><body><main>${content}</main>
 <script>
   async function post(url, data) {
-    const res = await fetch(url, { method: "POST", body: new URLSearchParams(data) });
-    if (!res.ok) { alert("That didn't work. Try again."); return false; }
-    return true;
+    const res = await fetch(url, { method: "POST", body: new URLSearchParams(data) }).catch(() => null);
+    if (res && res.ok) return true;
+    // Photo searches explain what went wrong; anything else gets the general message.
+    const reason = res && res.headers.get("x-message") ? await res.text() : "That didn't work. Try again.";
+    alert(reason);
+    return false;
   }
   // Places a photo in its frame. x/y: 0-1 position of the overflow, z: zoom (same maths as the app).
   function layout(c) {
@@ -266,7 +275,8 @@ function photoBlock(row: Row): string {
   if (row.image_choice === "none") {
     return `<div class="photo"><div class="photo-actions">${btn("reset", "Add a photo")}</div></div>`;
   }
-  const candidates: Candidate[] = row.image_candidates ? JSON.parse(row.image_candidates) : [];
+  const start = screenStart(row.image_candidates_page);
+  const candidates = (row.image_candidates ? (JSON.parse(row.image_candidates) as Candidate[]) : []).slice(start, start + PER_SCREEN);
   const strip = candidates.length
     ? `<div class="strip">${candidates
         .map((c) => `<button data-act="photo" data-action="choose" data-photo="${esc(c.id)}" data-url="${url}"><img src="${esc(c.thumb)}" alt="${esc(c.alt)}" loading="lazy"></button>`)
@@ -294,6 +304,9 @@ async function fillCandidates(env: Env, rows: Row[]): Promise<void> {
     }
   }
 }
+
+/** A failure the review page shows word for word. */
+const photoMessage = (text: string) => new Response(text, { status: 422, headers: { "x-message": "1" } });
 
 async function handlePhoto(request: Request, env: Env, id: string): Promise<Response> {
   const form = await request.formData();
@@ -323,8 +336,26 @@ async function handlePhoto(request: Request, env: Env, id: string): Promise<Resp
   } else if (action === "more" || action === "search") {
     if (!key) return new Response("Unsplash key missing", { status: 500 });
     const query = action === "search" ? String(form.get("q") ?? "").trim() || row.image_keywords : row.image_keywords;
-    const page = action === "search" ? 1 : row.image_candidates_page + 1;
-    const found = await searchPhotos(key, query, page);
+    let page = 1;
+    let searchPage = 1;
+    if (action === "more") {
+      const stored = row.image_candidates ? (JSON.parse(row.image_candidates) as Candidate[]).length : 0;
+      if (stored > screenStart(row.image_candidates_page) + PER_SCREEN) {
+        // The next photos are already stored: no request needed.
+        await env.DB.prepare(`UPDATE articles SET image_candidates_page = image_candidates_page + 1 WHERE id = ?`).bind(id).run();
+        return new Response("ok");
+      }
+      searchPage = Math.ceil(Math.max(row.image_candidates_page, 1) / SCREENS) + 1;
+      page = (searchPage - 1) * SCREENS + 1;
+    }
+    let found: Candidate[];
+    try {
+      found = await searchPhotos(key, query, searchPage);
+    } catch (e) {
+      if (e instanceof PhotoSearchError) return photoMessage(e.message);
+      throw e;
+    }
+    if (!found.length) return photoMessage(action === "more" ? "No more photos for these words." : `No photos found for "${query}". Try other words.`);
     await env.DB.prepare(`UPDATE articles SET image_keywords = ?, image_candidates = ?, image_candidates_page = ?, image_choice = 'pending' WHERE id = ?`)
       .bind(query, JSON.stringify(found), page, id).run();
   } else {
