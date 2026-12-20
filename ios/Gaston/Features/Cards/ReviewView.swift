@@ -120,13 +120,12 @@ struct ReviewView: View {
 
     private func card(_ w: SavedWord) -> some View {
         VStack(spacing: side == .front && !write ? 32 : 24) {
-            Spacer(minLength: 0)
             tags(w)
             if side == .front { front(w) } else { back(w) }
         }
         .padding(24)
         .frame(maxWidth: 330)
-        .frame(height: 400)
+        .frame(height: 400, alignment: .bottom)
         .background(Palette.surfaceDefault, in: RoundedRectangle(cornerRadius: Radius.xl))
         .shadow(color: Color(hex: 0x19339E, opacity: lift > 1 ? 0.22 : 0.15), radius: lift > 1 ? 24 : 13, y: lift > 1 ? 12 : 2)
         .scaleEffect(lift)
