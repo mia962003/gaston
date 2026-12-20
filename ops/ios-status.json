@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-18T03:17:18.376103Z",
+ "finished_at": "2026-12-20T04:14:01.467570Z",
  "ok": true,
- "commit": "90e218a89aed93925f752aa3a83b990b666072b7",
+ "commit": "8af1b168490f3da8e8ce65dbbec12010eb33311d",
  "errors": [],
  "log_tail": [
   "screenshot: words-select",
@@ -27,7 +27,7 @@
   "screenshot: word-sheet-wrong",
   "screenshot: word-sheet-slang",
   "article 26.4% pixels differ",
-  "filters 16.3% pixels differ",
+  "filters 17.3% pixels differ",
   "news 8.7% pixels differ",
   "words-choose-pack 18.5% pixels differ",
   "words-delete 12.9% pixels differ",
