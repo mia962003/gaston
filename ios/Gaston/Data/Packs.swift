@@ -71,7 +71,7 @@ enum PackCatalog {
 
 /// Gaston's ready-made packs (gaston-packs.json, built from gaston-gui's packs).
 struct GastonPack: Decodable, Identifiable {
-    struct Word: Decodable { let fr: String; let pos: String?; let gender: String?; let en: String; let example: String? }
+    struct Word: Decodable { let fr: String; let pos: String?; let gender: String?; let en: String; let example: String?; let register: String? }
     let key, name, description, icon, color: String
     let into: String?          // the essentials fill a starter pack instead of making a new one
     let words: [Word]

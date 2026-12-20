@@ -154,7 +154,7 @@ enum PackActions {
         for (i, w) in gp.words.enumerated() where !have.contains(WordGrammar.fold(WordGrammar.stripArticle(w.fr))) {
             // keep the list's order: the most useful words come first
             let word = SavedWord(term: w.fr, pos: w.pos, gender: w.gender,
-                                 meanings: [Meaning(translation: w.en, example: w.example, register: nil)],
+                                 meanings: [Meaning(translation: w.en, example: w.example, register: w.register.flatMap(Register.init(rawValue:)))],
                                  pack: pack, dictionaryId: nil, createdAt: now.addingTimeInterval(-Double(i)))
             word.source = "pack"
             context.insert(word)
