@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-20T04:36:36.875611Z",
+ "finished_at": "2026-12-20T04:56:27.237739Z",
  "ok": true,
- "commit": "015198fbafd48327e3d9a09377e555bacefabe0e",
+ "commit": "5831780387a800a3b2ae05155c774c8412294431",
  "errors": [],
  "log_tail": [
   "screenshot: cards-pack-selected",
@@ -34,7 +34,7 @@
   "words-discard 14.9% pixels differ",
   "words-empty-filters 5.1% pixels differ",
   "words-empty-search 5.8% pixels differ",
-  "words-empty 4.9% pixels differ",
+  "words-empty 5.8% pixels differ",
   "words-filters 17.8% pixels differ",
   "words-new-error 6.7% pixels differ",
   "words-new-filled 10.9% pixels differ",
