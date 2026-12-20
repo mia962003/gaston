@@ -10,7 +10,7 @@ sources:
   - {outlet: "Aide-Sociale.fr", url: "https://www.aide-sociale.fr/arnaques-prime-noel/"}
   - {outlet: "Le Média Utile", url: "https://lemediautile.com/guides/prime-de-noel/"}
   - {outlet: "Quelles Aides", url: "https://quelles-aides.fr/mag/decryptages/arnaques-fausses-aides-caf-2026/"}
-image_keywords: "person reading text message"
+image_keywords: "worried looking at phone"
 status: draft
 ---
 

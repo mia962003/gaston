@@ -10,7 +10,7 @@ final class NewsStore {
     private(set) var errorMessage: String?
     private let useSampleData: Bool
     private let api: APIClient
-    private let pageSize = 30
+    private let pageSize = 10
 
     init(useSampleData: Bool = false, api: APIClient = .live) {
         self.useSampleData = useSampleData
@@ -25,7 +25,7 @@ final class NewsStore {
         articles.filter { $0.date == ParisDate.today }.count
     }
 
-    /// Reload from the newest day.
+    /// Reload from the newest article.
     func refresh() async {
         guard !useSampleData else { return }
         isLoading = true
@@ -40,13 +40,13 @@ final class NewsStore {
         }
     }
 
-    /// Load the days before the oldest article shown.
+    /// Load the next articles after the last one shown.
     func loadMore() async {
-        guard !useSampleData, !isLoading, let oldest = articles.last?.date else { return }
+        guard !useSampleData, !isLoading, let last = articles.last?.id else { return }
         isLoading = true
         defer { isLoading = false }
         do {
-            let page = try await api.newsFeed(before: oldest, limit: pageSize)
+            let page = try await api.newsFeed(after: last, limit: pageSize)
             articles += page.filter { new in !articles.contains { $0.id == new.id } }
             canLoadMore = page.count == pageSize
         } catch {

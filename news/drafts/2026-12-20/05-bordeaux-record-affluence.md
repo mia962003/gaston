@@ -10,7 +10,7 @@ sources:
   - {outlet: "Maxifoot", url: "https://m.maxifoot.fr/bordeaux/30-000-spectateurs-a-chaban-delmas-foot-469955.htm"}
   - {outlet: "HuffPost France", url: "https://www.huffingtonpost.fr/sport/article/les-girondins-de-bordeaux-etablissent-un-nouveau-record-d-affluence-pour-un-match-amateur_376004.html"}
   - {outlet: "L’Équipe", url: "https://www.lequipe.fr/Football/Actualites/Pour-son-retour-a-chaban-delmas-bordeaux-reunit-30-310-spectateurs-en-regional-1-et-bat-le-record-dans-l-histoire-du-foot-amateur/1752156"}
-image_keywords: "Bordeaux"
+image_keywords: "football stadium crowd"
 status: draft
 ---
 

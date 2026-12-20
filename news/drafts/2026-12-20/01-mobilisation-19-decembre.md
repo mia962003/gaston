@@ -10,7 +10,7 @@ sources:
   - {outlet: "franceinfo", url: "https://www.franceinfo.fr/societe/manifestations/mobilisation-du-19-decembre-73-000-manifestants-en-france-selon-la-police-100-000-selon-un-syndicat-etudiant_8336841.html"}
   - {outlet: "France 24", url: "https://www.france24.com/fr/vid%C3%A9o/20261219-mobilisation-du-19-d%C3%A9cembre-%C3%A0-paris-des-centaines-de-manifestants-dans-un-p%C3%A9rim%C3%A8tre-encadr%C3%A9"}
   - {outlet: "Le Figaro", url: "https://www.lefigaro.fr/actualite-france/en-direct-manifestations-du-19-decembre-70-000-policiers-et-gendarmes-mobilises-les-centres-villes-interdits-aux-manifestants-pour-eviter-un-nouveau-17-octobre-20261219"}
-image_keywords: "Paris police street"
+image_keywords: "street protest France"
 status: draft
 ---
 

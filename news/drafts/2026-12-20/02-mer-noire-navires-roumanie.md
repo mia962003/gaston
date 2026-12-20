@@ -10,7 +10,7 @@ sources:
   - {outlet: "ABC News (Australie)", url: "https://www.abc.net.au/news/2026-12-20/romania-blames-russia-for-black-sea-drone-strikes-on-ships/107520838"}
   - {outlet: "Euronews", url: "https://www.euronews.com/2026/12/19/captain-missing-after-drones-strike-three-merchant-ships-in-black-sea"}
   - {outlet: "Radio-Canada", url: "https://ici.radio-canada.ca/article/info/2308581/ue-condamne-attaques-russes-navires-marchands"}
-image_keywords: "Black Sea ship"
+image_keywords: "cargo ship at sea"
 status: draft
 ---
 

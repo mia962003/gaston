@@ -10,7 +10,7 @@ sources:
   - {outlet: "ABC News (États-Unis)", url: "https://abcnews.com/International/wireStory/china-cancels-dune-part-premiere-screenings-139057289"}
   - {outlet: "Radio-Canada", url: "https://ici.radio-canada.ca/article/info/2308574/dune-3-premiere-chine-annulee"}
   - {outlet: "France 24", url: "https://www.france24.com/fr/vid%C3%A9o/20261219-dune-3-la-premi%C3%A8re-en-chine-annul%C3%A9e-apr%C3%A8s-une-controverse-autour-d-un-costume"}
-image_keywords: "Beijing cinema"
+image_keywords: "empty cinema seats"
 status: draft
 ---
 

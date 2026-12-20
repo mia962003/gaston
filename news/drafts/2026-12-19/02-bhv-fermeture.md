@@ -10,7 +10,7 @@ sources:
   - {outlet: "Le Monde", url: "https://www.lemonde.fr/economie/article/2026/12/18/le-bhv-sera-liquide-en-janvier-pres-de-660-salaries-vont-etre-licencies_6822882_3234.html"}
   - {outlet: "Libération", url: "https://www.liberation.fr/economie/social/le-bhv-sur-la-voie-de-la-liquidation-660-salaries-concernes-20261218_XSGXET2G4FGL7JNTJVEPYO26QI/"}
   - {outlet: "CNEWS", url: "https://fr.headtopics.com/news/bhv-le-magasin-liquide-en-janvier-prochain-apres-170-ans-90866977"}
-image_keywords: "Paris rue de Rivoli"
+image_keywords: "store closing sale"
 status: draft
 ---
 

@@ -10,7 +10,7 @@ sources:
   - {outlet: "Reuters (WHBL)", url: "https://whbl.com/2026/12/18/un-security-council-backs-phased-unifil-exit-from-lebanon/"}
   - {outlet: "Anadolu", url: "https://www.aa.com.tr/en/world/un-security-council-adopts-resolution-on-gradual-unifil-withdrawal-from-lebanon/4164140"}
   - {outlet: "RFI", url: "https://www.rfi.fr/fr/moyen-orient/20261218-liban-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-autorise-la-finul-%C3%A0-continuer-certaines-missions-en-2027"}
-image_keywords: "Lebanon"
+image_keywords: "UN peacekeepers"
 status: draft
 ---
 

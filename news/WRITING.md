@@ -77,21 +77,43 @@ slot: major                 # major | rotating
 story_id: s004              # id from the digest
 sources:
   - {outlet: "…", url: "…"}
-image_keywords: "Toulouse"      # what to search on Unsplash, in English (see below)
+image_keywords: "stormy sea waves"      # what to search on Unsplash, in English (see below)
 status: draft               # draft | approved | rejected (set by Mia)
 ---
 
 Body, 150–250 words.
 ```
 
-**Photo search words.** One short search (1–3 words) for the real subject of the story, not a mix of
-ideas and not where an event happened to be held.
-- A story about a place: just the place ("Toulouse", not "Toulouse, brick buildings, river").
+**Photo search words.** The photo must tell the reader what the story is about before they read it. Work
+it out in this order, for each article, after the text is written:
+1. **What is this article really about?** Finish the sentence "This is a story about…" in a few words:
+   the event or the idea, not the places and names in it. "Storm Diane hits the coast as holidays start"
+   is about a storm, not about Brittany.
+2. **What single scene shows that?** Something a photographer could have taken: "big waves in a storm".
+3. **Write it as a search** of 2–4 plain English words: a thing plus its state or action
+   ("stormy sea waves", "street protest France"). Not a list of ideas, not an abstract word ("budget",
+   "veto"), not a bare country or region.
+4. **Check the mood.** Picture the prettiest, most ordinary photo this search could return. If it would
+   look wrong next to the title (a sunny beach for a storm, a postcard of Lebanon for departing peacekeepers,
+   a lovely street for a shop closing down), the search is wrong: add the state, or change the subject.
+
+More rules:
+- A place name alone only when the place itself is the subject (Toulouse becomes the third largest city →
+  "Toulouse"). When something happens there, search for what happens.
 - A film, series, artwork, product or logo we can't show: go wider, to something true and related that
   can't be mistaken for the real thing. New Harry Potter series → "Glenfinnan viaduct train"; new Banksy
   mural in Newport → "Newport Wales". Never a look-alike ("yellow balloon painted wall").
 - No photo of someone else's artwork: the Unsplash licence covers the photo, not the work in it.
-- No named people, nothing that only fits another story.
+- No named people, nothing that only fits another story, and nothing more dramatic than the facts
+  (no burning ship or riot unless that is the story).
+
+| Story | Wrong | Right | Why |
+|---|---|---|---|
+| Storm on the Atlantic coast | Brittany waves | stormy sea waves | the weather is the story |
+| UN peacekeepers leave Lebanon | Lebanon | UN peacekeepers | a postcard says nothing about it |
+| Big Paris store closes down | Paris rue de Rivoli | store closing sale | the closing is the story |
+| Record crowd at a Bordeaux match | Bordeaux | football stadium crowd | the crowd is the story |
+| Keeping dogs calm at Christmas | dog Christmas | dog sleeping Christmas | it's about calm, not costumes |
 
 Also write `news/drafts/<date>/_summary.md`: a table of the 10 picks (title, topic, tone, outlets) and
 one line per topic skipped and why.
@@ -108,3 +130,4 @@ one line per topic skipped and why.
 - Word count 150–250.
 - 2–3 heavy stories at most; no topic twice (except two major stories).
 - `topic` is one of the 13 values in the table; `image_keywords` is present.
+- Reread the ten titles next to their `image_keywords` only: would a stranger match each photo to its title?

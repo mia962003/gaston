@@ -9,7 +9,7 @@ sources:
   - {outlet: "Euronews", url: "https://www.euronews.com/2026/12/18/hungary-lifts-its-veto-on-ukraines-eu-accession-but-the-real-winner-is-moldova"}
   - {outlet: "European Western Balkans", url: "https://europeanwesternbalkans.com/2026/12/18/eu-opens-negotiations-with-ukraine-and-moldova-on-the-final-accession-clusters/"}
   - {outlet: "Libération", url: "https://www.liberation.fr/international/europe/le-parlement-europeen-tourne-un-peu-plus-la-page-orban-et-renoue-avec-la-hongrie-20261219_D6ULM4OH5BCKXPZZA6J6AQEBT4/"}
-image_keywords: "European Union flags Brussels"
+image_keywords: "Ukraine European Union flags"
 status: draft
 ---
 

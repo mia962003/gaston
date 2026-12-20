@@ -3,8 +3,10 @@
 // GET /v1/health                    → { ok: true }
 // POST /v1/reports                  → store a word report from the app (feedback or unknown word)
 // GET /v1/news?date=YYYY-MM-DD      → approved articles for that Paris date (default: today)
-// GET /v1/news/feed?before=YYYY-MM-DD&limit=30
-//                                   → approved articles, newest first (the app's News list)
+// GET /v1/news/feed?after=<id>&limit=10
+//                                   → approved articles, newest first (the app's News list);
+//                                     after: the last article already shown
+//                                     (before=YYYY-MM-DD is kept for app builds up to 24)
 // GET /v1/news/:id                  → one approved article
 //
 // During development, add ?drafts=1 to include drafts (never rejected articles).
@@ -110,8 +112,16 @@ export default {
         where.push("date < ?");
         args.push(before);
       }
+      const after = url.searchParams.get("after");
+      if (after) {
+        // Whatever its status is now: the article may have been unapproved since the app loaded it.
+        const last = await env.DB.prepare(`SELECT date, position, id FROM articles WHERE id = ?`).bind(after).first<ArticleRow>();
+        if (!last) return json({ error: "unknown article" }, 400);
+        where.push("(date < ? OR (date = ? AND (position > ? OR (position = ? AND id > ?))))");
+        args.push(last.date, last.date, last.position, last.position, last.id);
+      }
       const { results } = await env.DB.prepare(
-        `SELECT * FROM articles WHERE ${where.join(" AND ")} ORDER BY date DESC, position ASC LIMIT ?`,
+        `SELECT * FROM articles WHERE ${where.join(" AND ")} ORDER BY date DESC, position ASC, id ASC LIMIT ?`,
       )
         .bind(...args, limit)
         .all<ArticleRow>();

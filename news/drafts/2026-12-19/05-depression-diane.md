@@ -10,7 +10,7 @@ sources:
   - {outlet: "Futura", url: "https://www.futura-sciences.com/planete/actualites/meteo-vagues-10-metres-vent-100-km-h-depression-diane-arrive-france-meteo-chaotique-departs-noel-140352/"}
   - {outlet: "El País", url: "https://elpais.com/el-tiempo/2026-12-18/la-borrasca-diane-dejara-olas-de-10-metros-nevadas-copiosas-y-vientos-de-90-kilometros-por-hora.html"}
   - {outlet: "Bouger à Bordeaux", url: "https://www.bougerabordeaux.com/actu/news/depression-diane-gironde-vigilance-vent-orages-littoral-19-decembre-2026/"}
-image_keywords: "Brittany waves"
+image_keywords: "stormy sea waves"
 status: draft
 ---
 

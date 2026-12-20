@@ -9,7 +9,7 @@ sources:
   - {outlet: "The Conversation", url: "https://theconversation.com/invites-bruit-routines-bousculees-pourquoi-noel-stresse-les-chiens-299406"}
   - {outlet: "Express Gazette", url: "https://www.express-gazette.com/culture-entertainment/dogs-experience-holiday-stress-survey-finds-266280"}
   - {outlet: "72Point", url: "https://talkingpoints.72point.com/2026/12/i-need-a-paws-how-christmas-can-overwhelm-pets-with-stress/"}
-image_keywords: "dog Christmas"
+image_keywords: "dog sleeping Christmas"
 status: draft
 ---
 
