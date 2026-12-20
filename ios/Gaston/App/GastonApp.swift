@@ -9,12 +9,14 @@ struct GastonApp: App {
         let inMemory = ScreenshotMode.isActive
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
         do {
-            container = try ModelContainer(for: SavedWord.self, Pack.self, configurations: config)
+            container = try ModelContainer(for: SavedWord.self, Pack.self, DayLog.self, configurations: config)
         } catch {
             fatalError("Could not open the word store: \(error)")
         }
         MainActor.assumeIsolated {
+            if inMemory { UserDefaults.standard.removeObject(forKey: "gastonAdded"); ["packsV2", "starterPacks"].forEach { UserDefaults.standard.removeObject(forKey: $0) } }
             PackCatalog.seed(container.mainContext)
+            if Reminders.isOn { Reminders.schedule() }
             if inMemory, ScreenshotMode.screen != "words-empty" { ScreenshotMode.seedWords(container.mainContext) }
         }
     }
@@ -28,9 +30,16 @@ struct GastonApp: App {
 }
 
 struct RootView: View {
-    @State private var chrome = AppChrome(tab: ScreenshotMode.screen?.hasPrefix("words") == true ? .words : .read)
+    @State private var chrome = AppChrome(tab: RootView.startTab)
+    @Query private var allWords: [SavedWord]
+    @Query private var days: [DayLog]
+
+    static var startTab: AppTab {
+        let s = ScreenshotMode.screen ?? ""
+        return s.hasPrefix("words") ? .words : (s.hasPrefix("cards") || s.hasPrefix("review")) ? .cards : .read
+    }
     @State private var newsStore = NewsStore(useSampleData: ScreenshotMode.isActive)
-    @State private var visited: Set<AppTab> = [ScreenshotMode.screen?.hasPrefix("words") == true ? .words : .read]
+    @State private var visited: Set<AppTab> = [RootView.startTab]
 
     @ViewBuilder private func tabContent(_ tab: AppTab) -> some View {
         switch tab {
@@ -43,6 +52,8 @@ struct RootView: View {
             }
         case .words:
             WordsView()
+        case .cards:
+            CardsView()
         default:
             ComingSoon(title: tab.title)
         }
@@ -65,7 +76,7 @@ struct RootView: View {
             .onChange(of: chrome.tab, initial: true) { _, t in visited.insert(t) }
             // 24 pt from the bottom edge of the screen, as in Figma (not from the safe area).
             if !chrome.hideTabBar {
-                FloatingTabBar(selection: $chrome.tab, cardsBadge: ScreenshotMode.isActive ? 8 : 0)
+                FloatingTabBar(selection: $chrome.tab, cardsBadge: ReviewQueue.today(words: allWords, day: days.first { $0.date == DayLog.key() }).total)
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }

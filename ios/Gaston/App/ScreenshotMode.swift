@@ -32,7 +32,51 @@ enum ScreenshotMode {
     }
 
     /// Words from the Figma mockups (newest first), plus fillers so the count reads 67.
+    /// Cards mockups: some words due, some new, a few verbs, and the review examples.
+    @MainActor static func seedCards(_ context: ModelContext, packs: [Pack]) {
+        func pack(_ key: String) -> Pack? { packs.first { $0.key == key } }
+        let extra: [(String, String, String?, String, Register?, String, String)] = [
+            ("la boulangerie", "noun", "f", "bakery", nil, "places", "Il était 6h du matin, les boulangeries ouvraient à peine."),
+            ("le boulot", "noun", "m", "job, work", .informal, "work", "J’ai trop de boulot cette semaine."),
+            ("manger", "verb", nil, "to eat", nil, "verbs", "On mange ensemble ce soir ?"),
+            ("boire", "verb", nil, "to drink", nil, "verbs", "Tu veux boire quelque chose ?"),
+            ("dormir", "verb", nil, "to sleep", nil, "verbs", "J’ai mal dormi cette nuit."),
+        ]
+        for (i, w) in extra.enumerated() {
+            let word = SavedWord(term: w.0, pos: w.1, gender: w.2, meanings: [Meaning(translation: w.3, example: w.6, register: w.4)],
+                                 pack: pack(w.5), dictionaryId: nil, createdAt: Date.now.addingTimeInterval(Double(10 - i)))
+            context.insert(word)
+        }
+        // six words due again today, the rest new
+        let all = ((try? context.fetch(FetchDescriptor<SavedWord>(sortBy: [SortDescriptor(\.createdAt)]))) ?? [])
+            .filter { !["la boulangerie", "le boulot"].contains($0.term) }
+        for w in all.prefix(6) {
+            var c = w.schedule
+            c.reps = 3; c.state = .review; c.stability = 4; c.difficulty = 5
+            c.lastReview = Date.now.addingTimeInterval(-5 * 86400); c.due = Date.now.addingTimeInterval(-3600)
+            w.schedule = c
+        }
+        if screen == "cards-nothing" || screen == "cards-nothing-done" {
+            for w in all { var c = w.schedule; c.reps = 2; c.state = .review; c.stability = 10; c.due = Date.now.addingTimeInterval(5 * 86400); w.schedule = c }
+            for w in (try? context.fetch(FetchDescriptor<SavedWord>())) ?? [] where w.isNew { context.delete(w) }
+            if screen == "cards-nothing-done" { let d = DayLog(date: DayLog.key()); d.reviewed = 8; d.done = true; context.insert(d) }
+        }
+        let cal = Calendar.current
+        for back in 1...4 {
+            let d = DayLog(date: DayLog.key(cal.date(byAdding: .day, value: -back, to: .now)!)); d.done = true; d.reviewed = 10
+            context.insert(d)
+        }
+    }
+
     @MainActor static func seedWords(_ context: ModelContext) {
+        // the mockups use a few of Gaston's topic packs as if they had been added
+        for key in ["nature", "animals", "food", "places", "work"] {
+            if let gp = GastonPack.named(key) {
+                context.insert(Pack(key: key, name: gp.name, icon: gp.icon, color: gp.packColor, isGaston: true, order: 10))
+                GastonPack.added.insert(key)
+            }
+        }
+        try? context.save()
         let packs = (try? context.fetch(FetchDescriptor<Pack>())) ?? []
         func pack(_ key: String) -> Pack? { packs.first { $0.key == key } }
         let named: [(String, String?, String?, String, Register?, String?, String?, Bool)] = [
@@ -72,6 +116,7 @@ enum ScreenshotMode {
             word.progress = .learning
             context.insert(word)
         }
+        if screen?.hasPrefix("cards") == true || screen?.hasPrefix("review") == true { seedCards(context, packs: packs) }
         try? context.save()
     }
 }
