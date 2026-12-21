@@ -74,7 +74,7 @@ struct ChoiceRow: View {
                         if let subtitle { Text(subtitle).font(.onest(.medium, 16)).foregroundStyle(Palette.textTertiary) }
                     } else {
                         Text(title).font(.onest(.semibold, 16)).foregroundStyle(Palette.textPrimary)
-                        if let subtitle { Text(subtitle).font(.onest(.medium, 16)).foregroundStyle(Palette.textSecondary) }
+                        if let subtitle { Text(subtitle).font(.onest(.medium, 16)).foregroundStyle(Palette.textSecondary).lineLimit(1).minimumScaleFactor(0.85) }
                     }
                 }
                 Spacer(minLength: 0)
