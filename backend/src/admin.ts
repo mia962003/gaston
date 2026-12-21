@@ -164,6 +164,25 @@ function page(title: string, content: string, login = false): Response {
   .photo form { display:flex; gap:6px; margin-top:8px; }
   .photo form input { height:36px; padding:6px 10px; border-radius:10px; } /* 16px text: iPhones zoom in on smaller fields */
   .label { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:6px; }
+  /* Approved articles fold down to their title; "See more" opens them again. */
+  .fold { display:none; width:100%; height:auto; min-height:40px; padding:0; background:none; color:var(--ink);
+          text-align:left; align-items:center; gap:10px; }
+  .card.approved .fold { display:flex; }
+  .fold .ok { width:24px; height:24px; border-radius:50%; background:var(--green-bg); color:var(--green); display:grid; place-items:center; flex:none; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .fold-title { flex:1; min-width:0; font-size:17px; line-height:1.3; }
+  .fold .more { font-size:14px; color:var(--link); white-space:nowrap; display:flex; align-items:center; gap:2px; }
+  .fold .more svg { width:18px; height:18px; transition:transform .15s; }
+  .card.approved:not(.expanded) { padding:10px 16px; }
+  .card.approved:not(.expanded) .view, .card.approved:not(.expanded) form.editor { display:none; }
+  .card.approved .view h3, .card.approved .meta .status-approved { display:none; }
+  .card.approved.expanded .fold { margin-bottom:10px; }
+  .card.expanded .fold .more svg { transform:rotate(180deg); }
+  /* "N to review" lands on the article left. */
+  .card.flash { animation:flash 1.4s ease-out; }
+  @keyframes flash { from { box-shadow:0 0 0 3px var(--blue); } to { box-shadow:0 0 0 3px transparent; } }
+  .back img { width:42px; height:24px; object-fit:cover; border-radius:5px; display:block; }
+  .photo-actions .back { display:flex; align-items:center; gap:8px; padding-left:6px; }
 </style>
 </head><body${login ? ' class="login"' : ""}>${login ? `<main>${content}</main>` : content}
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
@@ -250,6 +269,21 @@ function page(title: string, content: string, login = false): Response {
     $("todo").setAttribute("aria-pressed", state.view === "pending");
   }
 
+  const expanded = new Set(); // approved articles opened with "See more"
+  function setFold(c, open) {
+    c.classList.toggle("expanded", open);
+    const f = c.querySelector(".fold");
+    f.setAttribute("aria-expanded", open);
+    f.querySelector(".more span").textContent = open ? "See less" : "See more";
+    if (open) { expanded.add(c.id); c.querySelectorAll(".crop").forEach(layout); } else expanded.delete(c.id);
+  }
+  /** Scrolls to the first article still to review and makes it blink once. */
+  function jumpToDraft() {
+    const c = list.querySelector(".card.draft");
+    if (!c) return;
+    c.scrollIntoView({ behavior: "smooth", block: "start" });
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+  }
   let visit = 0;
   /** Loads a view and swaps it in without reloading the page. Returns false if it failed. */
   async function load(url) {
@@ -264,6 +298,7 @@ function page(title: string, content: string, login = false): Response {
     if (!doc.getElementById("state")) { location.reload(); return false; } // signed out
     list.innerHTML = doc.getElementById("list").innerHTML;
     state = JSON.parse(doc.getElementById("state").textContent);
+    for (const id of expanded) { const c = $(id); if (c && c.classList.contains("approved")) setFold(c, true); else expanded.delete(id); }
     setupCrops();
     return true;
   }
@@ -278,8 +313,9 @@ function page(title: string, content: string, login = false): Response {
       if (push) history.pushState(null, "", url);
       if (state.view === "day") shown = state.day;
       scrollTo(0, 0);
-    } else if (mine === visit) { state = before; if (state.view === "day") shown = state.day; } else return;
+    } else if (mine === visit) { state = before; if (state.view === "day") shown = state.day; } else return false;
     drawCalendar();
+    return true;
   }
   let toastTimer;
   function toast(text, undo) {
@@ -305,7 +341,15 @@ function page(title: string, content: string, login = false): Response {
       if (!b) return;
       const open = $("bar").classList.contains("open");
       if (b.dataset.day) { $("bar").classList.remove("open"); go({ view: "day", day: b.dataset.day }); return; }
-      if (b.id === "todo") { $("bar").classList.remove("open"); go({ view: state.view === "pending" ? "day" : "pending" }); return; }
+      if (b.id === "todo") {
+        $("bar").classList.remove("open");
+        if (state.view === "pending") { go({ view: "day" }); return; }
+        const left = Object.values(state.days).reduce((n, v) => n + v, 0);
+        // Everything left is on the day on screen: stay here and go to it. Otherwise list them all.
+        if (left && state.days[state.day] === left) jumpToDraft();
+        else go({ view: "pending" }).then((ok) => { if (ok) jumpToDraft(); });
+        return;
+      }
       if (b.id === "month") $("bar").classList.toggle("open");
       else {
         const n = b.id === "next" ? 1 : -1;
@@ -331,6 +375,7 @@ function page(title: string, content: string, login = false): Response {
     if (!b) return;
     const card = b.closest(".card");
     if (b.dataset.act === "edit") { card.classList.toggle("editing"); return; }
+    if (b.dataset.act === "fold") { setFold(card, !card.classList.contains("expanded")); return; }
     if (b.dataset.act === "all") {
       if (confirm("Approve every draft for this day?") && await post(b.dataset.url, {})) refresh();
       return;
@@ -351,7 +396,18 @@ function page(title: string, content: string, login = false): Response {
     const url = b.dataset.url, act = b.dataset.act;
     b.disabled = true;
     if (!await post(url, { status: act })) { b.disabled = false; return; }
-    if (state.view !== "pending") { refresh(); return; }
+    if (state.view !== "pending") {
+      const id = card.id, from = card.offsetHeight;
+      if (act === "approved") expanded.delete(id);
+      await refresh();
+      const now = $(id);
+      if (act === "approved" && now) { // shrink down to the title
+        now.style.overflow = "hidden";
+        now.animate([{ height: from + "px" }, { height: now.offsetHeight + "px" }], { duration: 300, easing: "cubic-bezier(.2,.9,.3,1)" })
+          .finished.then(() => { now.style.overflow = ""; }, () => {});
+      }
+      return;
+    }
     // The article leaves this list: move to the next one, and allow a change of mind.
     const cards = [...list.querySelectorAll(".card")], at = cards.indexOf(card);
     const next = cards[at + 1] || cards[at - 1];
@@ -388,7 +444,11 @@ function card(row: Row): string {
     .join(" · ");
   const statusTag = row.status === "draft" ? "" : `<span class="tag status-${row.status}">${row.status === "approved" ? "Approved" : "Rejected"}</span>`;
   const base = `/admin/articles/${encodeURIComponent(row.id)}`;
+  const fold = row.status === "approved"
+    ? `<button type="button" class="fold" data-act="fold" aria-expanded="false"><span class="ok" title="Approved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="sr">Approved: </span></span><span class="fold-title">${esc(row.title)}</span><span class="more"><span>See more</span>${CHEVRON("m6 9 6 6 6-6")}</span></button>`
+    : "";
   return `<article class="card ${row.status}" id="${esc(row.id)}">
+    ${fold}
     <div class="view">
       <div class="meta">
         ${statusTag}
@@ -435,8 +495,12 @@ function photoBlock(row: Row): string {
       <div class="photo-actions main"><button class="edit small" data-act="crop-start">Adjust crop</button>${btn("reset", "Change photo")}${btn("none", "No photo")}</div>
     </div>`;
   }
+  // The last chosen photo stays stored while another one is looked for, so it can come back in one tap.
+  const back = row.image_url
+    ? `<button class="edit small back" data-act="photo" data-action="restore" data-url="${url}"><img src="${esc(thumbUrl(row.image_url))}" alt="">Back to previous photo</button>`
+    : "";
   if (row.image_choice === "none") {
-    return `<div class="photo"><div class="photo-actions">${btn("reset", "Add a photo")}</div></div>`;
+    return `<div class="photo"><div class="photo-actions">${back}${btn("reset", "Add a photo")}</div></div>`;
   }
   const start = screenStart(row.image_candidates_page);
   const candidates = (row.image_candidates ? (JSON.parse(row.image_candidates) as Candidate[]) : []).slice(start, start + PER_SCREEN);
@@ -448,9 +512,19 @@ function photoBlock(row: Row): string {
   return `<div class="photo">
     <div class="label">Pick a photo (tap one)</div>
     ${strip}
-    <div class="photo-actions">${candidates.length ? btn("more", "More photos") : ""}${btn("none", "No photo")}</div>
+    <div class="photo-actions">${back}${candidates.length ? btn("more", "More photos") : ""}${btn("none", "No photo")}</div>
     <form class="search" action="${url}"><input type="text" name="q" value="${esc(row.image_keywords)}" placeholder="Other keywords, in English"><button class="edit small" type="submit">Search</button></form>
   </div>`;
+}
+
+function thumbUrl(photoUrl: string): string {
+  try {
+    const u = new URL(photoUrl);
+    u.searchParams.set("w", "120");
+    return u.toString();
+  } catch {
+    return photoUrl;
+  }
 }
 
 async function fillCandidates(env: Env, rows: Row[]): Promise<void> {
@@ -480,6 +554,10 @@ async function handlePhoto(request: Request, env: Env, id: string): Promise<Resp
 
   if (action === "none") {
     await env.DB.prepare(`UPDATE articles SET image_choice = 'none' WHERE id = ?`).bind(id).run();
+  } else if (action === "restore") {
+    // Back to the photo chosen before: its id, credit and crop were never cleared.
+    if (!row.image_url) return photoMessage("There's no previous photo for this article.");
+    await env.DB.prepare(`UPDATE articles SET image_choice = 'chosen', updated_at = datetime('now') WHERE id = ?`).bind(id).run();
   } else if (action === "reset") {
     await env.DB.prepare(`UPDATE articles SET image_choice = 'pending' WHERE id = ?`).bind(id).run();
   } else if (action === "choose") {
