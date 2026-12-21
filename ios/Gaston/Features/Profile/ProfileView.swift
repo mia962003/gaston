@@ -163,73 +163,97 @@ struct ProfileCard: View {
     var body: some View {
         VStack(spacing: 24) {
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .center, spacing: 12) {
-                    HStack(spacing: 8) {
-                        if editing {
-                            TextField("", text: $name, prompt: Text("Your name").foregroundStyle(Palette.textOnCta.opacity(0.6)))
-                                .font(.onest(.semibold, 24)).foregroundStyle(Palette.textOnCta)
-                                .tint(Palette.textOnCta)
-                                .focused($focused)
-                                .submitLabel(.done)
-                                .onSubmit(save)
-                        } else {
-                            Text(name.isEmpty ? "My profile" : name)
-                                .font(.onest(.semibold, 24)).foregroundStyle(Palette.textOnCta).lineLimit(1)
-                        }
-                        Button(action: editing ? save : startEditing) {
-                            Icon(name: editing ? "icon-check" : "icon-pencil-small", size: 12)
-                                .foregroundStyle(Palette.textOnCta)
-                                .frame(width: 24, height: 24)
-                                .background(Palette.brandCard, in: Circle())
-                                .frame(width: 44, height: 44).contentShape(Rectangle())
-                                .padding(-10)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(editing ? "Save name" : "Edit name")
-                    }
-                    Spacer(minLength: 0)
-                    Text("Free").font(.onest(.bold, 14)).foregroundStyle(Palette.textOnCta)
-                        .padding(.horizontal, 9).padding(.vertical, 4)
-                        .background(Palette.bgDecor.opacity(0.2), in: RoundedRectangle(cornerRadius: Radius.tag))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.tag).strokeBorder(Palette.borderGrabber, lineWidth: 1))
-                }
-                .frame(minHeight: 31)
+                nameRow
                 Text(ProfileInfo.sinceLabel(ProfileInfo.since(words: words)))
                     .font(.onest(.medium, 16)).foregroundStyle(Palette.surfaceSelected)
             }
-            HStack(alignment: .top, spacing: 0) {
-                stat(Review.streak(days), "day streak")
-                divider
-                stat(words.filter { $0.reps > 0 }.count, "words studied")
-                divider
-                stat(words.count, "words saved")
-            }
-            .padding(.horizontal, 16)
+            stats
         }
         .padding(24)
         .frame(maxWidth: .infinity)
-        .background {
-            ZStack(alignment: .topLeading) {
-                LinearGradient(colors: [Palette.brandGradientStart, Palette.ctaPrimaryBg], startPoint: .topLeading, endPoint: .bottomTrailing)
-                Circle().fill(Palette.brandCard).frame(width: 176, height: 176).offset(x: -43, y: 52)
-                GeometryReader { g in
-                    Circle().fill(Palette.brandCard).frame(width: 172, height: 172).offset(x: g.size.width - 114, y: -94)
-                }
+        .background { cardBackground }
+    }
+
+    private var nameRow: some View {
+        HStack(alignment: .center, spacing: 12) {
+            HStack(spacing: 8) {
+                nameField
+                editButton
             }
-            .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
+            Spacer(minLength: 0)
+            Text("Free").font(.onest(.bold, 14)).foregroundStyle(Palette.textOnCta)
+                .padding(.horizontal, 9).padding(.vertical, 4)
+                .background(Palette.bgDecor.opacity(0.2), in: RoundedRectangle(cornerRadius: Radius.tag))
+                .overlay(RoundedRectangle(cornerRadius: Radius.tag).strokeBorder(Palette.borderGrabber, lineWidth: 1))
         }
+        .frame(minHeight: 31)
+    }
+
+    @ViewBuilder private var nameField: some View {
+        if editing {
+            TextField("", text: $name, prompt: Text("Your name").foregroundStyle(Palette.textOnCta.opacity(0.6)))
+                .font(.onest(.semibold, 24))
+                .foregroundStyle(Palette.textOnCta)
+                .tint(Palette.textOnCta)
+                .focused($focused)
+                .submitLabel(.done)
+                .onSubmit { save() }
+        } else {
+            Text(name.isEmpty ? "My profile" : name)
+                .font(.onest(.semibold, 24))
+                .foregroundStyle(Palette.textOnCta)
+                .lineLimit(1)
+        }
+    }
+
+    private var editButton: some View {
+        Button {
+            if editing { save() } else { startEditing() }
+        } label: {
+            Icon(name: editing ? "icon-check" : "icon-pencil-small", size: 12)
+                .foregroundStyle(Palette.textOnCta)
+                .frame(width: 24, height: 24)
+                .background(Palette.brandCard, in: Circle())
+                .padding(10)
+                .contentShape(Rectangle())
+                .padding(-10)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(editing ? "Save name" : "Edit name")
+    }
+
+    private var stats: some View {
+        HStack(alignment: .top, spacing: 0) {
+            stat(Review.streak(days), "day streak", width: 64)
+            divider
+            stat(words.filter { $0.reps > 0 }.count, "words studied", width: 52)
+            divider
+            stat(words.count, "words saved", width: 52)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var cardBackground: some View {
+        ZStack(alignment: .topLeading) {
+            LinearGradient(colors: [Palette.brandGradientStart, Palette.ctaPrimaryBg], startPoint: .topLeading, endPoint: .bottomTrailing)
+            Circle().fill(Palette.brandCard).frame(width: 176, height: 176).offset(x: -43, y: 52)
+            GeometryReader { g in
+                Circle().fill(Palette.brandCard).frame(width: 172, height: 172).offset(x: g.size.width - 114, y: -94)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
     }
 
     private var divider: some View {
         Rectangle().fill(Palette.brandCardLine).frame(width: 1.5, height: 60).frame(maxWidth: .infinity)
     }
 
-    private func stat(_ n: Int, _ label: String) -> some View {
+    private func stat(_ n: Int, _ label: String, width: CGFloat) -> some View {
         VStack(spacing: 0) {
             Text("\(n)").font(.onest(.extraBold, 24)).foregroundStyle(Palette.textOnCta).frame(height: 24)
             Text(label).font(.onest(.semibold, 14)).foregroundStyle(Palette.surfaceSelected)
                 .multilineTextAlignment(.center).lineLimit(2)
-                .frame(width: label == "day streak" ? 64 : 52)
+                .frame(width: width)
         }
         .fixedSize()
     }
