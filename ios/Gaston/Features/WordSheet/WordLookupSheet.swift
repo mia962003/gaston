@@ -249,6 +249,7 @@ struct WordLookupSheet: View {
                     .padding(8)
                     .background(Palette.surfaceDefault, in: RoundedRectangle(cornerRadius: Radius.lg))
                     .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Palette.borderStrong, lineWidth: 1.5))
+                    .compositingGroup()
                     .shadow(color: Palette.textLink.opacity(0.12), radius: 12, y: 8)
                     .offset(y: 52 + 8)
                     .transition(.opacity)

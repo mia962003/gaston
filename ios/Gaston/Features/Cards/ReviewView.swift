@@ -119,15 +119,23 @@ struct ReviewView: View {
     // MARK: Card
 
     private func card(_ w: SavedWord) -> some View {
-        VStack(spacing: side == .front && !write ? 32 : 24) {
+        // Tags at the top, the word in the middle, the example (and hint) at the bottom.
+        VStack(spacing: 0) {
             tags(w)
-            if side == .front { front(w) } else { back(w) }
+            Spacer(minLength: 12)
+            if side == .front { frontWord(w) } else { backWord(w) }
+            Spacer(minLength: 12)
+            if side == .front { frontBottom(w) } else { backBottom(w) }
         }
         .padding(24)
         .frame(maxWidth: 330)
-        .frame(height: 400, alignment: .bottom)
-        .background(Palette.surfaceDefault, in: RoundedRectangle(cornerRadius: Radius.xl))
-        .shadow(color: Color(hex: 0x19339E, opacity: lift > 1 ? 0.22 : 0.15), radius: lift > 1 ? 24 : 13, y: lift > 1 ? 12 : 2)
+        .frame(height: 400)
+        // the shadow belongs to the card's shape only, not to what sits on it
+        .background(
+            RoundedRectangle(cornerRadius: Radius.xl)
+                .fill(Palette.surfaceDefault)
+                .shadow(color: Color(hex: 0x19339E, opacity: lift > 1 ? 0.22 : 0.15), radius: lift > 1 ? 24 : 13, y: lift > 1 ? 12 : 2)
+        )
         .scaleEffect(lift)
         .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
         .contentShape(Rectangle())
@@ -147,7 +155,7 @@ struct ReviewView: View {
         }
     }
 
-    @ViewBuilder private func front(_ w: SavedWord) -> some View {
+    private func frontWord(_ w: SavedWord) -> some View {
         VStack(spacing: 16) {
             VStack(spacing: 4) {
                 Text(reverse ? w.translation : w.term)
@@ -157,6 +165,9 @@ struct ReviewView: View {
             }
             if !reverse { speaker(w) }
         }
+    }
+
+    private func frontBottom(_ w: SavedWord) -> some View {
         VStack(spacing: 12) {
             example(w, blank: reverse)
             if !write {
@@ -166,7 +177,7 @@ struct ReviewView: View {
         }
     }
 
-    @ViewBuilder private func back(_ w: SavedWord) -> some View {
+    private func backWord(_ w: SavedWord) -> some View {
         VStack(spacing: 12) {
             VStack(spacing: 4) {
                 HStack(spacing: 8) {
@@ -183,11 +194,12 @@ struct ReviewView: View {
                     .lineLimit(2).minimumScaleFactor(0.5).multilineTextAlignment(.center)
             }
         }
-        .frame(minHeight: 137)
+    }
+
+    @ViewBuilder private func backBottom(_ w: SavedWord) -> some View {
         VStack(spacing: 12) {
             if let result { verdict(result) } else { example(w, blank: false) }
         }
-        .frame(maxWidth: .infinity, minHeight: 99, alignment: .bottom)
     }
 
     private func speaker(_ w: SavedWord, small: Bool = false) -> some View {

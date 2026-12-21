@@ -147,9 +147,14 @@ struct CardsView: View {
 
     private var myPacks: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "My packs") { model.path.append(.myPacks) }
+            let mine = packs.filter(\.isChosen)
+            if mine.isEmpty {
+                SectionHeader(title: "My packs", link: nil)
+            } else {
+                SectionHeader(title: "My packs") { model.path.append(.myPacks) }
+            }
             RowsCard {
-                ForEach(Array(packs.prefix(3))) { pack in
+                ForEach(Array(mine.prefix(3))) { pack in
                     Button { model.path.append(.pack(pack.key)) } label: {
                         PackRow(pack: pack, due: pack.words.filter { $0.isDue() }.count)
                     }
@@ -198,18 +203,19 @@ struct NothingToReviewCard: View {
     let hasPackWords: Bool
 
     var body: some View {
-        HStack(spacing: 20) {
+        HStack(spacing: 16) {
             Mascot(name: "mascot-nothing", width: 89, height: 81)
             VStack(alignment: .leading, spacing: 0) {
                 Text(doneToday ? "You’re good for today." : "Bon. Nothing to review.")
                     .font(.onest(.bold, 18)).foregroundStyle(Palette.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.8)
                 Text(message).font(.onest(.medium, 16)).foregroundStyle(Palette.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(24)
-        .background(Palette.bgDecor, in: RoundedRectangle(cornerRadius: Radius.lg))
+        .background(LinearGradient(colors: [Color(hex: 0xDBE5FF), Color(hex: 0xC4D4FF)], startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: Radius.lg))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg)
             .strokeBorder(LinearGradient(colors: [Palette.surfaceDefault, Palette.accentHighlight], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 2))
     }

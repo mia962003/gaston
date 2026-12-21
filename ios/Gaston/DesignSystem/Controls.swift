@@ -213,6 +213,7 @@ struct ToastView: View {
         .padding(.leading, 12).padding(.trailing, 16).padding(.vertical, 16)
         .background(Palette.bgDecor, in: RoundedRectangle(cornerRadius: Radius.md))
         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(Palette.borderGrabber, lineWidth: 1.5))
+        .compositingGroup()
         .shadow(color: Color(hex: 0x19339E, opacity: 0.18), radius: 15, y: 10)
         .padding(.horizontal, 20)
     }

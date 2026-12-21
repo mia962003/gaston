@@ -191,6 +191,7 @@ struct WordEditorView: View {
         .padding(.vertical, 16)
         .background(Palette.surfaceDefault, in: RoundedRectangle(cornerRadius: Radius.lg))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Palette.borderDefault, lineWidth: 1))
+        .compositingGroup()
         .shadow(color: Palette.textLink.opacity(0.12), radius: 12, y: 8)
     }
 

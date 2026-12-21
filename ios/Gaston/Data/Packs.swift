@@ -8,7 +8,7 @@ enum PackColor: String, CaseIterable {
         switch self {
         case .blue: Palette.textLink
         case .pink: Palette.accentPink
-        case .yellow: Palette.textSecondary     // known/mid-text in Figma
+        case .yellow: Palette.statusWarning
         case .green: Palette.statusSuccess
         case .purple: Palette.accentPurple
         case .teal: Palette.accentTeal
@@ -92,5 +92,15 @@ struct GastonPack: Decodable, Identifiable {
     static var added: Set<String> {
         get { Set(UserDefaults.standard.stringArray(forKey: "gastonAdded") ?? []) }
         set { UserDefaults.standard.set(Array(newValue), forKey: "gastonAdded") }
+    }
+}
+
+
+extension Pack {
+    /// The four starter packs exist from day one, but only count as "my packs" once the user
+    /// has filled one from Gaston's essentials. Packs the user created or added always count.
+    var isChosen: Bool {
+        guard PackCatalog.starters.contains(where: { $0.key == key }) else { return true }
+        return GastonPack.essentials.contains { $0.into == key && GastonPack.added.contains($0.key) }
     }
 }

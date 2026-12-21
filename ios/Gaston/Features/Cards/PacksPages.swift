@@ -9,7 +9,7 @@ struct MyPacksView: View {
     @State private var query = ""
     @FocusState private var searching: Bool
 
-    private var packs: [Pack] { ScreenshotMode.screen == "cards-my-packs-empty" ? [] : allPacks }
+    private var packs: [Pack] { ScreenshotMode.screen == "cards-my-packs-empty" ? [] : allPacks.filter(\.isChosen) }
 
     var body: some View {
         let q = WordGrammar.fold(query)
