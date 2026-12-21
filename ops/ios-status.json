@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-21T04:20:39.478758Z",
+ "finished_at": "2026-12-21T14:05:20.454217Z",
  "ok": true,
- "commit": "7bbd261ace12cb47abc5c623c0e4cea1131f8ff3",
+ "commit": "fc2fb8d6952e7419543e1bf3e0f1aa0e55f34e35",
  "errors": [],
  "log_tail": [
   "screenshot: review-type-active",
@@ -28,7 +28,7 @@
   "screenshot: profile-signin",
   "article 26.4% pixels differ",
   "filters 16.3% pixels differ",
-  "news 8.7% pixels differ",
+  "news 5.7% pixels differ",
   "words-choose-pack 18.4% pixels differ",
   "words-delete 12.9% pixels differ",
   "words-discard 14.9% pixels differ",
