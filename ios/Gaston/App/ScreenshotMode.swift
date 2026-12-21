@@ -33,6 +33,16 @@ enum ScreenshotMode {
 
     /// Words from the Figma mockups (newest first), plus fillers so the count reads 67.
     /// Cards mockups: some words due, some new, a few verbs, and the review examples.
+    /// The import page's example: a few words, some already saved, three rows to fix.
+    static func sampleImport() -> ImportPlan {
+        let rows: [(String, String)] = [
+            ("la boulangerie", "bakery"), ("le quotidien", "daily life"), ("", "to stroll"), ("épuisé", "exhausted"),
+            ("manger", "to eat"), ("boire", "to drink"), ("triompher", ""), ("stagner, to stagnate", ""),
+            ("flâner", "to wander"), ("la flemme", "laziness"), ("chouette", "great"), ("bosser", "to work"),
+        ]
+        return ImportPlan(fileName: "mes_mots_anki.csv", rows: rows.enumerated().map { ImportPlan.Row(id: $0.offset + 1, french: $0.element.0, english: $0.element.1) })
+    }
+
     @MainActor static func seedCards(_ context: ModelContext, packs: [Pack]) {
         func pack(_ key: String) -> Pack? { packs.first { $0.key == key } }
         let extra: [(String, String, String?, String, Register?, String, String)] = [
@@ -116,7 +126,17 @@ enum ScreenshotMode {
             word.progress = .learning
             context.insert(word)
         }
-        if screen?.hasPrefix("cards") == true || screen?.hasPrefix("review") == true { seedCards(context, packs: packs) }
+        if screen?.hasPrefix("cards") == true || screen?.hasPrefix("review") == true || screen?.hasPrefix("profile") == true { seedCards(context, packs: packs) }
+        if screen?.hasPrefix("profile") == true {
+            ProfileInfo.name = screen == "profile" ? "" : "Mia"
+            MutedWords.all = screen == "profile-muted-empty" ? [] : ["football", "élection", "crypto"]
+            UserDefaults.standard.set(Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 3)), forKey: "firstOpened")
+            UserDefaults.standard.set(10, forKey: "newPerDay")
+            UserDefaults.standard.set("english", forKey: "reviewDirection")
+            UserDefaults.standard.set("type", forKey: "reviewMode")
+            UserDefaults.standard.set(true, forKey: "reminderOn")
+            UserDefaults.standard.set(20 * 60, forKey: "reminderTime")
+        }
         try? context.save()
     }
 }

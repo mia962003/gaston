@@ -64,6 +64,14 @@ enum Palette {
     static let statusSuccessBg = Color(hex: 0xE5FDE8)
     static let statusWarning = Color(hex: 0xAC5C22)
     static let statusWarningBg = Color(hex: 0xFFF8E2)
+    static let statusWarningLine = Color(hex: 0xECCDAF)   // warning toast border (no variable in Figma)
+    static let brandCard = Color(hex: 0x3C57C6)          // brand/card
+    static let brandCardLine = Color(hex: 0x6C8BDB)      // brand/card-line
+    static let brandGradientStart = Color(hex: 0x304ECA) // profile card gradient
+    static let plusGoldEdge = Color(hex: 0xD1AF3E)       // Gaston Plus tag
+    static let plusGoldMid = Color(hex: 0xEBCD69)
+    static let appleBlack = Color(hex: 0x050708)
+    static let googleText = Color(hex: 0x1F1F1F)
 }
 
 enum Radius {

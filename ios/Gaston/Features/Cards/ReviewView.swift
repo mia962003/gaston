@@ -344,9 +344,15 @@ struct ReviewView: View {
         next = FSRS.preview(w.schedule, now: shownAt, retention: ReviewSettings.retention)
         side = .front; typed = ""; result = nil; picked = nil; corrected = false
         angle = 0; lift = 1
+        if !reverse { readAloud(w) }
         if write {
             Task { try? await Task.sleep(for: .milliseconds(350)); answerFocused = true }
         }
+    }
+
+    private func readAloud(_ w: SavedWord) {
+        guard ReviewSettings.autoplayAudio, !ScreenshotMode.isActive else { return }
+        Speech.shared.say(w.term)
     }
 
     /// One continuous turn: the first half speeds up, the face changes at 90°, the second half settles.
@@ -356,6 +362,7 @@ struct ReviewView: View {
         answerFocused = false
         withAnimation(.timingCurve(0.45, 0, 0.85, 0.55, duration: 0.23)) { angle = 90; lift = 1.06 } completion: {
             side = .back
+            if reverse, let w = word { readAloud(w) }
             angle = -90
             withAnimation(.timingCurve(0.12, 0.59, 0.25, 1, duration: 0.38)) { angle = 0; lift = 1 } completion: { busy = false }
         }
@@ -367,7 +374,7 @@ struct ReviewView: View {
         typed = answer
         var r: (Verdict, String)
         if reverse {
-            r = AnswerCheck.checkFrench(answer, word: w.term, tolerateTypos: ReviewSettings.tolerateTypos)
+            r = AnswerCheck.checkFrench(answer, word: w.term, tolerateTypos: ReviewSettings.tolerateTypos, tolerateAccents: ReviewSettings.tolerateAccents)
         } else {
             let more = w.dictionaryId.flatMap { GastonDictionary.shared.entry($0) }?.senses.map(\.gloss) ?? []
             r = AnswerCheck.checkEnglish(answer, translation: w.translation, more: more, tolerateTypos: ReviewSettings.tolerateTypos)

@@ -208,7 +208,7 @@ enum AnswerCheck {
     }
 
     /// French answer (English first): "boulangerie" is accepted for "la boulangerie", "réveiller" for "se réveiller".
-    static func checkFrench(_ typed: String, word: String, tolerateTypos: Bool) -> (Verdict, String) {
+    static func checkFrench(_ typed: String, word: String, tolerateTypos: Bool, tolerateAccents: Bool = false) -> (Verdict, String) {
         func f(_ x: String) -> String {
             x.lowercased().replacingOccurrences(of: "’", with: "'").split(separator: " ").joined(separator: " ")
         }
@@ -219,6 +219,7 @@ enum AnswerCheck {
         guard !t.isEmpty else { return (.bad, "") }
         if t == bare { return (.ok, full) }
         let fold = { (x: String) in x.folding(options: .diacriticInsensitive, locale: .init(identifier: "fr")) }
+        if tolerateAccents && fold(t) == fold(bare) { return (.ok, full) }
         let d = distance(fold(t), fold(bare)) + (fold(t) == fold(bare) ? 1 : 0) // a missing accent is a small mistake
         if tolerateTypos && d <= (bare.count <= 4 ? 1 : 2) { return (.near, full) }
         return (.bad, full)

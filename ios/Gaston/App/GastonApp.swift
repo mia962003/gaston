@@ -36,7 +36,7 @@ struct RootView: View {
 
     static var startTab: AppTab {
         let s = ScreenshotMode.screen ?? ""
-        return s.hasPrefix("words") ? .words : (s.hasPrefix("cards") || s.hasPrefix("review")) ? .cards : .read
+        return s.hasPrefix("words") ? .words : (s.hasPrefix("cards") || s.hasPrefix("review")) ? .cards : s.hasPrefix("profile") ? .profile : .read
     }
     @State private var newsStore = NewsStore(useSampleData: ScreenshotMode.isActive)
     @State private var visited: Set<AppTab> = [RootView.startTab]
@@ -54,6 +54,8 @@ struct RootView: View {
             WordsView()
         case .cards:
             CardsView()
+        case .profile:
+            ProfileView()
         default:
             ComingSoon(title: tab.title)
         }

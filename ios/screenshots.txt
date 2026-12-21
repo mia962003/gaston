@@ -63,3 +63,16 @@ review-type-corrected
 review-settings
 review-end
 review-reminder
+profile
+profile-named
+profile-reviews
+profile-reminder
+profile-reminder-blocked
+profile-muted
+profile-muted-empty
+profile-help
+profile-backup
+profile-backup-wrong
+profile-import
+profile-import-unreadable
+profile-signin

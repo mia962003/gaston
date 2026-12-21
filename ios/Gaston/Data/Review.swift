@@ -18,7 +18,17 @@ enum ReviewSettings {
         get { UserDefaults.standard.object(forKey: "tolerateTypos") as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: "tolerateTypos") }
     }
-    /// New words a day (3, 5, 8 or 10).
+    /// "ete" counts for "été" when typing French.
+    static var tolerateAccents: Bool {
+        get { UserDefaults.standard.bool(forKey: "tolerateAccents") }
+        set { UserDefaults.standard.set(newValue, forKey: "tolerateAccents") }
+    }
+    /// French words are read aloud when they show on a card.
+    static var autoplayAudio: Bool {
+        get { UserDefaults.standard.object(forKey: "autoplayAudio") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "autoplayAudio") }
+    }
+    /// New words a day: 5 (relaxed), 10 (steady) or 20 (intense).
     static var newPerDay: Int {
         get { UserDefaults.standard.object(forKey: "newPerDay") as? Int ?? 5 }
         set { UserDefaults.standard.set(newValue, forKey: "newPerDay") }

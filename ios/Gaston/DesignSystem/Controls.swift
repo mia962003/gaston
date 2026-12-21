@@ -166,6 +166,7 @@ struct ConfirmSheet: View {
     let onPrimary: () -> Void
     let onSecondary: () -> Void
     let onClose: () -> Void
+    var circle: CGFloat = 97
 
     var body: some View {
         FittedSheet {
@@ -173,9 +174,9 @@ struct ConfirmSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(spacing: 0) {
                         SheetTopBar(onClose: onClose)
-                        Icon(name: icon, size: 48.5)
+                        Icon(name: icon, size: circle / 2)
                             .foregroundStyle(iconTint)
-                            .frame(width: 97, height: 97)
+                            .frame(width: circle, height: circle)
                             .background(iconBackground, in: Circle())
                     }
                     VStack(spacing: 4) {
@@ -197,22 +198,25 @@ struct ConfirmSheet: View {
 // MARK: - Toast
 
 struct ToastMessage: Equatable, Identifiable {
+    enum Style { case info, warning }
     let id = UUID()
     let text: String
+    var style: Style = .info
 }
 
 struct ToastView: View {
     let message: ToastMessage
 
     var body: some View {
+        let warning = message.style == .warning
         HStack(alignment: .top, spacing: 8) {
-            Icon(name: "icon-check-circle", size: 20)
+            Icon(name: warning ? "icon-circle-alert" : "icon-check-circle", size: 20)
             Text(message.text).textRole(.label).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .foregroundStyle(Palette.textLink)
+        .foregroundStyle(warning ? Palette.statusWarning : Palette.textLink)
         .padding(.leading, 12).padding(.trailing, 16).padding(.vertical, 16)
-        .background(Palette.bgDecor, in: RoundedRectangle(cornerRadius: Radius.md))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(Palette.borderGrabber, lineWidth: 1.5))
+        .background(warning ? Palette.statusWarningBg : Palette.bgDecor, in: RoundedRectangle(cornerRadius: Radius.md))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(warning ? Palette.statusWarningLine : Palette.borderGrabber, lineWidth: 1.5))
         .compositingGroup()
         .shadow(color: Color(hex: 0x19339E, opacity: 0.18), radius: 15, y: 10)
         .padding(.horizontal, 20)

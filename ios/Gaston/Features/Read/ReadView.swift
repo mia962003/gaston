@@ -71,8 +71,12 @@ private struct NewsFeed: View {
     let hiddenTopics: Set<Topic>
     let onFilter: () -> Void
 
+    @AppStorage(MutedWords.key) private var muted = ""
+
     private var visible: [Article] {
-        store.articles.filter { article in
+        let mutedWords = MutedWords.list(muted)
+        return store.articles.filter { article in
+            if MutedWords.hides(article.title + " " + article.standfirst + " " + article.body, muted: mutedWords) { return false }
             guard let topic = Topic(label: article.topic) else { return true }
             return !hiddenTopics.contains(topic)
         }
