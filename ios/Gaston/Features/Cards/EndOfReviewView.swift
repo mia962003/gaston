@@ -80,7 +80,7 @@ struct EndOfReviewView: View {
         let monday = cal.date(byAdding: .day, value: -weekday, to: today)!
         return VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
-                Image(systemName: "flame.fill").font(.system(size: 18)).foregroundStyle(Palette.statusWarning).frame(width: 36, height: 21)
+                Image("streak-croissant").resizable().scaledToFit().frame(width: 36, height: 21.47)
                 Text(n == 1 ? "1 day streak" : "\(n) day streak").font(.onest(.semibold, 16)).foregroundStyle(Palette.textPrimary)
             }
             HStack(spacing: 4) {
