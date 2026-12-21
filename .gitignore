@@ -7,3 +7,5 @@ backend/.wrangler/
 backend/wrangler.local.toml
 ios/build/
 ios/Gaston.xcodeproj/
+ios/tools/.bin/
+ios/tools/.team-id

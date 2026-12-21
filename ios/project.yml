@@ -12,7 +12,8 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"          # iPhone only at launch
     SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
     SUPPORTS_MACCATALYST: NO
-    CODE_SIGNING_ALLOWED: NO             # simulator builds in CI; signing comes with the Apple account
+    CODE_SIGN_STYLE: Automatic           # CI builds turn signing off on the command line
+    DEVELOPMENT_TEAM: ${GASTON_TEAM_ID}  # set by tools/Open in Xcode.command on Mia’s Mac
 targets:
   Gaston:
     type: application
@@ -22,7 +23,7 @@ targets:
     info:
       path: Gaston/Info.plist
       properties:
-        CFBundleDisplayName: Gaston
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)   # version shown in TestFlight
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)        # build number, set by the TestFlight workflow
         UILaunchScreen: {}
@@ -35,4 +36,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.miapellegrini.gaston
+        APP_DISPLAY_NAME: Gaston
+      configs:
+        # builds run from Xcode install next to the TestFlight app instead of replacing it
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.miapellegrini.gaston.dev
+          APP_DISPLAY_NAME: Gaston Dev
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
