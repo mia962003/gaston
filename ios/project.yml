@@ -37,9 +37,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.miapellegrini.gaston
         APP_DISPLAY_NAME: Gaston
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       configs:
         # builds run from Xcode install next to the TestFlight app instead of replacing it
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: com.miapellegrini.gaston.dev
           APP_DISPLAY_NAME: Gaston Dev
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
