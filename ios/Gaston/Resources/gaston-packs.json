@@ -7016,6 +7016,415 @@
   ]
  },
  {
+  "key": "work",
+  "name": "Work",
+  "description": "Words for the office and for finding a job.",
+  "icon": "pack-hardhat",
+  "color": "purple",
+  "into": null,
+  "words": [
+   {
+    "fr": "le travail",
+    "pos": "noun",
+    "gender": "m",
+    "en": "work",
+    "example": "Je finis le travail tard ce soir."
+   },
+   {
+    "fr": "le boulot",
+    "pos": "noun",
+    "gender": "m",
+    "en": "job (informal)",
+    "example": "J’ai trouvé un nouveau boulot."
+   },
+   {
+    "fr": "l'emploi",
+    "pos": "noun",
+    "gender": "m",
+    "en": "job",
+    "example": "Il cherche un emploi dans la restauration."
+   },
+   {
+    "fr": "le métier",
+    "pos": "noun",
+    "gender": "m",
+    "en": "trade, profession",
+    "example": "Quel métier tu fais ?"
+   },
+   {
+    "fr": "l'entreprise",
+    "pos": "noun",
+    "gender": "f",
+    "en": "company",
+    "example": "Elle a créé son entreprise à trente ans."
+   },
+   {
+    "fr": "la boîte",
+    "pos": "noun",
+    "gender": "f",
+    "en": "company (informal)",
+    "example": "Il travaille dans une petite boîte de communication."
+   },
+   {
+    "fr": "le bureau",
+    "pos": "noun",
+    "gender": "m",
+    "en": "office",
+    "example": "Je suis au bureau jusqu’à six heures."
+   },
+   {
+    "fr": "le patron",
+    "pos": "noun",
+    "gender": "m",
+    "en": "boss",
+    "example": "Mon patron m’a donné ma journée."
+   },
+   {
+    "fr": "le chef",
+    "pos": "noun",
+    "gender": "m",
+    "en": "manager",
+    "example": "Le chef de cuisine prépare le menu."
+   },
+   {
+    "fr": "le collègue",
+    "pos": "noun",
+    "gender": "m",
+    "en": "colleague",
+    "example": "Mes collègues m’ont offert un gâteau."
+   },
+   {
+    "fr": "l'équipe",
+    "pos": "noun",
+    "gender": "f",
+    "en": "team",
+    "example": "Notre équipe a gagné le projet."
+   },
+   {
+    "fr": "le salarié",
+    "pos": "noun",
+    "gender": "m",
+    "en": "employee",
+    "example": "L’entreprise compte cinquante salariés."
+   },
+   {
+    "fr": "le client",
+    "pos": "noun",
+    "gender": "m",
+    "en": "client",
+    "example": "Le client a toujours raison."
+   },
+   {
+    "fr": "le salaire",
+    "pos": "noun",
+    "gender": "m",
+    "en": "salary",
+    "example": "Il a demandé une augmentation de salaire."
+   },
+   {
+    "fr": "la paie",
+    "pos": "noun",
+    "gender": "f",
+    "en": "pay",
+    "example": "La paie arrive à la fin du mois."
+   },
+   {
+    "fr": "la prime",
+    "pos": "noun",
+    "gender": "f",
+    "en": "bonus",
+    "example": "On a reçu une prime à Noël."
+   },
+   {
+    "fr": "le contrat",
+    "pos": "noun",
+    "gender": "m",
+    "en": "contract",
+    "example": "J’ai signé mon contrat ce matin."
+   },
+   {
+    "fr": "le CDI",
+    "pos": "noun",
+    "gender": "m",
+    "en": "permanent contract",
+    "example": "Elle a enfin décroché un CDI."
+   },
+   {
+    "fr": "le CDD",
+    "pos": "noun",
+    "gender": "m",
+    "en": "fixed-term contract",
+    "example": "Il a un CDD de six mois."
+   },
+   {
+    "fr": "le stage",
+    "pos": "noun",
+    "gender": "m",
+    "en": "internship",
+    "example": "Je fais un stage dans une agence de pub."
+   },
+   {
+    "fr": "le stagiaire",
+    "pos": "noun",
+    "gender": "m",
+    "en": "intern",
+    "example": "Le stagiaire est arrivé lundi."
+   },
+   {
+    "fr": "le CV",
+    "pos": "noun",
+    "gender": "m",
+    "en": "CV",
+    "example": "Envoie ton CV avec une lettre de motivation."
+   },
+   {
+    "fr": "l'entretien",
+    "pos": "noun",
+    "gender": "m",
+    "en": "interview",
+    "example": "J’ai un entretien d’embauche demain."
+   },
+   {
+    "fr": "la candidature",
+    "pos": "noun",
+    "gender": "f",
+    "en": "application",
+    "example": "J’ai envoyé ma candidature la semaine dernière."
+   },
+   {
+    "fr": "la réunion",
+    "pos": "noun",
+    "gender": "f",
+    "en": "meeting",
+    "example": "La réunion a duré deux heures."
+   },
+   {
+    "fr": "le rendez-vous",
+    "pos": "noun",
+    "gender": "m",
+    "en": "appointment",
+    "example": "J’ai un rendez-vous avec un client à dix heures."
+   },
+   {
+    "fr": "le projet",
+    "pos": "noun",
+    "gender": "m",
+    "en": "project",
+    "example": "On lance un nouveau projet en janvier."
+   },
+   {
+    "fr": "la tâche",
+    "pos": "noun",
+    "gender": "f",
+    "en": "task",
+    "example": "Cette tâche me prend toute la journée."
+   },
+   {
+    "fr": "le dossier",
+    "pos": "noun",
+    "gender": "m",
+    "en": "file",
+    "example": "Tu peux m’envoyer le dossier ?"
+   },
+   {
+    "fr": "le rapport",
+    "pos": "noun",
+    "gender": "m",
+    "en": "report",
+    "example": "Je dois rendre mon rapport vendredi."
+   },
+   {
+    "fr": "le courriel",
+    "pos": "noun",
+    "gender": "m",
+    "en": "email",
+    "example": "J’ai reçu ton courriel, merci."
+   },
+   {
+    "fr": "la présentation",
+    "pos": "noun",
+    "gender": "f",
+    "en": "presentation",
+    "example": "Ma présentation est prête pour demain."
+   },
+   {
+    "fr": "le budget",
+    "pos": "noun",
+    "gender": "m",
+    "en": "budget",
+    "example": "On a dépassé le budget du projet."
+   },
+   {
+    "fr": "le chiffre d'affaires",
+    "pos": "noun",
+    "gender": "m",
+    "en": "turnover",
+    "example": "Le chiffre d’affaires a augmenté cette année."
+   },
+   {
+    "fr": "le bénéfice",
+    "pos": "noun",
+    "gender": "m",
+    "en": "profit",
+    "example": "L’entreprise a fait un gros bénéfice."
+   },
+   {
+    "fr": "la facture",
+    "pos": "noun",
+    "gender": "f",
+    "en": "invoice",
+    "example": "N’oublie pas de payer la facture d’électricité."
+   },
+   {
+    "fr": "le devis",
+    "pos": "noun",
+    "gender": "m",
+    "en": "quote",
+    "example": "Le plombier nous a envoyé un devis."
+   },
+   {
+    "fr": "la vente",
+    "pos": "noun",
+    "gender": "f",
+    "en": "sale",
+    "example": "Il travaille dans la vente depuis dix ans."
+   },
+   {
+    "fr": "le marché",
+    "pos": "noun",
+    "gender": "m",
+    "en": "market",
+    "example": "On veut s’ouvrir au marché brésilien."
+   },
+   {
+    "fr": "la concurrence",
+    "pos": "noun",
+    "gender": "f",
+    "en": "competition",
+    "example": "La concurrence est forte dans ce secteur."
+   },
+   {
+    "fr": "les congés",
+    "pos": "noun",
+    "gender": "m",
+    "en": "leave, holiday",
+    "example": "Je pose mes congés en août."
+   },
+   {
+    "fr": "les vacances",
+    "pos": "noun",
+    "gender": "f",
+    "en": "holidays",
+    "example": "On part en vacances dans deux semaines."
+   },
+   {
+    "fr": "la grève",
+    "pos": "noun",
+    "gender": "f",
+    "en": "strike",
+    "example": "Les trains ne roulent pas, c’est la grève."
+   },
+   {
+    "fr": "le chômage",
+    "pos": "noun",
+    "gender": "m",
+    "en": "unemployment",
+    "example": "Il est au chômage depuis trois mois."
+   },
+   {
+    "fr": "la retraite",
+    "pos": "noun",
+    "gender": "f",
+    "en": "retirement",
+    "example": "Mon père part à la retraite l’année prochaine."
+   },
+   {
+    "fr": "le télétravail",
+    "pos": "noun",
+    "gender": "m",
+    "en": "remote work",
+    "example": "Je fais du télétravail le vendredi."
+   },
+   {
+    "fr": "les horaires",
+    "pos": "noun",
+    "gender": "m",
+    "en": "working hours",
+    "example": "J’ai des horaires flexibles."
+   },
+   {
+    "fr": "l'heure supplémentaire",
+    "pos": "noun",
+    "gender": "f",
+    "en": "overtime",
+    "example": "J’ai fait trois heures supplémentaires cette semaine."
+   },
+   {
+    "fr": "la pause",
+    "pos": "noun",
+    "gender": "f",
+    "en": "break",
+    "example": "On fait une pause café ?"
+   },
+   {
+    "fr": "la promotion",
+    "pos": "noun",
+    "gender": "f",
+    "en": "promotion",
+    "example": "Elle a eu une promotion !"
+   },
+   {
+    "fr": "la démission",
+    "pos": "noun",
+    "gender": "f",
+    "en": "resignation",
+    "example": "Il a donné sa démission hier."
+   },
+   {
+    "fr": "le licenciement",
+    "pos": "noun",
+    "gender": "m",
+    "en": "dismissal",
+    "example": "Le licenciement a été une surprise."
+   },
+   {
+    "fr": "embaucher",
+    "pos": "verb",
+    "gender": null,
+    "en": "to hire",
+    "example": "Ils vont embaucher deux développeurs."
+   },
+   {
+    "fr": "démissionner",
+    "pos": "verb",
+    "gender": null,
+    "en": "to resign",
+    "example": "J’ai décidé de démissionner."
+   },
+   {
+    "fr": "licencier",
+    "pos": "verb",
+    "gender": null,
+    "en": "to lay off",
+    "example": "Ils ont licencié la moitié de l’équipe."
+   },
+   {
+    "fr": "négocier",
+    "pos": "verb",
+    "gender": null,
+    "en": "to negotiate",
+    "example": "J’ai réussi à négocier mon salaire."
+   },
+   {
+    "fr": "bosser",
+    "pos": "verb",
+    "gender": null,
+    "en": "to work (informal)",
+    "example": "Je bosse tout le week-end, c’est la folie."
+   }
+  ]
+ },
+ {
   "key": "family",
   "name": "Family",
   "description": "Close family, in-laws and the big moments.",
@@ -11539,415 +11948,6 @@
     "gender": "m",
     "en": "freelancer",
     "example": "Elle travaille comme indépendante depuis deux ans."
-   }
-  ]
- },
- {
-  "key": "work",
-  "name": "Work",
-  "description": "Words for the office and for finding a job.",
-  "icon": "pack-hardhat",
-  "color": "purple",
-  "into": null,
-  "words": [
-   {
-    "fr": "le travail",
-    "pos": "noun",
-    "gender": "m",
-    "en": "work",
-    "example": "Je finis le travail tard ce soir."
-   },
-   {
-    "fr": "le boulot",
-    "pos": "noun",
-    "gender": "m",
-    "en": "job (informal)",
-    "example": "J’ai trouvé un nouveau boulot."
-   },
-   {
-    "fr": "l'emploi",
-    "pos": "noun",
-    "gender": "m",
-    "en": "job",
-    "example": "Il cherche un emploi dans la restauration."
-   },
-   {
-    "fr": "le métier",
-    "pos": "noun",
-    "gender": "m",
-    "en": "trade, profession",
-    "example": "Quel métier tu fais ?"
-   },
-   {
-    "fr": "l'entreprise",
-    "pos": "noun",
-    "gender": "f",
-    "en": "company",
-    "example": "Elle a créé son entreprise à trente ans."
-   },
-   {
-    "fr": "la boîte",
-    "pos": "noun",
-    "gender": "f",
-    "en": "company (informal)",
-    "example": "Il travaille dans une petite boîte de communication."
-   },
-   {
-    "fr": "le bureau",
-    "pos": "noun",
-    "gender": "m",
-    "en": "office",
-    "example": "Je suis au bureau jusqu’à six heures."
-   },
-   {
-    "fr": "le patron",
-    "pos": "noun",
-    "gender": "m",
-    "en": "boss",
-    "example": "Mon patron m’a donné ma journée."
-   },
-   {
-    "fr": "le chef",
-    "pos": "noun",
-    "gender": "m",
-    "en": "manager",
-    "example": "Le chef de cuisine prépare le menu."
-   },
-   {
-    "fr": "le collègue",
-    "pos": "noun",
-    "gender": "m",
-    "en": "colleague",
-    "example": "Mes collègues m’ont offert un gâteau."
-   },
-   {
-    "fr": "l'équipe",
-    "pos": "noun",
-    "gender": "f",
-    "en": "team",
-    "example": "Notre équipe a gagné le projet."
-   },
-   {
-    "fr": "le salarié",
-    "pos": "noun",
-    "gender": "m",
-    "en": "employee",
-    "example": "L’entreprise compte cinquante salariés."
-   },
-   {
-    "fr": "le client",
-    "pos": "noun",
-    "gender": "m",
-    "en": "client",
-    "example": "Le client a toujours raison."
-   },
-   {
-    "fr": "le salaire",
-    "pos": "noun",
-    "gender": "m",
-    "en": "salary",
-    "example": "Il a demandé une augmentation de salaire."
-   },
-   {
-    "fr": "la paie",
-    "pos": "noun",
-    "gender": "f",
-    "en": "pay",
-    "example": "La paie arrive à la fin du mois."
-   },
-   {
-    "fr": "la prime",
-    "pos": "noun",
-    "gender": "f",
-    "en": "bonus",
-    "example": "On a reçu une prime à Noël."
-   },
-   {
-    "fr": "le contrat",
-    "pos": "noun",
-    "gender": "m",
-    "en": "contract",
-    "example": "J’ai signé mon contrat ce matin."
-   },
-   {
-    "fr": "le CDI",
-    "pos": "noun",
-    "gender": "m",
-    "en": "permanent contract",
-    "example": "Elle a enfin décroché un CDI."
-   },
-   {
-    "fr": "le CDD",
-    "pos": "noun",
-    "gender": "m",
-    "en": "fixed-term contract",
-    "example": "Il a un CDD de six mois."
-   },
-   {
-    "fr": "le stage",
-    "pos": "noun",
-    "gender": "m",
-    "en": "internship",
-    "example": "Je fais un stage dans une agence de pub."
-   },
-   {
-    "fr": "le stagiaire",
-    "pos": "noun",
-    "gender": "m",
-    "en": "intern",
-    "example": "Le stagiaire est arrivé lundi."
-   },
-   {
-    "fr": "le CV",
-    "pos": "noun",
-    "gender": "m",
-    "en": "CV",
-    "example": "Envoie ton CV avec une lettre de motivation."
-   },
-   {
-    "fr": "l'entretien",
-    "pos": "noun",
-    "gender": "m",
-    "en": "interview",
-    "example": "J’ai un entretien d’embauche demain."
-   },
-   {
-    "fr": "la candidature",
-    "pos": "noun",
-    "gender": "f",
-    "en": "application",
-    "example": "J’ai envoyé ma candidature la semaine dernière."
-   },
-   {
-    "fr": "la réunion",
-    "pos": "noun",
-    "gender": "f",
-    "en": "meeting",
-    "example": "La réunion a duré deux heures."
-   },
-   {
-    "fr": "le rendez-vous",
-    "pos": "noun",
-    "gender": "m",
-    "en": "appointment",
-    "example": "J’ai un rendez-vous avec un client à dix heures."
-   },
-   {
-    "fr": "le projet",
-    "pos": "noun",
-    "gender": "m",
-    "en": "project",
-    "example": "On lance un nouveau projet en janvier."
-   },
-   {
-    "fr": "la tâche",
-    "pos": "noun",
-    "gender": "f",
-    "en": "task",
-    "example": "Cette tâche me prend toute la journée."
-   },
-   {
-    "fr": "le dossier",
-    "pos": "noun",
-    "gender": "m",
-    "en": "file",
-    "example": "Tu peux m’envoyer le dossier ?"
-   },
-   {
-    "fr": "le rapport",
-    "pos": "noun",
-    "gender": "m",
-    "en": "report",
-    "example": "Je dois rendre mon rapport vendredi."
-   },
-   {
-    "fr": "le courriel",
-    "pos": "noun",
-    "gender": "m",
-    "en": "email",
-    "example": "J’ai reçu ton courriel, merci."
-   },
-   {
-    "fr": "la présentation",
-    "pos": "noun",
-    "gender": "f",
-    "en": "presentation",
-    "example": "Ma présentation est prête pour demain."
-   },
-   {
-    "fr": "le budget",
-    "pos": "noun",
-    "gender": "m",
-    "en": "budget",
-    "example": "On a dépassé le budget du projet."
-   },
-   {
-    "fr": "le chiffre d'affaires",
-    "pos": "noun",
-    "gender": "m",
-    "en": "turnover",
-    "example": "Le chiffre d’affaires a augmenté cette année."
-   },
-   {
-    "fr": "le bénéfice",
-    "pos": "noun",
-    "gender": "m",
-    "en": "profit",
-    "example": "L’entreprise a fait un gros bénéfice."
-   },
-   {
-    "fr": "la facture",
-    "pos": "noun",
-    "gender": "f",
-    "en": "invoice",
-    "example": "N’oublie pas de payer la facture d’électricité."
-   },
-   {
-    "fr": "le devis",
-    "pos": "noun",
-    "gender": "m",
-    "en": "quote",
-    "example": "Le plombier nous a envoyé un devis."
-   },
-   {
-    "fr": "la vente",
-    "pos": "noun",
-    "gender": "f",
-    "en": "sale",
-    "example": "Il travaille dans la vente depuis dix ans."
-   },
-   {
-    "fr": "le marché",
-    "pos": "noun",
-    "gender": "m",
-    "en": "market",
-    "example": "On veut s’ouvrir au marché brésilien."
-   },
-   {
-    "fr": "la concurrence",
-    "pos": "noun",
-    "gender": "f",
-    "en": "competition",
-    "example": "La concurrence est forte dans ce secteur."
-   },
-   {
-    "fr": "les congés",
-    "pos": "noun",
-    "gender": "m",
-    "en": "leave, holiday",
-    "example": "Je pose mes congés en août."
-   },
-   {
-    "fr": "les vacances",
-    "pos": "noun",
-    "gender": "f",
-    "en": "holidays",
-    "example": "On part en vacances dans deux semaines."
-   },
-   {
-    "fr": "la grève",
-    "pos": "noun",
-    "gender": "f",
-    "en": "strike",
-    "example": "Les trains ne roulent pas, c’est la grève."
-   },
-   {
-    "fr": "le chômage",
-    "pos": "noun",
-    "gender": "m",
-    "en": "unemployment",
-    "example": "Il est au chômage depuis trois mois."
-   },
-   {
-    "fr": "la retraite",
-    "pos": "noun",
-    "gender": "f",
-    "en": "retirement",
-    "example": "Mon père part à la retraite l’année prochaine."
-   },
-   {
-    "fr": "le télétravail",
-    "pos": "noun",
-    "gender": "m",
-    "en": "remote work",
-    "example": "Je fais du télétravail le vendredi."
-   },
-   {
-    "fr": "les horaires",
-    "pos": "noun",
-    "gender": "m",
-    "en": "working hours",
-    "example": "J’ai des horaires flexibles."
-   },
-   {
-    "fr": "l'heure supplémentaire",
-    "pos": "noun",
-    "gender": "f",
-    "en": "overtime",
-    "example": "J’ai fait trois heures supplémentaires cette semaine."
-   },
-   {
-    "fr": "la pause",
-    "pos": "noun",
-    "gender": "f",
-    "en": "break",
-    "example": "On fait une pause café ?"
-   },
-   {
-    "fr": "la promotion",
-    "pos": "noun",
-    "gender": "f",
-    "en": "promotion",
-    "example": "Elle a eu une promotion !"
-   },
-   {
-    "fr": "la démission",
-    "pos": "noun",
-    "gender": "f",
-    "en": "resignation",
-    "example": "Il a donné sa démission hier."
-   },
-   {
-    "fr": "le licenciement",
-    "pos": "noun",
-    "gender": "m",
-    "en": "dismissal",
-    "example": "Le licenciement a été une surprise."
-   },
-   {
-    "fr": "embaucher",
-    "pos": "verb",
-    "gender": null,
-    "en": "to hire",
-    "example": "Ils vont embaucher deux développeurs."
-   },
-   {
-    "fr": "démissionner",
-    "pos": "verb",
-    "gender": null,
-    "en": "to resign",
-    "example": "J’ai décidé de démissionner."
-   },
-   {
-    "fr": "licencier",
-    "pos": "verb",
-    "gender": null,
-    "en": "to lay off",
-    "example": "Ils ont licencié la moitié de l’équipe."
-   },
-   {
-    "fr": "négocier",
-    "pos": "verb",
-    "gender": null,
-    "en": "to negotiate",
-    "example": "J’ai réussi à négocier mon salaire."
-   },
-   {
-    "fr": "bosser",
-    "pos": "verb",
-    "gender": null,
-    "en": "to work (informal)",
-    "example": "Je bosse tout le week-end, c’est la folie."
    }
   ]
  }

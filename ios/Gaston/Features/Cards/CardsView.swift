@@ -127,7 +127,7 @@ struct CardsView: View {
             }
             .padding(32)
             .frame(maxWidth: .infinity)
-            .background(LinearGradient(colors: [Color(hex: 0xE2EAFF), Color(hex: 0xC4D4FF)], startPoint: .top, endPoint: .bottom),
+            .background(LinearGradient(colors: [Color(hex: 0xE2EAFF), Color(hex: 0xC4D4FF)], startPoint: UnitPoint(x: 0.36, y: -0.28), endPoint: UnitPoint(x: 0.64, y: 1.27)),
                         in: RoundedRectangle(cornerRadius: Radius.lg))
         } else {
             NothingToReviewCard(doneToday: (today?.reviewed ?? 0) > 0, hasPackWords: packs.contains { !$0.words.isEmpty })
