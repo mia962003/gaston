@@ -1,7 +1,7 @@
 {
- "finished_at": "2026-12-21T04:20:39.478758Z",
+ "finished_at": "2026-12-21T13:14:36.402231Z",
  "ok": true,
- "commit": "7bbd261ace12cb47abc5c623c0e4cea1131f8ff3",
+ "commit": "d95f76911289ab9e3a6c55c0da86854f1ca4fdf5",
  "errors": [],
  "log_tail": [
   "screenshot: review-type-active",
@@ -40,7 +40,7 @@
   "words-new-filled 10.9% pixels differ",
   "words-new-matching 5.6% pixels differ",
   "words-new 6.0% pixels differ",
-  "words-search 9.0% pixels differ",
+  "words-search 9.3% pixels differ",
   "words-select 7.0% pixels differ",
   "words-word 11.6% pixels differ",
   "words 13.9% pixels differ"
