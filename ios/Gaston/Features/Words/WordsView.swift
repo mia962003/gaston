@@ -217,6 +217,10 @@ struct WordsView: View {
         switch screen {
         case "words-search": model.query = "louche"
         case "words-empty-search": model.query = "ahdbvzedj"
+        case "words-search-short": model.query = "man"
+        case "words-search-typo": model.query = "mnager"
+        case "words-search-english": model.query = "eat"
+        case "words-search-long": model.query = "anticonstitutionnellement"
         case "words-word": model.openWord = byTerm("bref")
         case "words-delete": model.confirmDelete = byTerm("bref").map { [$0] } ?? []
         case "words-select":
@@ -326,19 +330,36 @@ struct SearchResults: View {
     let onAdd: (DictEntry) -> Void
     let onEdit: (DictEntry) -> Void
 
+    /// The user's own words: the exact word, then words starting with it, then English meanings,
+    /// then a one-letter typo (from 4 letters). At most 5, so the dictionary keeps room.
     static func saved(_ query: String, in words: [SavedWord]) -> [SavedWord] {
         let q = WordGrammar.stripArticle(query)
         guard !q.isEmpty else { return [] }
-        return words.filter { $0.matchKey.hasPrefix(q) || WordGrammar.fold($0.translation).contains(q) }
+        let qb = Array(q.utf8)
+        func score(_ w: SavedWord) -> Int? {
+            if w.matchKey == q { return 0 }
+            if w.matchKey.hasPrefix(q) { return 1 }
+            if WordGrammar.fold(w.translation).contains(q) { return 2 }
+            if qb.count >= 4 {
+                let key = Array(w.matchKey.utf8)
+                let edits = min(GastonDictionary.editDistance(qb, key, max: 1),
+                                key.count > qb.count ? GastonDictionary.editDistance(qb, Array(key.prefix(qb.count)), max: 1) : 2)
+                if edits == 1 { return 3 }
+            }
+            return nil
+        }
+        let found = words.compactMap { w in score(w).map { (w, $0) } }
+        return Array(found.sorted { ($0.1, $0.0.matchKey.count) < ($1.1, $1.0.matchKey.count) }.map(\.0).prefix(5))
     }
 
-    @MainActor static func dictionary(_ query: String, excluding saved: [SavedWord]) -> [DictEntry] {
+    /// Gaston's dictionary, minus words already saved, so the whole list stays at about 10.
+    @MainActor static func dictionary(_ query: String, excluding saved: [SavedWord], shown: Int = 0) -> [DictEntry] {
         let savedIds = Set(saved.compactMap(\.dictionaryId))
         let savedKeys = Set(saved.map { "\($0.matchKey)|\($0.pos ?? "")" })
-        let results = GastonDictionary.shared.search(query, limit: 12).filter { e in
+        let results = GastonDictionary.shared.search(query, limit: 16).filter { e in
             !savedIds.contains(e.id) && !savedKeys.contains("\(WordGrammar.stripArticle(e.display))|\(e.pos)")
         }
-        return Array(results.prefix(6))
+        return Array(results.prefix(10 - min(shown, 5)))
     }
 
     @MainActor static func isEmpty(query: String, words: [SavedWord]) -> Bool {
@@ -347,7 +368,7 @@ struct SearchResults: View {
 
     var body: some View {
         let mine = Self.saved(query, in: words)
-        let fromDict = query.isEmpty ? [] : Self.dictionary(query, excluding: words)
+        let fromDict = query.isEmpty ? [] : Self.dictionary(query, excluding: words, shown: mine.count)
         if !query.isEmpty && mine.isEmpty && fromDict.isEmpty {
             EmptyState(icon: "icon-search-x", title: "No words found", message: "Try adjusting your search, \nor add this word manually.")
                 .padding(.horizontal, 12)

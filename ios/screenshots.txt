@@ -5,6 +5,10 @@ words
 words-empty
 words-search
 words-empty-search
+words-search-short
+words-search-typo
+words-search-english
+words-search-long
 words-word
 words-delete
 words-select

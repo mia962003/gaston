@@ -178,7 +178,7 @@ struct WordEditorView: View {
             Button { focus = .translation(0) } label: {
                 HStack(spacing: 6) {
                     Icon(name: "icon-plus", size: 20)
-                    Text("Add “\(draft.term.trimmingCharacters(in: .whitespaces))” myself").textRole(.wordTerm)
+                    CTATitle(title: "Add “\(draft.term.trimmingCharacters(in: .whitespaces))” myself").textRole(.wordTerm)
                 }
                 .foregroundStyle(Palette.textLink)
                 .padding(.vertical, 8)

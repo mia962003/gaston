@@ -114,8 +114,9 @@ struct OutlinePillButton: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 if let icon { Icon(name: icon) }
-                Text(title).textRole(.buttonBold)
+                CTATitle(title: title).textRole(.buttonBold)
             }
+            .padding(.horizontal, 16)
             .foregroundStyle(Palette.textLink)
             .frame(maxWidth: .infinity)
             .frame(height: 52)

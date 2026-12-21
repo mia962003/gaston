@@ -109,15 +109,132 @@ final class GastonDictionary {
         }
     }
 
-    /// Prefix search on headwords, exact matches first, then the most frequent words.
-    func search(_ query: String, limit: Int = 8) -> [DictEntry] {
+    /// Search as you type, at most `limit` results, likeliest first:
+    /// - words starting with what was typed, most common first;
+    /// - the exact word: a small lift for 1–3 letters (still placed by how common it is), first once 5+ letters are typed;
+    ///   always in the list, at the end if nothing else puts it there;
+    /// - a full inflected form ("mange" → manger);
+    /// - typos from 4 letters: 1 for 4 letters, 2 from 5 (same first letter), common words only,
+    ///   ranked after real matches when there are a few of those;
+    /// - English meanings from 3 letters ("eat" → manger), behind French matches.
+    func search(_ query: String, limit: Int = 10) -> [DictEntry] {
         let q = WordGrammar.stripArticle(query)
         guard !q.isEmpty, db != nil else { return [] }
-        let sql = """
-        SELECT id FROM entries WHERE fold >= ?1 AND fold < ?1 || '\u{FFFF}'
-        ORDER BY fold = ?1 DESC, rank IS NULL, rank, length(fold) LIMIT ?2
-        """
-        return ids(sql, [q, limit]).compactMap(entry)
+        let n = q.count
+        var best: [Int: (cost: Double, exact: Bool)] = [:]
+        func add(_ id: Int, _ cost: Double, exact: Bool = false) {
+            if let b = best[id], b.cost <= cost { return }
+            best[id] = (cost, exact)
+        }
+        func freq(_ rank: Int?, _ fold: String) -> Double { log(Double(rank ?? (80_000 + fold.count * 1_000))) }
+        let exactLift = n <= 3 ? 0.6 : n == 4 ? 1.6 : 3.0
+
+        for (id, rank, fold) in rows("""
+            SELECT id, rank, fold FROM entries WHERE fold >= ?1 AND fold < ?1 || '\u{FFFF}'
+            ORDER BY rank IS NULL, rank, length(fold) LIMIT 400
+            """, [q]) {
+            add(id, freq(rank, fold) - (fold == q ? exactLift : 0), exact: fold == q)
+        }
+        if n >= 3 {
+            for (id, rank, fold) in rows("SELECT e.id, e.rank, e.fold FROM forms f JOIN entries e ON e.id = f.entry_id WHERE f.fold = ?1 LIMIT 6", [q]) {
+                add(id, freq(rank, fold) - exactLift + 0.3)
+            }
+        }
+        let realMatches = best.count
+        if n >= 4 {
+            let maxEdits = n == 4 ? 1 : 2
+            let qb = Array(q.utf8)
+            for w in commonWords {
+                if w.bytes.count < n - maxEdits || w.fold.hasPrefix(q) { continue }
+                let whole = Self.editDistance(qb, w.bytes, max: maxEdits)
+                let start = w.bytes.count > qb.count ? Self.editDistance(qb, Array(w.bytes.prefix(qb.count)), max: maxEdits) : maxEdits + 1
+                let edits = min(whole, start)
+                guard edits >= 1, edits <= maxEdits else { continue }
+                if edits == 2 && w.bytes.first != qb.first { continue }
+                var cost = log(Double(w.rank)) + 3 * Double(edits) + 0.4 * Double(abs(w.bytes.count - qb.count))
+                if whole == edits { cost -= 1 }
+                if realMatches >= 3 { cost += 4 }
+                add(w.id, cost)
+            }
+        }
+        if n >= 3 {
+            for (id, rank, gloss) in rows("""
+                SELECT e.id, e.rank, s.gloss FROM senses s JOIN entries e ON e.id = s.entry_id
+                WHERE s.idx < 2 AND e.rank IS NOT NULL
+                  AND (s.gloss LIKE ?1 || '%' OR s.gloss LIKE 'to ' || ?1 || '%' OR s.gloss LIKE '%, ' || ?1 || '%' OR s.gloss LIKE '%, to ' || ?1 || '%')
+                LIMIT 200
+                """, [q]) where Self.glossNames(gloss, q) {
+                add(id, freq(rank, "") + 2.5)
+            }
+        }
+
+        let ordered = best.sorted { $0.value.cost < $1.value.cost }
+        var out: [DictEntry] = []
+        var seen = Set<String>()
+        for (id, _) in ordered where out.count < limit {
+            guard let e = entry(id) else { continue }
+            if seen.insert(WordGrammar.fold(e.display) + "|" + e.pos).inserted { out.append(e) }
+        }
+        // The exact word is always offered, even when rare.
+        if !out.contains(where: { WordGrammar.fold($0.word) == q }),
+           let id = ordered.first(where: { $0.value.exact })?.key, let e = entry(id) {
+            if out.count >= limit { out.removeLast() }
+            out.append(e)
+        }
+        return out
+    }
+
+    /// Common (ranked) headwords, loaded once, for typo matching.
+    private struct CommonWord { let id: Int; let fold: String; let bytes: [UInt8]; let rank: Int }
+    private lazy var commonWords: [CommonWord] = rows("SELECT id, rank, fold FROM entries WHERE rank IS NOT NULL", [])
+        .map { CommonWord(id: $0.0, fold: $0.2, bytes: Array($0.2.utf8), rank: $0.1 ?? 80_000) }
+
+    /// True when one meaning in the gloss is `q` ("to eat, to dine" names "eat").
+    private static func glossNames(_ gloss: String, _ q: String) -> Bool {
+        gloss.lowercased().split(whereSeparator: { $0 == "," || $0 == ";" }).contains { part in
+            var p = part.trimmingCharacters(in: .whitespaces)
+            if p.hasPrefix("to ") { p = String(p.dropFirst(3)) }
+            guard p.hasPrefix(q) else { return false }
+            let rest = p.dropFirst(q.count)
+            return rest.isEmpty || rest.first == " " || rest.first == "("
+        }
+    }
+
+    /// Damerau–Levenshtein (adjacent swaps count as one edit), giving up past `max`.
+    nonisolated static func editDistance(_ a: [UInt8], _ b: [UInt8], max: Int) -> Int {
+        if abs(a.count - b.count) > max { return max + 1 }
+        if a.isEmpty || b.isEmpty { return Swift.max(a.count, b.count) }
+        var prev2 = [Int](repeating: 0, count: b.count + 1)
+        var prev = Array(0...b.count)
+        var cur = [Int](repeating: 0, count: b.count + 1)
+        for i in 1...a.count {
+            cur[0] = i
+            var rowBest = i
+            for j in 1...b.count {
+                var v = Swift.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] { v = Swift.min(v, prev2[j - 2] + 1) }
+                cur[j] = v
+                rowBest = Swift.min(rowBest, v)
+            }
+            if rowBest > max { return max + 1 }
+            (prev2, prev, cur) = (prev, cur, prev2)
+        }
+        return prev[b.count]
+    }
+
+    /// Rows of (id, rank or nil, text) for the search queries.
+    private func rows(_ sql: String, _ args: [String]) -> [(Int, Int?, String)] {
+        guard let db else { return [] }
+        var stmt: OpaquePointer?
+        defer { sqlite3_finalize(stmt) }
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+        for (i, a) in args.enumerated() { sqlite3_bind_text(stmt, Int32(i + 1), a, -1, SQLITE_TRANSIENT) }
+        var out: [(Int, Int?, String)] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            let rank = sqlite3_column_type(stmt, 1) == SQLITE_NULL ? nil : Int(sqlite3_column_int64(stmt, 1))
+            out.append((Int(sqlite3_column_int64(stmt, 0)), rank, text(stmt, 2) ?? ""))
+        }
+        return out
     }
 
     struct Match: Sendable {

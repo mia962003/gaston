@@ -35,7 +35,7 @@ struct PillButton: View {
         Button(action: action) {
             HStack(spacing: 10) {
                 if let icon { Icon(name: icon) }
-                Text(title).textRole(.buttonBold).lineLimit(1)
+                CTATitle(title: title).textRole(.buttonBold)
             }
             .foregroundStyle(style.foreground)
             .padding(.horizontal, 16)
@@ -49,6 +49,25 @@ struct PillButton: View {
         }
         .buttonStyle(.plain)
         .disabled(style == .disabled)
+    }
+}
+
+/// A button title on one line, never two. A quoted part (“…”) is the part that shortens,
+/// so "Add “anticonstitutionnellement” myself" becomes "Add “anticonstitu…” myself".
+struct CTATitle: View {
+    let title: String
+
+    var body: some View {
+        if let open = title.firstIndex(of: "“"), let close = title[open...].firstIndex(of: "”") {
+            let start = title.index(after: open)
+            HStack(spacing: 0) {
+                Text(title[...open]).fixedSize()
+                Text(title[start..<close]).lineLimit(1).truncationMode(.tail)
+                Text(title[close...]).fixedSize()
+            }
+        } else {
+            Text(title).lineLimit(1).truncationMode(.tail)
+        }
     }
 }
 
