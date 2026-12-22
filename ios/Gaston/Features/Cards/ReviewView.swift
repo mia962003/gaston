@@ -37,6 +37,7 @@ struct ReviewView: View {
     @State private var confirmDelete: SavedWord?
     @State private var editor: WordEditorRoute?
     @State private var finished: EndOfReviewView.Summary?
+    @State private var showTip = !Tips.seen(Tips.firstReview)
     @FocusState private var answerFocused: Bool
 
     private var word: SavedWord? { queue.indices.contains(index) ? queue[index] : nil }
@@ -87,6 +88,7 @@ struct ReviewView: View {
                     .id(index)
                     .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
                 below(word)
+                if showTip && !write { ReviewTip(flipped: side == .back) }
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
@@ -386,6 +388,7 @@ struct ReviewView: View {
 
     private func rate(_ g: Rating) {
         guard !busy, let w = word, let card = next[g] else { return }
+        if showTip { Tips.markSeen(Tips.firstReview); withAnimation { showTip = false } }
         counts[g, default: 0] += 1
         Review.rate(w, card, context: context)
         // cards due again within the hour come back at the end of this session
@@ -429,7 +432,7 @@ struct ReviewView: View {
     private func applyScreenshotState() {
         guard let screen = ScreenshotMode.screen, screen.hasPrefix("review") else { return }
         switch screen {
-        case "review-flip-back", "review-register": side = .back
+        case "review-flip-back", "review-register", "review-tip-back": side = .back
         case "review-type-front": write = true; answerFocused = false
         case "review-type-active": write = true; typed = "bakery"
         case "review-english": write = true; reverse = true

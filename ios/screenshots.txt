@@ -112,3 +112,7 @@ profile-plus-billing
 profile-account-signedin
 profile-account-signout-signedin
 profile-account-delete-signedin
+cards-tips
+cards-tips-2
+review-tip
+review-tip-back

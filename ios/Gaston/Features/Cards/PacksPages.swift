@@ -62,15 +62,20 @@ struct MyPacksView: View {
 /// Gaston's ready-made packs: the essentials, then by topic.
 struct GastonPacksView: View {
     @Environment(CardsModel.self) private var model
+    @Environment(AppChrome.self) private var chrome
     @Environment(\.dismiss) private var dismiss
     @Query private var packs: [Pack]
+    private var free: Bool { !Plus.shared.isPlus }
 
     var body: some View {
         let added = GastonPack.added
         let grid = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                PageHeader(title: "Gaston packs") { dismiss() }
+                VStack(spacing: 16) {
+                    PageHeader(title: "Gaston packs") { dismiss() }
+                    if free { GastonSays(text: "My packs come with Gaston Plus. Try it out.") }
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Essentials").font(.onest(.bold, 16)).foregroundStyle(Palette.textPrimary)
                     LazyVGrid(columns: grid, spacing: 12) {
@@ -88,9 +93,21 @@ struct GastonPacksView: View {
                     }
                 }
             }
-            .padding(.horizontal, 20).padding(.top, Layout.pageTop).padding(.bottom, 40)
+            .padding(.horizontal, 20).padding(.top, Layout.pageTop).padding(.bottom, free ? 200 : 40)
         }
         .scrollIndicators(.hidden)
+        .overlay(alignment: .bottom) {
+            if free {
+                VStack(spacing: 16) {
+                    PillButton(title: "Try Gaston Plus free for 7 days") { chrome.showPaywall(.packs) }
+                    Text("Plans from \(PlusPrices().yearlyMonthly.replacingOccurrences(of: "/mo", with: "/month")).\nCancel anytime.")
+                        .font(.onest(.semibold, 16)).foregroundStyle(Palette.textTertiary).multilineTextAlignment(.center)
+                }
+                .padding(.horizontal, 20).padding(.top, 48).padding(.bottom, 24)
+                .background(LinearGradient(colors: [Palette.bgApp.opacity(0), Palette.bgApp, Palette.bgApp],
+                                           startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+            }
+        }
         .background(DecorBackground())
         .toolbar(.hidden, for: .navigationBar)
         .id(packs.count) // refresh "In your packs" after adding

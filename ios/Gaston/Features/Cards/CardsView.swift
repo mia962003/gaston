@@ -42,24 +42,44 @@ struct CardsView: View {
     @Query private var words: [SavedWord]
     @Query private var days: [DayLog]
     @State private var model = CardsModel()
+    @State private var guideStep = ScreenshotMode.screen == "cards-tips-2" ? 1 : 0
+    @State private var showGuide = !Tips.seen(Tips.cardsGuide)
 
     private var today: DayLog? { days.first { $0.date == DayLog.key() } }
 
     var body: some View {
         @Bindable var model = model
         NavigationStack(path: $model.path) {
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 32) {
-                    header
-                    hero
+                    header.id("top")
+                    hero.tipTarget("review")
                     myPacks
-                    gastonPacks
+                    gastonPacks.tipTarget("packs").id("packs")
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, Layout.pageTop)
                 .padding(.bottom, 108)
             }
             .scrollIndicators(.hidden)
+            .scrollDisabled(showGuide && chrome.tab == .cards)
+            .overlayPreferenceValue(TipTargets.self) { anchors in
+                if showGuide && chrome.tab == .cards && model.path.isEmpty {
+                    GuideOverlay(steps: Self.guide.filter { anchors[$0.target] != nil }, anchors: anchors, index: $guideStep,
+                                 onStep: { step in
+                                     chrome.hideTabBar = true
+                                     withAnimation { proxy.scrollTo(step.target == "packs" ? "packs" : "top", anchor: step.target == "packs" ? .center : .top) }
+                                 },
+                                 onFinish: {
+                                     Tips.markSeen(Tips.cardsGuide)
+                                     withAnimation { showGuide = false }
+                                     chrome.hideTabBar = false
+                                     withAnimation { proxy.scrollTo("top", anchor: .top) }
+                                 })
+                }
+            }
+            }
             .background(DecorBackground())
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: CardsRoute.self) { route in
@@ -83,6 +103,13 @@ struct CardsView: View {
         .onAppear(perform: applyScreenshotState)
         .environment(model) // outermost, so the sheets and pages above can read it
     }
+
+    static let guide = [
+        GuideStep(target: "review", title: "Today’s review",
+                  text: "Review these cards once a day to remember your words. It only takes a few minutes."),
+        GuideStep(target: "packs", title: "Gaston’s packs",
+                  text: "These are collections of words already sorted into topics for you. Add a pack and the words inside it will join your review sessions."),
+    ]
 
     // MARK: Header
 

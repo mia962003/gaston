@@ -32,6 +32,8 @@ struct GastonApp: App {
 struct RootView: View {
     @State private var chrome = AppChrome(tab: RootView.startTab)
     @AppStorage("onboarded") private var onboarded = false
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.modelContext) private var context
     private var showOnboarding: Bool {
         if let s = ScreenshotMode.screen { return s.hasPrefix("onboarding") }
         return !onboarded
@@ -82,6 +84,10 @@ struct RootView: View {
         }
         .environment(chrome)
         .task { Plus.shared.start() }
+        // the backup goes up whenever the app is put away
+        .onChange(of: phase) { _, p in
+            if p == .background { Task { await Account.shared.backUp(context: context) } }
+        }
     }
 
     private var app: some View {

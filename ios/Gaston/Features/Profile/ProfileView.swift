@@ -60,6 +60,11 @@ struct ProfileView: View {
                     SettingsSection(title: "Help") {
                         SettingsLinkRow(icon: "icon-help-circle", title: "Help & feedback") { model.path.append(.help) }
                         ListDivider()
+                        SettingsLinkRow(icon: "icon-idea-18", title: "Show tips again") {
+                            Tips.reset()
+                            model.say("Tips will show again the next time you open each section.")
+                        }
+                        ListDivider()
                         SettingsLinkRow(icon: "icon-download", title: "Back up & restore") { model.path.append(.backup) }
                     }
                     footer

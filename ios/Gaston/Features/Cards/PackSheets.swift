@@ -8,6 +8,7 @@ extension View {
 
 private struct CardsSheetsModifier: ViewModifier {
     @Environment(CardsModel.self) private var model
+    @Environment(AppChrome.self) private var chrome
     @Environment(\.modelContext) private var context
     @Query(sort: \Pack.order) private var packs: [Pack]
     @Query private var words: [SavedWord]
@@ -17,7 +18,14 @@ private struct CardsSheetsModifier: ViewModifier {
         content.sheet(item: $model.sheet) { sheet in
             switch sheet {
             case .preview(let gp):
-                PackPreviewSheet(pack: gp, added: GastonPack.added.contains(gp.key)) { startAdding(gp) } onRemove: {
+                PackPreviewSheet(pack: gp, added: GastonPack.added.contains(gp.key)) {
+                    if Plus.shared.isPlus { startAdding(gp); return }
+                    model.sheet = nil
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))   // let the sheet go first
+                        chrome.showPaywall(.packs) { model.sheet = .preview(gp) }
+                    }
+                } onRemove: {
                     model.sheet = .remove(gp)
                 }
             case .slowDown(let gp, let newCount):
@@ -124,6 +132,13 @@ struct PackPreviewSheet: View {
                 }
                 if added {
                     PillButton(title: "In your packs", icon: "icon-check", style: .outline, action: onRemove)
+                } else if !Plus.shared.isPlus {
+                    // Gaston's packs come with Gaston Plus
+                    VStack(spacing: 16) {
+                        PillButton(title: "Try Gaston Plus free for 7 days", action: onAdd)
+                        Button("Maybe later") { dismiss() }
+                            .font(.onest(.semibold, 16)).foregroundStyle(Palette.textSecondary).buttonStyle(.plain)
+                    }
                 } else {
                     PillButton(title: "Add this pack", icon: "icon-plus", action: onAdd)
                 }
