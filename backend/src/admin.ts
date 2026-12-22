@@ -1,3 +1,4 @@
+import { handleAccountsAdmin } from "./admin-posts";
 // Review page for news drafts: /admin
 // Password-protected (Worker secret ADMIN_PASSWORD). The login sets a signed cookie for 180 days.
 
@@ -52,7 +53,7 @@ async function isAuthed(request: Request, env: Env): Promise<boolean> {
   return Boolean(value) && value === (await sign(env.ADMIN_PASSWORD));
 }
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 const paragraphs = (body: string) =>
@@ -61,7 +62,7 @@ const paragraphs = (body: string) =>
     .map((p) => `<p>${esc(p.trim()).replaceAll("\n", "<br>")}</p>`)
     .join("");
 
-function page(title: string, content: string, login = false): Response {
+export function page(title: string, content: string, login = false): Response {
   const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -625,7 +626,7 @@ async function reviewPage(env: Env, params: URLSearchParams): Promise<Response> 
       : await env.DB.prepare(`SELECT * FROM articles WHERE date = ? ORDER BY position ASC`).bind(day).all<Row>();
   await fillCandidates(env, results);
 
-  let html = "";
+  let html = `<p class="sub"><a href="/admin/accounts">Bluesky accounts and reported posts →</a></p>`;
   for (const d of days) {
     const rows = results.filter((r) => r.date === d.date);
     if (!rows.length) continue;
@@ -706,6 +707,11 @@ export async function handleAdmin(request: Request, env: Env, path: string): Pro
       .bind(String(form.get("title") ?? "").trim(), String(form.get("standfirst") ?? "").trim(), body, body.split(/\s+/).filter(Boolean).length, edit[1])
       .run();
     return new Response(null, { status: 303, headers: { location: `/admin?day=${edit[1].slice(0, 10)}#${edit[1]}` } });
+  }
+
+  if (path.startsWith("/admin/accounts") || path.startsWith("/admin/post-reports")) {
+    const res = await handleAccountsAdmin(request, env, path);
+    if (res) return res;
   }
 
   return new Response("not found", { status: 404 });
