@@ -508,7 +508,6 @@ struct PostsFiltersSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 32) {
                     VStack(alignment: .leading, spacing: 16) {
-                        Capsule().fill(Palette.borderGrabber).frame(width: 50, height: 4).frame(maxWidth: .infinity).padding(.top, -12)
                         SheetTopBar { dismiss() }
                         HStack(alignment: .lastTextBaseline) {
                             Text("Filter posts").textRole(.sheetTitle).foregroundStyle(Palette.textPrimary)
