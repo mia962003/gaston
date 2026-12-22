@@ -38,7 +38,7 @@ struct WordEditorView: View {
 
     var body: some View { page.paywallHost() }
 
-    private var page: some View {
+    @ViewBuilder private var page: some View {
         VStack(spacing: 24) {
             topBar
             ScrollView {

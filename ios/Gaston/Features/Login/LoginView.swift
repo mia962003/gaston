@@ -105,13 +105,14 @@ struct LoginView: View {
     }
 
     private var legal: some View {
-        (Text("New here? Signing in creates your account.\nBy continuing, you accept the ")
-         + Text("[Terms of use](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)").bold()
-         + Text(" and ")
-         + Text("[Privacy policy](\(Links.privacy.absoluteString))").bold()
-         + Text("."))
+        Text(Self.legalText)
             .font(.onest(.medium, 12)).foregroundStyle(Palette.textSecondary).tint(Palette.textSecondary)
             .multilineTextAlignment(.center)
+    }
+
+    private static var legalText: AttributedString {
+        let md = "New here? Signing in creates your account.\nBy continuing, you accept the **[Terms of use](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)** and **[Privacy policy](\(Links.privacy.absoluteString))**."
+        return (try? AttributedString(markdown: md, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(md)
     }
 
     // MARK: Email and code
@@ -345,7 +346,8 @@ struct SignInButton: View {
 /// Sign in with Apple, as an async call. Returns nil when the user cancels.
 @MainActor
 enum AppleSignIn {
-    private final class Delegate: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
+    @MainActor
+    private final class Delegate: NSObject, @preconcurrency ASAuthorizationControllerDelegate, @preconcurrency ASAuthorizationControllerPresentationContextProviding {
         var continuation: CheckedContinuation<String?, Never>?
         func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
             let token = (authorization.credential as? ASAuthorizationAppleIDCredential)?.identityToken.flatMap { String(data: $0, encoding: .utf8) }

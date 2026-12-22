@@ -29,7 +29,7 @@ struct WordLookupSheet: View {
 
     var body: some View { page.paywallHost() }
 
-    private var page: some View {
+    @ViewBuilder private var page: some View {
         Group {
             if let match {
                 found(match.entry)
