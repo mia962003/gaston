@@ -12,6 +12,7 @@ struct WordLookupSheet: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppChrome.self) private var chrome
     @Query private var words: [SavedWord]
     @Query(sort: \Pack.order) private var packs: [Pack]
 
@@ -26,7 +27,9 @@ struct WordLookupSheet: View {
     @State private var showPacks = false
     @State private var showFeedback = false
 
-    var body: some View {
+    var body: some View { page.paywallHost() }
+
+    private var page: some View {
         Group {
             if let match {
                 found(match.entry)
@@ -316,9 +319,11 @@ struct WordLookupSheet: View {
         draft.meanings = [Meaning(translation: shortGloss(sense?.gloss ?? entry.shortMeaning),
                                   example: sense?.example ?? (lookup.sentence.isEmpty ? nil : lookup.sentence),
                                   register: register)]
-        let toast = WordsModel.store(draft, editing: nil, packs: packs, context: context)
-        dismiss()
-        onAdded(toast)
+        chrome.saveNewWord(draft.term, context: context) {
+            let toast = WordsModel.store(draft, editing: nil, packs: packs, context: context)
+            dismiss()
+            onAdded(toast)
+        }
     }
 
     private func shortGloss(_ g: String) -> String {

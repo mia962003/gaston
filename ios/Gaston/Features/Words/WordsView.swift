@@ -42,8 +42,11 @@ struct WordsView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $model.editor) { route in
                 WordEditorView(route: route, words: words, packs: packs) { draft in
-                    model.save(draft, editing: route.editing, packs: packs, context: context)
-                    model.editor = nil
+                    let save = {
+                        model.save(draft, editing: route.editing, packs: packs, context: context)
+                        model.editor = nil
+                    }
+                    if route.editing == nil { chrome.saveNewWord(draft.term, context: context, save: save) } else { save() }
                 }
             }
         }

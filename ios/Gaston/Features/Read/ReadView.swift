@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 enum ReadSection: Hashable { case posts, news }
 
@@ -16,6 +17,7 @@ struct ReadView: View {
     @State private var toast: ToastMessage?
     @State private var settings = ProfileModel()
     @Environment(AppChrome.self) private var chrome
+    @Query private var words: [SavedWord]
     @State private var showFilters = ScreenshotMode.screen == "filters"
     @AppStorage("news.hiddenTopics") private var hiddenTopicsRaw = ScreenshotMode.screen == "filters" ? "Tech,Sport,Offbeat" : ""
 
@@ -81,6 +83,7 @@ struct ReadView: View {
         .environment(settings)
         .onChange(of: path.count) { chrome.hideTabBar = path.count > 0 }
         .onAppear(perform: applyPostsScreenshot)
+        .onAppear { KnownWords.update(studied: words) }
     }
 
     private func refreshSection() async {
@@ -255,7 +258,7 @@ struct NewsCard: View {
                     .foregroundStyle(Palette.textTertiary)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
-                if let known = article.knownPercent {
+                if let known = article.known {
                     Tag(text: "\(known)% known", style: .known)
                 }
             }

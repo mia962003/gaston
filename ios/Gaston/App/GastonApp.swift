@@ -84,7 +84,17 @@ struct RootView: View {
             }
         }
         .animation(.spring(duration: 0.35), value: chrome.hideTabBar)
+        .paywallHost()
         .environment(chrome)
+        .task { Plus.shared.start() }
+        .onAppear {
+            switch ScreenshotMode.screen {
+            case "paywall-onboarding": chrome.showPaywall(.onboarding)
+            case "paywall-word": chrome.showPaywall(.wordLimit("la flemme"))
+            case "paywall-packs": chrome.showPaywall(.packs)
+            default: break
+            }
+        }
         .ignoresSafeArea(.keyboard)
     }
 }

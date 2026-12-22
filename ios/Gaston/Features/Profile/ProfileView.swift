@@ -36,8 +36,9 @@ struct ProfileView: View {
                         signInBanner
                     }
                     SettingsSection(title: "Account") {
-                        SettingsLinkRow(icon: "icon-sparkle-18", title: "Gaston Plus", value: "Get 7 days free") {
-                            model.say("Gaston Plus arrives in a coming update.")
+                        SettingsLinkRow(icon: "icon-sparkle-18", title: "Gaston Plus",
+                                        value: Plus.shared.isPlus ? (Plus.shared.shownState == .trial ? "Free trial" : "Active") : "Get 7 days free") {
+                            chrome.showPaywall(.profile)
                         }
                         ListDivider()
                         SettingsLinkRow(icon: "icon-user-round", title: "Account", value: "Sign in") { model.path.append(.signIn) }

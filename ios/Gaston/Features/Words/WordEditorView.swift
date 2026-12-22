@@ -36,7 +36,9 @@ struct WordEditorView: View {
     private var matching: Bool { focus == .term && !draft.filledByGaston && draft.term.count >= 2 }
     private var changed: Bool { draft != route.draft }
 
-    var body: some View {
+    var body: some View { page.paywallHost() }
+
+    private var page: some View {
         VStack(spacing: 24) {
             topBar
             ScrollView {

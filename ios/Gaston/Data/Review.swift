@@ -102,8 +102,16 @@ enum Review {
         }
         let q = ReviewQueue.today(words: words, day: day, now: now)
         let reviews = alternatePacks(Array(words.filter { $0.isDue(now) }.sorted { ($0.due ?? now) < ($1.due ?? now) }.prefix(q.reviews)))
-        let fresh = Array(alternatePacks(words.filter(\.isNew).sorted { $0.createdAt > $1.createdAt }).prefix(q.news))
+        // new cards in a random order that stays the same all day
+        let seed = DayLog.key(now)
+        let fresh = Array(alternatePacks(words.filter(\.isNew).sorted { dayShuffle($0.term, seed) < dayShuffle($1.term, seed) }).prefix(q.news))
         return reviews + fresh
+    }
+
+    private static func dayShuffle(_ term: String, _ seed: String) -> UInt64 {
+        var h: UInt64 = 1469598103934665603
+        for b in (seed + term).utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        return h
     }
 
     static func rate(_ word: SavedWord, _ next: CardSchedule, context: ModelContext) {

@@ -33,6 +33,16 @@ enum ScreenshotMode {
 
     /// Words from the Figma mockups (newest first), plus fillers so the count reads 67.
     /// Cards mockups: some words due, some new, a few verbs, and the review examples.
+    /// Screens named "…-plus" or "…-trial" show a Plus account.
+    static var plusState: Plus.State? {
+        guard let s = screen else { return nil }
+        if s.hasSuffix("-trial") { return .trial }
+        if s.hasSuffix("-plus") { return .active }
+        if s.hasSuffix("-cancelled") { return .cancelled }
+        if s.hasSuffix("-billing") { return .billingIssue }
+        return .free
+    }
+
     static func samplePosts() -> [Post] {
         func author(_ did: String, _ handle: String, _ name: String) -> PostAuthor { PostAuthor(did: did, handle: handle, displayName: name, avatar: nil) }
         func ago(_ minutes: Double) -> String { ISO8601DateFormatter().string(from: Date.now.addingTimeInterval(-minutes * 60)) }

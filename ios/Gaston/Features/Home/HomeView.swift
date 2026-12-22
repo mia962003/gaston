@@ -133,6 +133,10 @@ struct HomeView: View {
 
     private func add(_ w: WordOfTheDay) {
         guard !isSaved(w) else { return }
+        chrome.saveNewWord(w.fr, context: context) { save(w) }
+    }
+
+    private func save(_ w: WordOfTheDay) {
         let packKey = PackCatalog.suggestedKey(forPos: w.pos)
         let pack = (try? context.fetch(FetchDescriptor<Pack>()))?.first { $0.key == packKey }
         let entry = GastonDictionary.shared.lookup(w.fr).first

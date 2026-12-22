@@ -48,8 +48,11 @@ struct PackView: View {
         .fullScreenCover(item: $editor) { route in
             NavigationStack {
                 WordEditorView(route: route, words: allWords, packs: packs) { draft in
-                    model.say(WordsModel.store(draft, editing: route.editing, packs: packs, context: context))
-                    editor = nil
+                    let save = {
+                        model.say(WordsModel.store(draft, editing: route.editing, packs: packs, context: context))
+                        editor = nil
+                    }
+                    if route.editing == nil { chrome.saveNewWord(draft.term, context: context, save: save) } else { save() }
                 }
             }
         }

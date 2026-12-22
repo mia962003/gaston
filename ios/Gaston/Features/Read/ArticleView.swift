@@ -24,7 +24,7 @@ struct ArticleView: View {
                         if let topic = Topic(label: article.topic) {
                             Tag(text: topic.label, style: .topic(topic), focused: true)
                         }
-                        if let known = article.knownPercent {
+                        if let known = article.known {
                             Tag(text: "\(known)% known", style: .knownOnBg, focused: true)
                         }
                     }
@@ -70,8 +70,10 @@ struct ArticleView: View {
         .fullScreenCover(item: $manualWord) { route in
             NavigationStack {
                 WordEditorView(route: route, words: words, packs: packs) { draft in
-                    toast = ToastMessage(text: WordsModel.store(draft, editing: nil, packs: packs, context: context))
-                    manualWord = nil
+                    chrome.saveNewWord(draft.term, context: context) {
+                        toast = ToastMessage(text: WordsModel.store(draft, editing: nil, packs: packs, context: context))
+                        manualWord = nil
+                    }
                 }
             }
         }

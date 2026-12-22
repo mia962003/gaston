@@ -20,6 +20,14 @@ targets:
     platform: iOS
     sources:
       - path: Gaston
+        excludes: ["Gaston.storekit", "Gaston.entitlements"]
+    entitlements:
+      path: Gaston/Gaston.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    scheme:
+      # runs from Xcode use a fake App Store: buy, cancel and renew without paying
+      storeKitConfiguration: Gaston/Gaston.storekit
     info:
       path: Gaston/Info.plist
       properties:

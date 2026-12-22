@@ -92,3 +92,6 @@ posts-empty
 posts-offline
 posts-noresults
 posts-manage
+paywall-onboarding
+paywall-word
+paywall-packs

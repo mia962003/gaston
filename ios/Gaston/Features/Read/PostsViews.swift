@@ -28,8 +28,8 @@ struct PostsFeed: View {
         guard sort == .level else { return list }
         // closest to 90% known first; posts without a score keep their order after
         return list.enumerated().sorted { a, b in
-            let ka = a.element.knownPercent.map { abs($0 - 90) } ?? 1000
-            let kb = b.element.knownPercent.map { abs($0 - 90) } ?? 1000
+            let ka = a.element.known.map { abs($0 - 90) } ?? 1000
+            let kb = b.element.known.map { abs($0 - 90) } ?? 1000
             return ka == kb ? a.offset < b.offset : ka < kb
         }.map(\.element)
     }
@@ -176,9 +176,9 @@ struct PostCard: View {
                 .accessibilityLabel("More options")
             }
             PressableText(text: post.text, index: post.uri.hashValue, picker: picker)
-            if post.knownPercent != nil || (showReplies && post.replyCount > 0) {
+            if post.known != nil || (showReplies && post.replyCount > 0) {
                 HStack(spacing: 12) {
-                    if let known = post.knownPercent { Tag(text: "\(known)% known", style: .known) }
+                    if let known = post.known { Tag(text: "\(known)% known", style: .known) }
                     if showReplies && post.replyCount > 0 {
                         Button(action: onOpen) {
                             Text(post.replyCount == 1 ? "1 reply" : "\(post.replyCount) replies")
@@ -304,6 +304,7 @@ extension View {
 }
 
 struct WordLookupHost: ViewModifier {
+    @Environment(AppChrome.self) private var chrome
     @Bindable var picker: WordPicker
     @Binding var toast: ToastMessage?
     @Environment(\.modelContext) private var context
@@ -326,8 +327,10 @@ struct WordLookupHost: ViewModifier {
             .fullScreenCover(item: $manualWord) { route in
                 NavigationStack {
                     WordEditorView(route: route, words: words, packs: packs) { draft in
-                        toast = ToastMessage(text: WordsModel.store(draft, editing: nil, packs: packs, context: context))
-                        manualWord = nil
+                        chrome.saveNewWord(draft.term, context: context) {
+                            toast = ToastMessage(text: WordsModel.store(draft, editing: nil, packs: packs, context: context))
+                            manualWord = nil
+                        }
                     }
                 }
             }
