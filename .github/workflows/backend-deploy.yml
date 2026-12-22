@@ -25,6 +25,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
       UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
     defaults:
       run:
         working-directory: backend
@@ -73,6 +75,15 @@ jobs:
             printf '%s' "$UNSPLASH_ACCESS_KEY" | npx wrangler secret put UNSPLASH_ACCESS_KEY > /dev/null && echo "Unsplash key set" >> /tmp/deploy.log
           else
             echo "Unsplash key missing: GitHub secret UNSPLASH_ACCESS_KEY" >> /tmp/deploy.log
+          fi
+
+      - name: Set email sending (sign-in codes)
+        run: |
+          if [ -n "$GMAIL_USER" ] && [ -n "$GMAIL_APP_PASSWORD" ]; then
+            printf '%s' "$GMAIL_USER" | npx wrangler secret put GMAIL_USER > /dev/null
+            printf '%s' "$GMAIL_APP_PASSWORD" | npx wrangler secret put GMAIL_APP_PASSWORD > /dev/null && echo "Email sending set" >> /tmp/deploy.log
+          else
+            echo "Email sending not set: GitHub secrets GMAIL_USER / GMAIL_APP_PASSWORD are missing" >> /tmp/deploy.log
           fi
 
       - name: Check photo search

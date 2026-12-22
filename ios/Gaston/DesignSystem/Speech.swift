@@ -45,24 +45,25 @@ struct GastonSays: View {
 /// The scattered blue dashes and two soft circles behind onboarding, login and paywall screens.
 struct ConfettiBackground: View {
     var circles: Color = Palette.surfaceSelected
+    var dashes = true
     var body: some View {
         GeometryReader { g in
             ZStack {
                 Palette.bgApp
                 Circle().fill(circles).frame(width: 311, height: 311).position(x: 70, y: 118)
                 Circle().fill(circles).frame(width: 310, height: 310).position(x: g.size.width - 48, y: 574)
-                ForEach(Array(Self.dashes.enumerated()), id: \.offset) { _, d in
+                if dashes { ForEach(Array(Self.marks.enumerated()), id: \.offset) { _, d in
                     Capsule().fill(Palette.ctaPrimaryBg).frame(width: d.w, height: 6)
                         .rotationEffect(.degrees(d.r))
                         .position(x: d.x * g.size.width, y: d.y)
-                }
+                } }
             }
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 
-    private static let dashes: [(x: Double, y: Double, w: CGFloat, r: Double)] = [
+    private static let marks: [(x: Double, y: Double, w: CGFloat, r: Double)] = [
         (0.85, 160, 19, -67), (0.15, 72, 23, -24), (0.30, 170, 15, -142), (0.81, 345, 15, -106), (0.15, 510, 15, -76),
     ]
 }

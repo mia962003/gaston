@@ -9,6 +9,7 @@
 //                                     (before=YYYY-MM-DD is kept for app builds up to 24)
 // GET /v1/news/:id                  → one approved article
 // GET /v1/posts/feed, POST /v1/posts/report → Bluesky posts (see posts.ts)
+// /v1/auth/*, /v1/backup, /v1/account     → accounts and backup (see accounts.ts)
 //
 // During development, add ?drafts=1 to include drafts (never rejected articles).
 // /admin is the password-protected review page (see admin.ts).
@@ -16,8 +17,9 @@
 import { handleAdmin } from "./admin";
 import { sizedPhoto } from "./unsplash";
 import { handlePosts } from "./posts";
+import { handleAccounts, type AccountEnv } from "./accounts";
 
-export interface Env {
+export interface Env extends AccountEnv {
   DB: D1Database;
   ADMIN_PASSWORD?: string;
   UNSPLASH_ACCESS_KEY?: string;
@@ -100,6 +102,11 @@ export default {
     if (path === "/admin" || path.startsWith("/admin/")) return handleAdmin(request, env, path);
 
     if (path === "/v1/reports" && request.method === "POST") return handleReport(request, env);
+
+    if (path.startsWith("/v1/auth/") || path === "/v1/backup" || path === "/v1/account") {
+      const res = await handleAccounts(request, env, path);
+      if (res) return res;
+    }
 
     if (path.startsWith("/v1/posts/")) {
       const res = await handlePosts(request, env, path);

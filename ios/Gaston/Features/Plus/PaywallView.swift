@@ -13,6 +13,10 @@ enum PaywallKind: Equatable {
 /// Gaston Plus: two plans, the free week, and a way out.
 struct PaywallView: View {
     let kind: PaywallKind
+    /// Inside Profile: a page with a back button and "Restore purchases".
+    var embedded = false
+    var onBack: () -> Void = {}
+    var onRestore: () -> Void = {}
     /// Called with true once the user subscribed, false when they left without.
     let onFinish: (Bool) -> Void
 
@@ -25,6 +29,10 @@ struct PaywallView: View {
     var body: some View {
         let prices = PlusPrices(plus)
         VStack(spacing: 0) {
+            if embedded {
+                PageHeader(title: "Gaston Plus", onBack: onBack)
+                    .padding(.horizontal, 20).padding(.top, Layout.pageTop)
+            }
             ScrollView {
                 VStack(spacing: 24) {
                     header
@@ -46,15 +54,19 @@ struct PaywallView: View {
             VStack(spacing: 16) {
                 PillButton(title: buying ? "One moment…" : (plus.trialEligible ? "Start my free week" : "Subscribe"),
                            style: buying ? .disabled : .primary, action: buy)
-                Button(kind == .onboarding ? "Look around first" : "Maybe later") { onFinish(false) }
-                    .font(.onest(.semibold, 16)).foregroundStyle(Palette.textSecondary)
-                    .underline().buttonStyle(.plain)
+                if embedded {
+                    Button("Restore purchases", action: onRestore)
+                        .font(.onest(.semibold, 16)).foregroundStyle(Palette.textSecondary)
+                        .buttonStyle(.plain)
+                } else {
+                    Button(kind == .onboarding ? "Look around first" : "Maybe later") { onFinish(false) }
+                        .font(.onest(.semibold, 16)).foregroundStyle(Palette.textSecondary)
+                        .buttonStyle(.plain)
+                }
                 HStack(spacing: 4) {
                     Link("Terms of use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     Circle().frame(width: 2, height: 2)
                     Link("Privacy policy", destination: Links.privacy)
-                    Text("·")
-                    Button("Restore") { Task { await restore() } }.buttonStyle(.plain)
                 }
                 .font(.onest(.bold, 12)).foregroundStyle(Palette.textTertiary).tint(Palette.textTertiary)
             }
@@ -62,7 +74,8 @@ struct PaywallView: View {
             .padding(.top, 16)
             .padding(.bottom, 8)
         }
-        .background(ConfettiBackground())
+        .background { if embedded { DecorBackground() } else { ConfettiBackground() } }
+        .toolbar(.hidden, for: .navigationBar)
         .task { await plus.load() }
     }
 
@@ -196,7 +209,7 @@ struct WordChips: View {
         }
         .padding(.horizontal, 16.8).padding(.vertical, 9.3)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(Palette.surfaceDefault)
-            .shadow(color: Color(hex: 0x19339E, opacity: 0.10), radius: 8, y: 2.8))
+            .shadow(color: Color(hex: 0x19339E, opacity: 0.05), radius: 8, y: 2.8))
         .rotationEffect(.degrees(tilts[i % tilts.count]))
     }
 }

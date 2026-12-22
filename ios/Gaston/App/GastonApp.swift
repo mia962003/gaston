@@ -31,6 +31,11 @@ struct GastonApp: App {
 
 struct RootView: View {
     @State private var chrome = AppChrome(tab: RootView.startTab)
+    @AppStorage("onboarded") private var onboarded = false
+    private var showOnboarding: Bool {
+        if let s = ScreenshotMode.screen { return s.hasPrefix("onboarding") }
+        return !onboarded
+    }
     @Query private var allWords: [SavedWord]
     @Query private var days: [DayLog]
 
@@ -62,8 +67,26 @@ struct RootView: View {
     }
 
     var body: some View {
+        Group {
+            if showOnboarding {
+                OnboardingView(onFinish: { subscribed in
+                    onboarded = true
+                    if subscribed { chrome.signIn = .afterTrial }
+                }, onSignIn: {
+                    onboarded = true
+                    chrome.signIn = .existing
+                })
+            } else {
+                app
+            }
+        }
+        .environment(chrome)
+        .task { Plus.shared.start() }
+    }
+
+    private var app: some View {
         @Bindable var chrome = chrome
-        ZStack(alignment: .bottom) {
+        return ZStack(alignment: .bottom) {
             // Tabs stay alive once visited, so switching back shows them at once (gaston-gui).
             ZStack {
                 ForEach(AppTab.allCases, id: \.self) { tab in
@@ -85,13 +108,15 @@ struct RootView: View {
         }
         .animation(.spring(duration: 0.35), value: chrome.hideTabBar)
         .paywallHost()
-        .environment(chrome)
-        .task { Plus.shared.start() }
+        .fullScreenCover(item: $chrome.signIn) { reason in
+            LoginView(reason: reason) { chrome.signIn = nil }
+        }
         .onAppear {
             switch ScreenshotMode.screen {
             case "paywall-onboarding": chrome.showPaywall(.onboarding)
             case "paywall-word": chrome.showPaywall(.wordLimit("la flemme"))
             case "paywall-packs": chrome.showPaywall(.packs)
+            case let l? where l.hasPrefix("login"): chrome.signIn = .existing
             default: break
             }
         }

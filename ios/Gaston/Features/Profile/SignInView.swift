@@ -3,6 +3,9 @@ import SwiftUI
 /// Account, when nobody is signed in: Gaston asks who you are.
 struct SignInView: View {
     @Environment(ProfileModel.self) private var model
+    @Environment(AppChrome.self) private var chrome
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         SettingsPage(title: "Account") {
@@ -24,12 +27,9 @@ struct SignInView: View {
                     }
                     .multilineTextAlignment(.center)
                     VStack(spacing: 12) {
-                        signInButton("Continue with Apple", logo: "logo-apple", logoSize: CGSize(width: 15, height: 19),
-                                     fg: Palette.textOnCta, bg: Palette.appleBlack, stroke: nil)
-                        signInButton("Continue with Google", logo: "logo-google", logoSize: CGSize(width: 18, height: 18),
-                                     fg: Palette.googleText, bg: Palette.surfaceDefault, stroke: Palette.borderStrong)
-                        signInButton("Continue with email", logo: "icon-mail", logoSize: CGSize(width: 18, height: 18),
-                                     fg: Palette.googleText, bg: Palette.surfaceDefault, stroke: Palette.borderStrong)
+                        SignInButton(kind: .apple) { Task { await apple() } }
+                        // Google: before launch (it needs a Google Cloud project and its sign-in library)
+                        SignInButton(kind: .email) { chrome.signIn = .email }
                     }
                 }
                 .padding(.horizontal, 8)
@@ -38,20 +38,15 @@ struct SignInView: View {
         }
     }
 
-    private func signInButton(_ title: String, logo: String, logoSize: CGSize, fg: Color, bg: Color, stroke: Color?) -> some View {
-        Button { model.say("Signing in arrives in a coming update.") } label: {
-            HStack(spacing: 10) {
-                Image(logo).renderingMode(logo == "logo-google" ? .original : .template)
-                    .resizable().scaledToFit().frame(width: logoSize.width, height: logoSize.height)
-                Text(title).font(.onest(.bold, 16))
-            }
-            .foregroundStyle(fg)
-            .frame(maxWidth: .infinity).frame(height: 52)
-            .background(bg, in: Capsule())
-            .overlay { if let stroke { Capsule().strokeBorder(stroke, lineWidth: 2) } }
-            .contentShape(Capsule())
+    private func apple() async {
+        guard let token = await AppleSignIn.identityToken() else { return }
+        do {
+            let s = try await Account.shared.signInWithApple(identityToken: token, context: context)
+            model.say(s.created ? "Signed in successfully. The words on this device were added to your account." : "Welcome back! Everything is just as you left it.")
+            dismiss()
+        } catch {
+            model.say("Something went wrong. Try again later.", warning: true)
         }
-        .buttonStyle(.plain)
     }
 }
 

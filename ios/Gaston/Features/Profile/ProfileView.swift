@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 enum ProfileRoute: Hashable {
-    case reviews, reminder, muted, help, backup, importWords, signIn
+    case reviews, reminder, muted, help, backup, importWords, signIn, plus, account
 }
 
 @MainActor @Observable
@@ -33,15 +33,18 @@ struct ProfileView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     VStack(spacing: 12) {
                         ProfileCard(words: words, days: days)
-                        signInBanner
+                        if Plus.shared.shownState == .billingIssue { paymentBanner }
+                        else if !Account.shared.signedIn { signInBanner }
                     }
                     SettingsSection(title: "Account") {
-                        SettingsLinkRow(icon: "icon-sparkle-18", title: "Gaston Plus",
-                                        value: Plus.shared.isPlus ? (Plus.shared.shownState == .trial ? "Free trial" : "Active") : "Get 7 days free") {
-                            chrome.showPaywall(.profile)
+                        SettingsLinkRow(icon: "icon-sparkle-18", title: "Gaston Plus", value: Plus.shared.profileValue) {
+                            model.path.append(.plus)
                         }
                         ListDivider()
-                        SettingsLinkRow(icon: "icon-user-round", title: "Account", value: "Sign in") { model.path.append(.signIn) }
+                        SettingsLinkRow(icon: "icon-user-round", title: "Account",
+                                        value: Account.shared.signedIn ? Account.shared.shownEmail : "Sign in") {
+                            model.path.append(Account.shared.signedIn ? .account : .signIn)
+                        }
                     }
                     SettingsSection(title: "Learning") {
                         SettingsLinkRow(icon: "icon-copy", title: "Reviews", value: "\(newPerDay) new words a day") { model.path.append(.reviews) }
@@ -78,6 +81,8 @@ struct ProfileView: View {
                 case .backup: BackupView()
                 case .importWords: ImportWordsView()
                 case .signIn: SignInView()
+                case .plus: PlusPage()
+                case .account: AccountView()
                 }
             }
         }
@@ -85,6 +90,21 @@ struct ProfileView: View {
         .onChange(of: model.path) { chrome.hideTabBar = !model.path.isEmpty }
         .onAppear(perform: applyScreenshotState)
         .environment(model)
+    }
+
+    private var paymentBanner: some View {
+        HStack(spacing: 12) {
+            Text("Your subscription couldn’t be renewed.").font(.onest(.semibold, 16)).foregroundStyle(Palette.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button { model.path.append(.plus) } label: {
+                Text("Resolve").font(.onest(.bold, 16)).foregroundStyle(Palette.textOnCta)
+                    .padding(.horizontal, 16).frame(height: 36)
+                    .background(Palette.ctaDestructiveBg, in: Capsule())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(16)
+        .background(Palette.statusErrorBg, in: RoundedRectangle(cornerRadius: Radius.md))
     }
 
     private var signInBanner: some View {
@@ -132,6 +152,8 @@ struct ProfileView: View {
             model.importPlan = ScreenshotMode.sampleImport()
             model.path = [.backup, .importWords]
         case "profile-signin": model.path = [.signIn]
+        case let p where p.hasPrefix("profile-plus"): model.path = [.plus]
+        case let p where p.hasPrefix("profile-account"): model.path = [.account]
         default: break
         }
     }
@@ -182,10 +204,14 @@ struct ProfileCard: View {
                 editButton
             }
             Spacer(minLength: 0)
-            Text("Free").font(.onest(.bold, 14)).foregroundStyle(Palette.textOnCta)
-                .padding(.horizontal, 9).padding(.vertical, 4)
-                .background(Palette.bgDecor.opacity(0.2), in: RoundedRectangle(cornerRadius: Radius.tag))
-                .overlay(RoundedRectangle(cornerRadius: Radius.tag).strokeBorder(Palette.borderGrabber, lineWidth: 1))
+            if Plus.shared.isPlus {
+                PlusTag()
+            } else {
+                Text("Free").font(.onest(.bold, 14)).foregroundStyle(Palette.textOnCta)
+                    .padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(Palette.bgDecor.opacity(0.2), in: RoundedRectangle(cornerRadius: Radius.tag))
+                    .overlay(RoundedRectangle(cornerRadius: Radius.tag).strokeBorder(Palette.borderGrabber, lineWidth: 1))
+            }
         }
         .frame(minHeight: 31)
     }

@@ -15,6 +15,9 @@ final class AppChrome {
     /// Screens that can show the paywall (the app, then any sheet above it). The last one shows it.
     var paywallHosts: [UUID] = []
 
+    /// The sign-in screens, when shown (after starting the trial, "I already have an account", Profile).
+    var signIn: SignInReason?
+
     init(tab: AppTab) { self.tab = tab }
 
     /// Runs `save` at once, or after the paywall when a free user already has 5 words.

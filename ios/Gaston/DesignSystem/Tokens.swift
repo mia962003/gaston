@@ -60,6 +60,7 @@ enum Palette {
     static let accentTealBg = Color(hex: 0xE3F4F8)
     static let statusError = Color(hex: 0xAC2A4A)
     static let statusErrorBg = Color(hex: 0xFFE2E2)
+    static let ctaDestructiveBg = Color(hex: 0xAC2A4A)   // cta/destructive
     static let statusSuccess = Color(hex: 0x148633)
     static let statusSuccessBg = Color(hex: 0xE5FDE8)
     static let statusWarning = Color(hex: 0xAC5C22)

@@ -3,20 +3,21 @@ import SwiftUI
 // MARK: - Buttons
 
 enum PillStyle {
-    case primary, outline, destructive, disabled
+    case primary, outline, destructive, destructiveSolid, disabled
 
     var background: Color {
         switch self {
         case .primary: Palette.ctaPrimaryBg
         case .outline: .clear
         case .destructive: Palette.statusErrorBg
+        case .destructiveSolid: Palette.ctaDestructiveBg
         case .disabled: Palette.ctaDisabledBg
         }
     }
 
     var foreground: Color {
         switch self {
-        case .primary, .disabled: Palette.textOnCta
+        case .primary, .disabled, .destructiveSolid: Palette.textOnCta
         case .outline: Palette.textLink
         case .destructive: Palette.statusError
         }
@@ -188,7 +189,9 @@ struct ConfirmSheet: View {
                 }
                 VStack(spacing: 16) {
                     PillButton(title: primaryTitle, style: primaryStyle, action: onPrimary)
-                    PillButton(title: secondaryTitle, style: .outline, action: onSecondary)
+                    if !secondaryTitle.isEmpty {
+                        PillButton(title: secondaryTitle, style: .outline, action: onSecondary)
+                    }
                 }
             }
         }
