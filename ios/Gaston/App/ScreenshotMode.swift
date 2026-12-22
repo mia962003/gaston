@@ -66,10 +66,11 @@ enum ScreenshotMode {
             c.lastReview = Date.now.addingTimeInterval(-5 * 86400); c.due = Date.now.addingTimeInterval(-3600)
             w.schedule = c
         }
-        if screen == "cards-nothing" || screen == "cards-nothing-done" {
+        if screen == "home-progress" { let d = DayLog(date: DayLog.key()); d.reviewed = 9; d.newSeen = 3; context.insert(d) }
+        if ["cards-nothing", "cards-nothing-done", "home-nothing", "home-done"].contains(screen) {
             for w in all { var c = w.schedule; c.reps = 2; c.state = .review; c.stability = 10; c.due = Date.now.addingTimeInterval(5 * 86400); w.schedule = c }
             for w in (try? context.fetch(FetchDescriptor<SavedWord>())) ?? [] where w.isNew { context.delete(w) }
-            if screen == "cards-nothing-done" { let d = DayLog(date: DayLog.key()); d.reviewed = 8; d.done = true; context.insert(d) }
+            if screen == "cards-nothing-done" || screen == "home-done" { let d = DayLog(date: DayLog.key()); d.reviewed = 8; d.done = true; context.insert(d) }
         }
         let cal = Calendar.current
         for back in 1...4 {
@@ -126,7 +127,8 @@ enum ScreenshotMode {
             word.progress = .learning
             context.insert(word)
         }
-        if screen?.hasPrefix("cards") == true || screen?.hasPrefix("review") == true || screen?.hasPrefix("profile") == true { seedCards(context, packs: packs) }
+        if screen?.hasPrefix("cards") == true || screen?.hasPrefix("review") == true || screen?.hasPrefix("profile") == true || screen?.hasPrefix("home") == true { seedCards(context, packs: packs) }
+        if screen?.hasPrefix("home") == true { ProfileInfo.name = "Mia" }
         if screen?.hasPrefix("profile") == true {
             ProfileInfo.name = screen == "profile" ? "" : "Mia"
             MutedWords.all = screen == "profile-muted-empty" ? [] : ["football", "élection", "crypto"]

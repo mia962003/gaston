@@ -1,0 +1,989 @@
+[
+{
+"fr": "la flemme",
+"pos": "noun",
+"gender": "f",
+"en": "not feeling like it",
+"example": "J’ai la flemme de sortir ce soir."
+},
+{
+"fr": "grignoter",
+"pos": "verb",
+"gender": null,
+"en": "to snack, to nibble",
+"example": "J’ai grignoté toute l’après-midi."
+},
+{
+"fr": "flâner",
+"pos": "verb",
+"gender": null,
+"en": "to stroll",
+"example": "On a flâné le long du canal."
+},
+{
+"fr": "râler",
+"pos": "verb",
+"gender": null,
+"en": "to moan, to grumble",
+"example": "Il râle tout le temps contre la météo."
+},
+{
+"fr": "bouder",
+"pos": "verb",
+"gender": null,
+"en": "to sulk",
+"example": "Arrête de bouder, ce n’est pas grave."
+},
+{
+"fr": "bricoler",
+"pos": "verb",
+"gender": null,
+"en": "to do DIY, to tinker",
+"example": "Il bricole dans le garage."
+},
+{
+"fr": "papoter",
+"pos": "verb",
+"gender": null,
+"en": "to chat",
+"example": "On a papoté pendant des heures."
+},
+{
+"fr": "chuchoter",
+"pos": "verb",
+"gender": null,
+"en": "to whisper",
+"example": "Ils chuchotent au fond de la classe."
+},
+{
+"fr": "bouquiner",
+"pos": "verb",
+"gender": null,
+"en": "to read (for fun)",
+"example": "Il bouquine au soleil."
+},
+{
+"fr": "rigoler",
+"pos": "verb",
+"gender": null,
+"en": "to laugh, to joke",
+"example": "Je rigole, ne t’inquiète pas !"
+},
+{
+"fr": "se marrer",
+"pos": "verb",
+"gender": null,
+"en": "to have a laugh",
+"example": "On s’est bien marrés hier soir."
+},
+{
+"fr": "traîner",
+"pos": "verb",
+"gender": null,
+"en": "to dawdle; to hang around",
+"example": "Ne traîne pas, on est en retard."
+},
+{
+"fr": "bouffer",
+"pos": "verb",
+"gender": null,
+"en": "to eat (informal)",
+"example": "On bouffe où ce soir ?"
+},
+{
+"fr": "kiffer",
+"pos": "verb",
+"gender": null,
+"en": "to love, to be into",
+"example": "Je kiffe trop cette chanson."
+},
+{
+"fr": "galérer",
+"pos": "verb",
+"gender": null,
+"en": "to struggle",
+"example": "J’ai galéré pour trouver la gare."
+},
+{
+"fr": "zapper",
+"pos": "verb",
+"gender": null,
+"en": "to forget; to channel-hop",
+"example": "J’ai complètement zappé ton anniversaire."
+},
+{
+"fr": "squatter",
+"pos": "verb",
+"gender": null,
+"en": "to crash at someone’s place",
+"example": "Je squatte chez un pote ce week-end."
+},
+{
+"fr": "dépanner",
+"pos": "verb",
+"gender": null,
+"en": "to help out",
+"example": "Tu peux me dépanner de dix euros ?"
+},
+{
+"fr": "trinquer",
+"pos": "verb",
+"gender": null,
+"en": "to clink glasses",
+"example": "On trinque à ta réussite !"
+},
+{
+"fr": "se régaler",
+"pos": "verb",
+"gender": null,
+"en": "to really enjoy (food, a moment)",
+"example": "On s’est régalés, merci !"
+},
+{
+"fr": "s’empiffrer",
+"pos": "verb",
+"gender": null,
+"en": "to stuff oneself",
+"example": "On s’est empiffrés de crêpes."
+},
+{
+"fr": "bâiller",
+"pos": "verb",
+"gender": null,
+"en": "to yawn",
+"example": "Il n’arrête pas de bâiller."
+},
+{
+"fr": "fredonner",
+"pos": "verb",
+"gender": null,
+"en": "to hum",
+"example": "Elle fredonne en cuisinant."
+},
+{
+"fr": "trébucher",
+"pos": "verb",
+"gender": null,
+"en": "to trip",
+"example": "J’ai trébuché sur le trottoir."
+},
+{
+"fr": "dénicher",
+"pos": "verb",
+"gender": null,
+"en": "to find, to dig up",
+"example": "J’ai déniché un petit café génial."
+},
+{
+"fr": "s’emballer",
+"pos": "verb",
+"gender": null,
+"en": "to get carried away",
+"example": "Ne t’emballe pas, rien n’est sûr."
+},
+{
+"fr": "mater",
+"pos": "verb",
+"gender": null,
+"en": "to watch; to check out",
+"example": "On mate une série ce soir ?"
+},
+{
+"fr": "piger",
+"pos": "verb",
+"gender": null,
+"en": "to get it",
+"example": "Je n’ai rien pigé."
+},
+{
+"fr": "filer",
+"pos": "verb",
+"gender": null,
+"en": "to give; to dash off",
+"example": "Je file, je suis en retard !"
+},
+{
+"fr": "se pointer",
+"pos": "verb",
+"gender": null,
+"en": "to show up",
+"example": "Il s’est pointé à minuit."
+},
+{
+"fr": "balancer",
+"pos": "verb",
+"gender": null,
+"en": "to chuck; to snitch",
+"example": "J’ai balancé mes vieilles baskets."
+},
+{
+"fr": "le coup de foudre",
+"pos": "expr",
+"gender": null,
+"en": "love at first sight",
+"example": "Pour Lisbonne, ça a été le coup de foudre."
+},
+{
+"fr": "la grasse matinée",
+"pos": "expr",
+"gender": null,
+"en": "a lie-in",
+"example": "Dimanche, grasse matinée !"
+},
+{
+"fr": "le casse-tête",
+"pos": "noun",
+"gender": "m",
+"en": "headache, puzzle",
+"example": "Trouver un appart, c’est un casse-tête."
+},
+{
+"fr": "le bouchon",
+"pos": "noun",
+"gender": "m",
+"en": "traffic jam",
+"example": "Il y a des bouchons sur l’autoroute."
+},
+{
+"fr": "le dépaysement",
+"pos": "noun",
+"gender": "m",
+"en": "change of scenery",
+"example": "Ce voyage, quel dépaysement !"
+},
+{
+"fr": "le ras-le-bol",
+"pos": "noun",
+"gender": "m",
+"en": "being fed up",
+"example": "Il y a un vrai ras-le-bol."
+},
+{
+"fr": "la bise",
+"pos": "noun",
+"gender": "f",
+"en": "cheek kiss (greeting)",
+"example": "On se fait la bise ?"
+},
+{
+"fr": "l’apéro",
+"pos": "noun",
+"gender": "m",
+"en": "pre-dinner drinks",
+"example": "On se fait un apéro ce soir ?"
+},
+{
+"fr": "la gueule de bois",
+"pos": "expr",
+"gender": null,
+"en": "hangover",
+"example": "Il a une sacrée gueule de bois."
+},
+{
+"fr": "poser un lapin",
+"pos": "expr",
+"gender": null,
+"en": "to stand someone up",
+"example": "Il m’a posé un lapin hier soir."
+},
+{
+"fr": "tomber dans les pommes",
+"pos": "expr",
+"gender": null,
+"en": "to faint",
+"example": "Avec la chaleur, elle est tombée dans les pommes."
+},
+{
+"fr": "avoir un coup de barre",
+"pos": "expr",
+"gender": null,
+"en": "to suddenly feel tired",
+"example": "Après le déjeuner, j’ai un coup de barre."
+},
+{
+"fr": "coûter les yeux de la tête",
+"pos": "expr",
+"gender": null,
+"en": "to cost an arm and a leg",
+"example": "Ce concert coûte les yeux de la tête."
+},
+{
+"fr": "il pleut des cordes",
+"pos": "expr",
+"gender": null,
+"en": "it’s pouring",
+"example": "Prends un parapluie, il pleut des cordes."
+},
+{
+"fr": "avoir la pêche",
+"pos": "expr",
+"gender": null,
+"en": "to be full of energy",
+"example": "Ce matin, j’ai la pêche !"
+},
+{
+"fr": "ça me saoule",
+"pos": "expr",
+"gender": null,
+"en": "it’s getting on my nerves",
+"example": "Ces bouchons, ça me saoule."
+},
+{
+"fr": "ça vaut le coup",
+"pos": "expr",
+"gender": null,
+"en": "it’s worth it",
+"example": "Ce film vaut vraiment le coup."
+},
+{
+"fr": "avoir hâte",
+"pos": "expr",
+"gender": null,
+"en": "to look forward to",
+"example": "J’ai hâte de te voir !"
+},
+{
+"fr": "faire gaffe",
+"pos": "expr",
+"gender": null,
+"en": "to watch out",
+"example": "Fais gaffe, ça glisse."
+},
+{
+"fr": "avoir le trac",
+"pos": "expr",
+"gender": null,
+"en": "to have stage fright",
+"example": "J’ai le trac avant l’entretien."
+},
+{
+"fr": "je m’en fiche",
+"pos": "expr",
+"gender": null,
+"en": "I don’t care",
+"example": "Il pleut ? Je m’en fiche."
+},
+{
+"fr": "casser les pieds",
+"pos": "expr",
+"gender": null,
+"en": "to get on someone’s nerves",
+"example": "Tu me casses les pieds !"
+},
+{
+"fr": "ne pas être dans son assiette",
+"pos": "expr",
+"gender": null,
+"en": "to feel off",
+"example": "Je ne suis pas dans mon assiette aujourd’hui."
+},
+{
+"fr": "avoir la chair de poule",
+"pos": "expr",
+"gender": null,
+"en": "to have goosebumps",
+"example": "Cette chanson me donne la chair de poule."
+},
+{
+"fr": "se creuser la tête",
+"pos": "expr",
+"gender": null,
+"en": "to rack one’s brains",
+"example": "Je me creuse la tête pour trouver un cadeau."
+},
+{
+"fr": "faire la tête",
+"pos": "expr",
+"gender": null,
+"en": "to sulk",
+"example": "Pourquoi tu fais la tête ?"
+},
+{
+"fr": "le coup de cœur",
+"pos": "expr",
+"gender": null,
+"en": "instant favourite",
+"example": "Ce livre, c’est mon coup de cœur."
+},
+{
+"fr": "un coup de main",
+"pos": "expr",
+"gender": null,
+"en": "a helping hand",
+"example": "Tu peux me donner un coup de main ?"
+},
+{
+"fr": "un coup de soleil",
+"pos": "expr",
+"gender": null,
+"en": "sunburn",
+"example": "J’ai pris un coup de soleil à la plage."
+},
+{
+"fr": "un bon plan",
+"pos": "expr",
+"gender": null,
+"en": "a good deal, a tip",
+"example": "J’ai un bon plan pour manger pas cher."
+},
+{
+"fr": "métro, boulot, dodo",
+"pos": "expr",
+"gender": null,
+"en": "the daily grind",
+"example": "Cette semaine, c’est métro, boulot, dodo."
+},
+{
+"fr": "la panne d’oreiller",
+"pos": "expr",
+"gender": null,
+"en": "oversleeping",
+"example": "Désolé, panne d’oreiller !"
+},
+{
+"fr": "c’est pas grave",
+"pos": "expr",
+"gender": null,
+"en": "no big deal",
+"example": "Tu as oublié ? C’est pas grave."
+},
+{
+"fr": "ça roule",
+"pos": "expr",
+"gender": null,
+"en": "all good, sounds good",
+"example": "On se voit à 8 h ? Ça roule."
+},
+{
+"fr": "t’inquiète",
+"pos": "expr",
+"gender": null,
+"en": "don’t worry",
+"example": "T’inquiète, je m’en occupe."
+},
+{
+"fr": "pas mal",
+"pos": "expr",
+"gender": null,
+"en": "not bad, pretty good",
+"example": "Pas mal, ton nouvel appart !"
+},
+{
+"fr": "n’importe quoi",
+"pos": "expr",
+"gender": null,
+"en": "anything; nonsense",
+"example": "Il raconte n’importe quoi."
+},
+{
+"fr": "tant pis",
+"pos": "expr",
+"gender": null,
+"en": "too bad, never mind",
+"example": "Plus de place ? Tant pis."
+},
+{
+"fr": "tant mieux",
+"pos": "expr",
+"gender": null,
+"en": "so much the better",
+"example": "Il fait beau ? Tant mieux !"
+},
+{
+"fr": "du coup",
+"pos": "expr",
+"gender": null,
+"en": "so, as a result",
+"example": "Il pleuvait, du coup on est restés."
+},
+{
+"fr": "au pire",
+"pos": "expr",
+"gender": null,
+"en": "worst case",
+"example": "Au pire, on prend un taxi."
+},
+{
+"fr": "à fond",
+"pos": "expr",
+"gender": null,
+"en": "all out, totally",
+"example": "Il est à fond dans son projet."
+},
+{
+"fr": "en revanche",
+"pos": "expr",
+"gender": null,
+"en": "on the other hand",
+"example": "Il est sympa ; en revanche, il est toujours en retard."
+},
+{
+"fr": "à l’improviste",
+"pos": "expr",
+"gender": null,
+"en": "unannounced",
+"example": "Ils sont passés à l’improviste."
+},
+{
+"fr": "bref",
+"pos": "adv",
+"gender": null,
+"en": "anyway, in short",
+"example": "Bref, on a raté le train."
+},
+{
+"fr": "vachement",
+"pos": "adv",
+"gender": null,
+"en": "really (informal)",
+"example": "C’est vachement bien."
+},
+{
+"fr": "carrément",
+"pos": "adv",
+"gender": null,
+"en": "totally, absolutely",
+"example": "Tu viens ? Carrément !"
+},
+{
+"fr": "grave",
+"pos": "adv",
+"gender": null,
+"en": "totally (slang)",
+"example": "Je suis grave d’accord."
+},
+{
+"fr": "genre",
+"pos": "expr",
+"gender": null,
+"en": "like (filler)",
+"example": "Il était genre super énervé."
+},
+{
+"fr": "ouais",
+"pos": "adv",
+"gender": null,
+"en": "yeah",
+"example": "Ouais, pourquoi pas."
+},
+{
+"fr": "bof",
+"pos": "expr",
+"gender": null,
+"en": "meh",
+"example": "Le film ? Bof."
+},
+{
+"fr": "la galère",
+"pos": "noun",
+"gender": "f",
+"en": "hassle, nightmare",
+"example": "Le métro à 8 h, c’est la galère."
+},
+{
+"fr": "le pote",
+"pos": "noun",
+"gender": "m",
+"en": "mate, buddy",
+"example": "Je sors avec des potes."
+},
+{
+"fr": "le mec",
+"pos": "noun",
+"gender": "m",
+"en": "guy",
+"example": "C’est qui, ce mec ?"
+},
+{
+"fr": "la meuf",
+"pos": "noun",
+"gender": "f",
+"en": "girl (slang)",
+"example": "Sa meuf est super sympa."
+},
+{
+"fr": "le gamin",
+"pos": "noun",
+"gender": "m",
+"en": "kid",
+"example": "Les gamins jouent dans la cour."
+},
+{
+"fr": "le bouquin",
+"pos": "noun",
+"gender": "m",
+"en": "book (informal)",
+"example": "Tu me prêtes ton bouquin ?"
+},
+{
+"fr": "la bouffe",
+"pos": "noun",
+"gender": "f",
+"en": "food, grub",
+"example": "La bouffe était super bonne."
+},
+{
+"fr": "le resto",
+"pos": "noun",
+"gender": "m",
+"en": "restaurant (informal)",
+"example": "On se fait un resto ?"
+},
+{
+"fr": "la fac",
+"pos": "noun",
+"gender": "f",
+"en": "uni, college",
+"example": "Elle est en deuxième année de fac."
+},
+{
+"fr": "la teuf",
+"pos": "noun",
+"gender": "f",
+"en": "party (slang)",
+"example": "Grosse teuf chez Léa samedi."
+},
+{
+"fr": "le taf",
+"pos": "noun",
+"gender": "m",
+"en": "job, work (slang)",
+"example": "Je suis encore au taf."
+},
+{
+"fr": "la clope",
+"pos": "noun",
+"gender": "f",
+"en": "cigarette (slang)",
+"example": "Il sort fumer une clope."
+},
+{
+"fr": "le fric",
+"pos": "noun",
+"gender": "m",
+"en": "money, cash",
+"example": "Je n’ai plus de fric."
+},
+{
+"fr": "la bagnole",
+"pos": "noun",
+"gender": "f",
+"en": "car (informal)",
+"example": "Sa bagnole est tombée en panne."
+},
+{
+"fr": "le truc",
+"pos": "noun",
+"gender": "m",
+"en": "thing, thingy",
+"example": "C’est quoi, ce truc ?"
+},
+{
+"fr": "le machin",
+"pos": "noun",
+"gender": "m",
+"en": "whatsit",
+"example": "Passe-moi le machin, là."
+},
+{
+"fr": "le bazar",
+"pos": "noun",
+"gender": "m",
+"en": "mess",
+"example": "Range un peu ce bazar !"
+},
+{
+"fr": "la pagaille",
+"pos": "noun",
+"gender": "f",
+"en": "chaos",
+"example": "Après la grève, c’était la pagaille."
+},
+{
+"fr": "une bêtise",
+"pos": "noun",
+"gender": "f",
+"en": "something silly",
+"example": "J’ai fait une bêtise."
+},
+{
+"fr": "une astuce",
+"pos": "noun",
+"gender": "f",
+"en": "trick, tip",
+"example": "J’ai une astuce pour éplucher l’ail."
+},
+{
+"fr": "le pépin",
+"pos": "noun",
+"gender": "m",
+"en": "snag, hitch",
+"example": "On a eu un petit pépin avec la voiture."
+},
+{
+"fr": "le fou rire",
+"pos": "noun",
+"gender": "m",
+"en": "fit of giggles",
+"example": "On a eu un fou rire en plein cours."
+},
+{
+"fr": "le clin d’œil",
+"pos": "noun",
+"gender": "m",
+"en": "wink; nod",
+"example": "Le film fait un clin d’œil aux années 80."
+},
+{
+"fr": "le bouche-à-oreille",
+"pos": "noun",
+"gender": "m",
+"en": "word of mouth",
+"example": "Ce resto marche au bouche-à-oreille."
+},
+{
+"fr": "le tuto",
+"pos": "noun",
+"gender": "m",
+"en": "tutorial (video)",
+"example": "J’ai appris avec un tuto."
+},
+{
+"fr": "la pépite",
+"pos": "noun",
+"gender": "f",
+"en": "gem",
+"example": "Ce petit resto, c’est une pépite."
+},
+{
+"fr": "le texto",
+"pos": "noun",
+"gender": "m",
+"en": "text message",
+"example": "Envoie-moi un texto en arrivant."
+},
+{
+"fr": "le pourboire",
+"pos": "noun",
+"gender": "m",
+"en": "tip",
+"example": "On a laissé un petit pourboire."
+},
+{
+"fr": "le tire-bouchon",
+"pos": "noun",
+"gender": "m",
+"en": "corkscrew",
+"example": "Quelqu’un a un tire-bouchon ?"
+},
+{
+"fr": "les soldes",
+"pos": "noun",
+"gender": "f",
+"en": "the sales",
+"example": "Les soldes commencent mercredi."
+},
+{
+"fr": "la brocante",
+"pos": "noun",
+"gender": "f",
+"en": "flea market",
+"example": "J’ai trouvé cette lampe à une brocante."
+},
+{
+"fr": "le vide-grenier",
+"pos": "noun",
+"gender": "m",
+"en": "yard sale",
+"example": "Il y a un vide-grenier dans le quartier."
+},
+{
+"fr": "le covoiturage",
+"pos": "noun",
+"gender": "m",
+"en": "carpooling",
+"example": "On y va en covoiturage."
+},
+{
+"fr": "la trottinette",
+"pos": "noun",
+"gender": "f",
+"en": "scooter",
+"example": "Elle va au bureau en trottinette."
+},
+{
+"fr": "le bled",
+"pos": "noun",
+"gender": "m",
+"en": "small town, middle of nowhere",
+"example": "Il habite dans un petit bled."
+},
+{
+"fr": "le plaid",
+"pos": "noun",
+"gender": "m",
+"en": "throw blanket",
+"example": "Un plaid, un thé, un film."
+},
+{
+"fr": "une averse",
+"pos": "noun",
+"gender": "f",
+"en": "sudden shower",
+"example": "On s’est pris une averse en rentrant."
+},
+{
+"fr": "la canicule",
+"pos": "noun",
+"gender": "f",
+"en": "heatwave",
+"example": "Pendant la canicule, on dort mal."
+},
+{
+"fr": "le verglas",
+"pos": "noun",
+"gender": "m",
+"en": "black ice",
+"example": "Attention au verglas ce matin."
+},
+{
+"fr": "une flaque",
+"pos": "noun",
+"gender": "f",
+"en": "puddle",
+"example": "Il a sauté dans toutes les flaques."
+},
+{
+"fr": "le coquelicot",
+"pos": "noun",
+"gender": "m",
+"en": "poppy",
+"example": "Un champ plein de coquelicots."
+},
+{
+"fr": "la luciole",
+"pos": "noun",
+"gender": "f",
+"en": "firefly",
+"example": "Des lucioles dans le jardin, le soir."
+},
+{
+"fr": "crevé",
+"pos": "adj",
+"gender": null,
+"en": "exhausted",
+"example": "Je suis crevé, je vais me coucher."
+},
+{
+"fr": "chelou",
+"pos": "adj",
+"gender": null,
+"en": "weird (slang)",
+"example": "Ce mec est un peu chelou."
+},
+{
+"fr": "relou",
+"pos": "adj",
+"gender": null,
+"en": "annoying (slang)",
+"example": "Il est relou avec ses questions."
+},
+{
+"fr": "ouf",
+"pos": "adj",
+"gender": null,
+"en": "crazy (slang)",
+"example": "Le concert était ouf !"
+},
+{
+"fr": "dingue",
+"pos": "adj",
+"gender": null,
+"en": "crazy, amazing",
+"example": "C’est dingue, cette histoire."
+},
+{
+"fr": "nickel",
+"pos": "adj",
+"gender": null,
+"en": "spotless, perfect",
+"example": "La cuisine est nickel."
+},
+{
+"fr": "bluffant",
+"pos": "adj",
+"gender": null,
+"en": "mind-blowing",
+"example": "Le résultat est bluffant."
+},
+{
+"fr": "moche",
+"pos": "adj",
+"gender": null,
+"en": "ugly",
+"example": "Ce pull est trop moche."
+},
+{
+"fr": "marrant",
+"pos": "adj",
+"gender": null,
+"en": "funny",
+"example": "Il est trop marrant."
+},
+{
+"fr": "débordé",
+"pos": "adj",
+"gender": null,
+"en": "swamped",
+"example": "Je suis débordé cette semaine."
+},
+{
+"fr": "paumé",
+"pos": "adj",
+"gender": null,
+"en": "lost (informal)",
+"example": "Je suis complètement paumé."
+},
+{
+"fr": "frileux",
+"pos": "adj",
+"gender": null,
+"en": "sensitive to the cold",
+"example": "Je suis frileux, je mets deux pulls."
+},
+{
+"fr": "têtu",
+"pos": "adj",
+"gender": null,
+"en": "stubborn",
+"example": "Elle est têtue comme une mule."
+},
+{
+"fr": "bavard",
+"pos": "adj",
+"gender": null,
+"en": "chatty",
+"example": "Mon voisin est très bavard."
+},
+{
+"fr": "gourmand",
+"pos": "adj",
+"gender": null,
+"en": "food-loving, sweet-toothed",
+"example": "Je suis gourmand, je prends deux desserts."
+},
+{
+"fr": "pétillant",
+"pos": "adj",
+"gender": null,
+"en": "sparkling; bubbly",
+"example": "Une eau pétillante, s’il vous plaît."
+},
+{
+"fr": "éphémère",
+"pos": "adj",
+"gender": null,
+"en": "short-lived, pop-up",
+"example": "Un resto éphémère sur la plage."
+}
+]

@@ -9,6 +9,7 @@ struct WordsView: View {
     @Query(sort: \Pack.order) private var packs: [Pack]
     @State private var model = WordsModel()
     @FocusState private var searchFocused: Bool
+    @State private var showSearch = false
 
     private var searching: Bool { searchFocused || !model.query.isEmpty }
     private var visible: [SavedWord] { model.filters.apply(to: words) }
@@ -20,7 +21,7 @@ struct WordsView: View {
                     VStack(alignment: .leading, spacing: searching ? 32 : 16) {
                         VStack(alignment: .leading, spacing: 24) {
                             header
-                            if !words.isEmpty {
+                            if !words.isEmpty || showSearch {
                                 VStack(spacing: 16) {
                                     SearchField(placeholder: "Search for a word", text: $model.query, focused: $searchFocused)
                                     if !searching { sortRow }
@@ -81,6 +82,14 @@ struct WordsView: View {
         .onChange(of: model.selecting) { chrome.hideTabBar = model.selecting }
         .onChange(of: model.editor) { chrome.hideTabBar = model.editor != nil || model.selecting }
         .onAppear(perform: applyScreenshotState)
+        // Home's "Search for a word" lands here with the keyboard up
+        .onChange(of: chrome.focusWordsSearch, initial: true) { _, wanted in
+            guard wanted else { return }
+            chrome.focusWordsSearch = false
+            showSearch = true
+            Task { try? await Task.sleep(for: .milliseconds(250)); searchFocused = true }
+        }
+        .onChange(of: searchFocused) { if !searchFocused && model.query.isEmpty { showSearch = false } }
     }
 
     // MARK: Header

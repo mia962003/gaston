@@ -6,6 +6,8 @@ import SwiftUI
 final class AppChrome {
     var tab: AppTab
     var hideTabBar = false
+    /// Set by Home's search button: the Words tab focuses its search field when it sees it.
+    var focusWordsSearch = false
 
     init(tab: AppTab) { self.tab = tab }
 }

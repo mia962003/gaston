@@ -76,3 +76,7 @@ profile-backup-wrong
 profile-import
 profile-import-unreadable
 profile-signin
+home
+home-progress
+home-done
+home-nothing
