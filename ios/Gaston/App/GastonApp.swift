@@ -120,7 +120,7 @@ struct RootView: View {
         .onAppear {
             switch ScreenshotMode.screen {
             case "paywall-onboarding": chrome.showPaywall(.onboarding)
-            case "paywall-word": chrome.showPaywall(.wordLimit("la flemme"))
+            case "paywall-word": chrome.showPaywall(.wordLimit("“la flemme”"))
             case "paywall-packs": chrome.showPaywall(.packs)
             case let l? where l.hasPrefix("login"): chrome.signIn = .existing
             default: break

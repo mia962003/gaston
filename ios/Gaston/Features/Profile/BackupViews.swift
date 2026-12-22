@@ -82,6 +82,7 @@ struct WrongFileSheet: View {
 
 struct ImportWordsView: View {
     @Environment(ProfileModel.self) private var model
+    @Environment(AppChrome.self) private var chrome
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Query private var words: [SavedWord]
@@ -117,7 +118,14 @@ struct ImportWordsView: View {
                     let n = counts.new
                     PillButton(title: n == 0 ? (updateExisting && counts.existing > 0 ? "Update \(counts.existing) words" : "Nothing new to import")
                                              : n == 1 ? "Import 1 word" : "Import \(n) words",
-                               style: n > 0 || (updateExisting && counts.existing > 0) ? .primary : .disabled) { importWords(plan) }
+                               style: n > 0 || (updateExisting && counts.existing > 0) ? .primary : .disabled) {
+                        // free accounts keep 5 words of their own
+                        if n > 0, !Plus.shared.isPlus, Plus.ownWords(words) + n > Plus.freeWords {
+                            chrome.showPaywall(.wordLimit(n == 1 ? "this word" : "these \(n) words")) { importWords(plan) }
+                        } else {
+                            importWords(plan)
+                        }
+                    }
                 }
             }
             .wordsFileImporter(isPresented: $picking) { url in

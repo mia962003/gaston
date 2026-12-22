@@ -5,7 +5,7 @@ import SwiftData
 /// What the paywall is for.
 enum PaywallKind: Equatable {
     case onboarding                 // "Bon. Want the full experience?"
-    case wordLimit(String)          // "Keep “la flemme” too?"
+    case wordLimit(String)          // "Keep “la flemme” too?" (the word, already in quotes, or "these 12 words")
     case packs                      // Gaston packs are Plus
     case profile                    // from Profile > Gaston Plus
 }
@@ -88,7 +88,7 @@ struct PaywallView: View {
                 GastonSays(text: "Seems like you’re enjoying this so far.")
                 WordChips(words: Array(words.filter { $0.source != "pack" }.prefix(Plus.freeWords).map(\.term)))
                 VStack(spacing: 4) {
-                    (Text("Keep ") + Text("“\(word)”").foregroundStyle(Palette.accentDefault) + Text(" too?"))
+                    (Text("Keep ") + Text(word).foregroundStyle(Palette.accentDefault) + Text(" too?"))
                         .font(.onest(.bold, 26)).foregroundStyle(Palette.textPrimary)
                         .multilineTextAlignment(.center)
                     Text("Upgrade to Gaston Plus to keep saving words, with no limits.")

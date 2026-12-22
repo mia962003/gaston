@@ -23,7 +23,7 @@ final class AppChrome {
     /// Runs `save` at once, or after the paywall when a free user already has 5 words.
     func saveNewWord(_ term: String, context: ModelContext, save: @escaping () -> Void) {
         if Plus.shared.atWordLimit(context: context) {
-            paywall = PaywallRequest(kind: .wordLimit(WordGrammar.stripArticle(term)), then: save)
+            paywall = PaywallRequest(kind: .wordLimit("“\(term.trimmingCharacters(in: .whitespaces))”"), then: save)
         } else {
             save()
         }
