@@ -146,7 +146,6 @@ struct ReadView: View {
             path.append(ReadRoute.manageAccounts)
         default: break
         }
-        }
     }
 
     private var header: some View {
