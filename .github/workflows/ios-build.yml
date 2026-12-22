@@ -81,8 +81,8 @@ jobs:
           rm -f screenshots/*.png
           while read -r SCREEN; do
             [ -z "$SCREEN" ] && continue
-            xcrun simctl terminate "$UDID" com.miapellegrini.gaston 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.miapellegrini.gaston -screenshot "$SCREEN"
+            xcrun simctl terminate "$UDID" com.miapellegrini.gaston.dev 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.miapellegrini.gaston.dev -screenshot "$SCREEN"
             sleep 6
             xcrun simctl io "$UDID" screenshot "screenshots/$SCREEN.png"
             echo "screenshot: $SCREEN" >> /tmp/build.log
