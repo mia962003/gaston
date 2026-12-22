@@ -80,3 +80,15 @@ home
 home-progress
 home-done
 home-nothing
+posts
+posts-thread
+posts-more
+posts-filters
+posts-report
+posts-report-other
+posts-reported
+posts-stop
+posts-empty
+posts-offline
+posts-noresults
+posts-manage

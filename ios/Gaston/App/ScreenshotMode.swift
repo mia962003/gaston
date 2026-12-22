@@ -33,6 +33,33 @@ enum ScreenshotMode {
 
     /// Words from the Figma mockups (newest first), plus fillers so the count reads 67.
     /// Cards mockups: some words due, some new, a few verbs, and the review examples.
+    static func samplePosts() -> [Post] {
+        func author(_ did: String, _ handle: String, _ name: String) -> PostAuthor { PostAuthor(did: did, handle: handle, displayName: name, avatar: nil) }
+        func ago(_ minutes: Double) -> String { ISO8601DateFormatter().string(from: Date.now.addingTimeInterval(-minutes * 60)) }
+        return [
+            Post(uri: "at://did:plc:ines/app.bsky.feed.post/1", cid: nil,
+                 text: "Franchement, le lundi matin devrait être interdit. J'ai raté le bus, il pleuvait des cordes et ma prof de maths m'a regardée comme si j'avais commis un crime. Bref, je suis rentrée, j'ai mangé un pain au chocolat et tout va mieux. La vie est simple quand on a du beurre.",
+                 createdAt: ago(24), replyCount: 2, likeCount: 14, political: false, author: author("did:plc:ines", "ines.dnvr", "Inès"), knownPercent: 92),
+            Post(uri: "at://did:plc:tom/app.bsky.feed.post/2", cid: nil,
+                 text: "Première année de fac et je comprends enfin pourquoi mes parents étaient toujours fatigués. J’en peux plus !",
+                 createdAt: ago(60), replyCount: 0, likeCount: 3, political: false, author: author("did:plc:tom", "supertomtom", "Tom"), knownPercent: 84),
+            Post(uri: "at://did:plc:anna/app.bsky.feed.post/3", cid: nil,
+                 text: "Je viens de finir un roman en une seule nuit. Je ne sais pas si c'est une bonne idée de lire jusqu'à quatre heures du matin quand on travaille le lendemain, mais bon... aucun regret mdr",
+                 createdAt: ago(180), replyCount: 0, likeCount: 9, political: false, author: author("did:plc:anna", "anna.bouquine", "Anna"), knownPercent: 78),
+        ]
+    }
+
+    static func sampleReplies() -> [PostReply] {
+        let ines = PostAuthor(did: "did:plc:ines", handle: "ines.dnvr", displayName: "Inès", avatar: nil)
+        let lea = PostAuthor(did: "did:plc:lea", handle: "lea_mzl", displayName: "Léa", avatar: nil)
+        let hugo = PostAuthor(did: "did:plc:hugo", handle: "hugo_bb", displayName: "Hugo", avatar: nil)
+        return [
+            PostReply(uri: "r1", text: "Mdr, du beurre salé j’espère.", createdAt: .now.addingTimeInterval(-20 * 60), author: lea,
+                      replies: [PostReply(uri: "r2", text: "Évidemment, je suis pas une sauvage !", createdAt: .now.addingTimeInterval(-18 * 60), author: ines, replies: [])]),
+            PostReply(uri: "r3", text: "On a la même prof de maths, je crois. Force à toi.", createdAt: .now.addingTimeInterval(-22 * 60), author: hugo, replies: []),
+        ]
+    }
+
     /// The import page's example: a few words, some already saved, three rows to fix.
     static func sampleImport() -> ImportPlan {
         let rows: [(String, String)] = [
