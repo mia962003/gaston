@@ -26,7 +26,16 @@ if [ ! -s tools/.team-id ]; then
 fi
 export GASTON_TEAM_ID="$(cat tools/.team-id)"
 
-# 3. Build the project and open it.
+# 3. The French dictionary (built on GitHub, about 25 MB): fetched once, then only when a newer one exists.
+DICT=Gaston/Resources/gaston-dict.sqlite
+echo "Checking the dictionary…"
+if [ -s "$DICT" ]; then
+  curl -fsSL -z "$DICT" -o "$DICT.new" https://github.com/mia962003/gaston/releases/download/dictionary/gaston-dict.sqlite && [ -s "$DICT.new" ] && mv "$DICT.new" "$DICT" || rm -f "$DICT.new"
+else
+  curl -fL --progress-bar -o "$DICT" https://github.com/mia962003/gaston/releases/download/dictionary/gaston-dict.sqlite
+fi
+
+# 4. Build the project and open it.
 "$XCODEGEN" generate --quiet
 open Gaston.xcodeproj
 echo "Done. You can close this window."
